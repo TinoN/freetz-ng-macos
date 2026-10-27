@@ -5,6 +5,17 @@ PACKAGES="$PARENT/tools/.prerequisites"
 [ -x "$(command -v sudo)" ] && SUDO="sudo" || SUDO=""
 [ -x "$(command -v apt)"  ] && APT="apt"   || APT="apt-get"
 
+# macOS: system headers are in the SDK, Homebrew provides the rest as symlinked directories
+# Linux-only requisites are skipped, because they have no macOS counterpart
+if [ "$(uname -s)" == "Darwin" ]; then
+	DARWIN_FIND="-L"
+	DARWIN_INCLUDES="$(xcrun --show-sdk-path 2>/dev/null)/usr/include $(brew --prefix 2>/dev/null)/include"
+	# depmod is built as kmod-host
+	DARWIN_SKIPPED="ldconfig depmod sys/capability.h libatomic.so libsqlite3.so"
+	# the locale data of uClibc is generated from glibc's locale sources by python3
+	DARWIN_REQUIRED="program python3"
+fi
+
 
 check_requisite() {
 	case "$2" in
@@ -27,7 +38,7 @@ check_requisite() {
 			ldconfig -p | grep -v 'x86-64' | grep -Eq "^[[:space:]]*$1(\.[01])* "
 			;;
 		header)
-			[ -n "$(find /usr/include/ /usr/local/include/ -path "*/$1" 2>/dev/null)" ]
+			[ -n "$(find $DARWIN_FIND /usr/include/ /usr/local/include/ $DARWIN_INCLUDES -path "*/$1" 2>/dev/null)" ]
 			;;
 		*)
 			false
@@ -81,16 +92,18 @@ makefile_internal() {
 		done
 		[ "$MODE" == "and" -a "$ands" != "y" ] && mandatory='n'
 		[ "$mandatory" != 'y' ] && continue
+		[[ " $DARWIN_SKIPPED " == *" $file "* ]] && continue
 		# check installed
 		check_requisite "$file" "$parser" && continue
 		failed_requisite "$file" "$parser"
 		retval=1
-	done < <(sed 's/#.*//g;/^[ \t]*$/d' "$PARENT/.prerequisites" 2>/dev/null)
+	done < <(sed 's/#.*//g;/^[ \t]*$/d' "$PARENT/.prerequisites" 2>/dev/null; echo "$DARWIN_REQUIRED")
 	exit $retval
 }
 
 
 detect_linux() {
+	[ "$(uname -s)" == "Darwin" ] && echo "macOS" && return
 	NAME="$(sed -rn 's/^NAME=//p' /etc/os-release 2>/dev/null)"
 	NAME="$(echo $NAME | sed 's/"//g;s/ *Linux *//;s/ .*//;s/\..*//')"
 	VERSION="$(sed -rn 's/^VERSION=//p' /etc/os-release 2>/dev/null)"
@@ -122,6 +135,7 @@ install_requisite() {
 		Fedora*)                                    $SUDO dnf --refresh  install $DOY $vals || exit 1 ;;
 		Debian*|Devuan*|LMDE*) $SUDO $APT update && $SUDO $APT           install $DOY $vals || exit 1 ;;
 		Ubuntu*|Mint*)         $SUDO $APT update && $SUDO $APT           install $DOY $vals || exit 1 ;;
+		macOS*)                                     brew                 install      $vals || exit 1 ;;
 		*)                     echo 'No known installer'                                    && exit 1 ;;
 	esac
 	exit 0

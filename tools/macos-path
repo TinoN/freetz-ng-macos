@@ -1,0 +1,28 @@
+#! /usr/bin/env bash
+# Prints the PATH entries of the GNU tools from Homebrew, which are needed
+# to build on macOS instead of the BSD tools of the system.
+# The Makefile uses this automatically, for manual calls of tools use:
+#   export PATH="$(tools/macos-path):$PATH"
+
+# formulae which provide their GNU tools with original names in libexec/gnubin
+GNUBIN="coreutils findutils gnu-sed gawk grep gnu-tar make gpatch libtool"
+# keg-only formulae or formulae with tools which are shadowed by the system
+KEGBIN="diffutils bison flex m4 gnu-getopt"
+
+PREFIX="$(brew --prefix 2>/dev/null)"
+[ -z "$PREFIX" ] && PREFIX="$HOMEBREW_PREFIX"
+if [ ! -d "$PREFIX/opt" ]; then
+	echo "ERROR: Homebrew not found, see docs/prerequisites/README.md" >&2
+	exit 1
+fi
+
+DIRS=""
+for f in $GNUBIN; do DIRS="$DIRS $PREFIX/opt/$f/libexec/gnubin"; done
+for f in $KEGBIN; do DIRS="$DIRS $PREFIX/opt/$f/bin"; done
+DIRS="$DIRS $PREFIX/bin"
+
+OUT=""
+for d in $DIRS; do
+	[ -d "$d" ] && OUT="${OUT:+$OUT:}$d"
+done
+echo "$OUT"
