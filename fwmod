@@ -357,7 +357,13 @@ FAKEROOT_CACHE_DIR="$ABS_BASE_DIR/.fakeroot-cache"
 if [ -n "$FWMOD_RECURSIVE" ] && [ $UID -eq 0 ]; then
 	# Yes -> fakeroot/pseudo is active
 	# Make sure fakeroot/pseudo call came from ourselves so we can assume the cache settings to be correct
-	if [ $((FWMOD_RECURSIVE)) -eq 0 ] || [ "./$SELF" != "$(cat /proc/$FWMOD_RECURSIVE/cmdline | tr '\0' '\n' | sed -n 2p)" ]; then
+	if [ -r /proc/$((FWMOD_RECURSIVE))/cmdline ]; then
+		FWMOD_PARENT="$(cat /proc/$((FWMOD_RECURSIVE))/cmdline | tr '\0' '\n' | sed -n 2p)"
+	else
+		# macOS has no /proc
+		FWMOD_PARENT="$(ps -o args= -p $((FWMOD_RECURSIVE)) 2>/dev/null | awk '{print $2}')"
+	fi
+	if [ $((FWMOD_RECURSIVE)) -eq 0 ] || [ "./$SELF" != "$FWMOD_PARENT" ]; then
 		error 1 "$SELF must not run in a fakeroot/pseudo environment"
 	fi
 	# Has current combination of firmware already been unpacked?
@@ -383,14 +389,16 @@ else
 			retval=$?
 		                     PSEUDO_PREFIX="$TOOLS_DIR/build" PSEUDO_LOCALSTATEDIR="$FAKEROOT_CACHE_DIR"                  "$TOOLS_DIR/build/bin/pseudo"  -S  &>/dev/null  #halt
 	else
+		# Start ourselves with bash and not via '#! /usr/bin/env', as macOS removes the
+		# DYLD_INSERT_LIBRARIES of fakeroot when starting protected binaries like /usr/bin/env
 		# Has current combination of firmware already been unpacked?
 		if [ "$(cat "$UNPACKED_FILE" 2>/dev/null)" == "$FIRMWARE_MD5" ]; then
 			# Yes -> use existing cache and firmwares (no unpack necessary)
-			NON_FAKEROOT_USERNAME=$(id -u -n) FWMOD_RECURSIVE=$$ $TOOLS_DIR/build/bin/fakeroot -i "$FAKEROOT_CACHE_DB" -s "$FAKEROOT_CACHE_DB" '--' "${CMDLINE_ORIG[@]}"
+			NON_FAKEROOT_USERNAME=$(id -u -n) FWMOD_RECURSIVE=$$ $TOOLS_DIR/build/bin/fakeroot -i "$FAKEROOT_CACHE_DB" -s "$FAKEROOT_CACHE_DB" '--' "$BASH" "${CMDLINE_ORIG[@]}"
 			retval=$?
 		else
 			# No -> create new fakeroot cache and unpack firmwares
-			NON_FAKEROOT_USERNAME=$(id -u -n) FWMOD_RECURSIVE=$$ $TOOLS_DIR/build/bin/fakeroot                         -s "$FAKEROOT_CACHE_DB" '--' "${CMDLINE_ORIG[@]}"
+			NON_FAKEROOT_USERNAME=$(id -u -n) FWMOD_RECURSIVE=$$ $TOOLS_DIR/build/bin/fakeroot                         -s "$FAKEROOT_CACHE_DB" '--' "$BASH" "${CMDLINE_ORIG[@]}"
 			retval=$?
 		fi
 	fi
@@ -2067,7 +2075,8 @@ if [ "$DO_PACK" -gt 0 ]; then
 			[ "$FREETZ_REPRODUCIBLE" == "y" ] && sync_timestamps "$FILESYSTEM_OUTER_MOD_DIR" "$FILESYSTEM_OUTER_DIR"
 			if [ "${FREETZ_AVM_OUTER_FILESYSTEM_TYPE}" == "Ext2FS" ]; then
 				echo0 "creating outer-filesystem image (Ext2FS)"
-				$TOOLS_DIR/mke2img -G 2 -R 0 -d "${FILESYSTEM_OUTER_MOD_DIR}" -o "$ABS_BASE_DIR/$RAW_FILESYSTEM_MOD.ext2" >> $MOD_DIR/filesystem.log 2>&1
+				# use bash, macOS would drop fakeroot when starting '#! /usr/bin/env'
+				"$BASH" $TOOLS_DIR/mke2img -G 2 -R 0 -d "${FILESYSTEM_OUTER_MOD_DIR}" -o "$ABS_BASE_DIR/$RAW_FILESYSTEM_MOD.ext2" >> $MOD_DIR/filesystem.log 2>&1
 				[ $? -ne 0 -o ! -s "$RAW_FILESYSTEM_MOD.ext2" ] && error 1 "creation of ext2 image failed"
 
 				{
