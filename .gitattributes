@@ -9,4 +9,5 @@ make/kernel/configs/avm/*                      linguist-vendored
 make/kernel/configs/freetz/*                   linguist-vendored
 make/toolchain/target/uclibc/configs/avm/*     linguist-vendored
 make/toolchain/target/uclibc/configs/freetz/*  linguist-vendored
+make/toolchain/target/uclibc/glibc-locale/localedata/** linguist-vendored
 

@@ -1,0 +1,49 @@
+--- extra/locale/Makefile.in
++++ extra/locale/Makefile.in
+@@ -56,6 +56,37 @@
+ locale_HOBJ := $(addprefix $(locale_OUT)/,$(locale_HOBJ))
+ $(locale_HOBJ): | $(locale_OUT)
+ 
++# Hosts without glibc (macOS): the generators query a glibc emulation, which
++# serves the data of glibc's locale sources instead of the host's locales.
++ifneq ($(GLIBC_LOCALE_SHIM),)
++GLIBC_LOCALE_PYTHON ?= python3
++locale_SHIM := $(GLIBC_LOCALE_SHIM)/glibc_locale_shim.c $(locale_OUT)/glibc_locale_data.c
++locale_SHIM_CFLAGS := -I$(GLIBC_LOCALE_SHIM) -include $(GLIBC_LOCALE_SHIM)/glibc_locale_shim.h
++BUILD_CFLAGS-gen_locale += $(locale_SHIM_CFLAGS)
++BUILD_CFLAGS-gen_wc8bit += $(locale_SHIM_CFLAGS)
++BUILD_CFLAGS-gen_wctype += $(locale_SHIM_CFLAGS)
++$(locale_OUT)/gen_locale $(locale_OUT)/gen_wc8bit $(locale_OUT)/gen_wctype: $(locale_SHIM)
++
++# the locales of locales.txt
++$(locale_OUT)/glibc_locales.txt: $(locale_DIR)/LOCALES | $(locale_OUT)
++ifeq ($(UCLIBC_BUILD_MINIMAL_LOCALE),y)
++	$(Q)for locale in $(call qstrip,$(UCLIBC_BUILD_MINIMAL_LOCALES)); do \
++		echo "$$locale.UTF-8 UTF-8"; \
++		echo "$$locale ISO-8859-1"; \
++	done > $@
++else
++	$(Q)cat $< > $@
++endif
++
++# LC_CTYPE tables for the locales gen_wc8bit and gen_wctype select, and for C
++$(locale_OUT)/glibc_locale_data.c: $(locale_OUT)/glibc_locales.txt $(wildcard $(GLIBC_LOCALE_SHIM)/*.py)
++	@$(disp_gen)
++	$(Q)$(GLIBC_LOCALE_PYTHON) -I $(GLIBC_LOCALE_SHIM)/glibc_locale.py $(GLIBC_LOCALE_SHIM)/localedata \
++		$(locale_OUT)/glibc_locale.json $< \
++		en_US.UTF-8 C.UTF-8 C $(addsuffix .UTF-8,$(call qstrip,$(UCLIBC_BUILD_MINIMAL_LOCALES)))
++	$(Q)$(GLIBC_LOCALE_PYTHON) -I $(GLIBC_LOCALE_SHIM)/glibc_locale_c.py $(locale_OUT)/glibc_locale.json $@
++endif
++
+ locale_SRC := $(locale_OUT)/locale_data.c
+ locale_OBJ := $(locale_OUT)/locale_data.o
+ 
+@@ -84,7 +115,7 @@
+ 
+ # make sure that the host system has locales (this check is ok for uClibc/glibc)
+ # we do not know though which locales were really enabled for libc at build time
+-ifeq ($(wildcard /usr/include/iconv.h),)
++ifeq ($(wildcard /usr/include/iconv.h)$(GLIBC_LOCALE_SHIM),)
+ 
+ $(locale_OUT)/codesets.txt: $(locale_OUT)/gen_wc8bit
+ 	@if [ ! -f $@ ] ; then \

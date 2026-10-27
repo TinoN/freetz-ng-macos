@@ -28,6 +28,18 @@ UCLIBC_CONFIG_FILE:=$(UCLIBC_MAKE_DIR)/configs/freetz/config-$(FREETZ_TARGET_ARC
 
 UCLIBC_PATCHES_DIR:=$(UCLIBC_MAKE_DIR)/patches/$(if $(FREETZ_SEPARATE_AVM_UCLIBC),separate,$(UCLIBC_VERSION))
 
+# macOS: the locale generators of uClibc query a glibc emulation instead of the host's
+# locales, so the locale data is the same as on a Linux host with glibc
+ifeq ($(HOST_OS),Darwin)
+UCLIBC_PATCHES_DIRS_MACOS:=$(wildcard $(UCLIBC_PATCHES_DIR)/macos)
+UCLIBC_GLIBC_LOCALE_SHIM:=$(FREETZ_BASE_DIR)/$(UCLIBC_MAKE_DIR)/glibc-locale
+# getconf and iconv of the host utils need glibc, only ldd and ldconfig are installed
+UCLIBC_HOSTUTILS:=../utils/ldd.host ../utils/ldconfig.host
+UCLIBC_HOSTUTILS_CFLAGS:=-I$(HOST_MACOS_INCLUDE_DIR)
+else
+UCLIBC_HOSTUTILS:=hostutils
+endif
+
 UCLIBC_TARGET_SUBDIR:=$(if $(FREETZ_SEPARATE_AVM_UCLIBC),$(FREETZ_RPATH),/lib)
 
 # uClibc >= 0.9.31 supports parallel building
@@ -47,6 +59,7 @@ UCLIBC_LOCALE_DATA_FILENAME:=uClibc-locale-030818.tgz
 UCLIBC_LOCALE_DATA_HASH:=c4362be318a38f18d98dccf462d22d95bab92f05548bb93f65298fe9afaebd57
 endif
 UCLIBC_COMMON_BUILD_FLAGS += LOCALE_DATA_FILENAME=$(UCLIBC_LOCALE_DATA_FILENAME)
+UCLIBC_COMMON_BUILD_FLAGS += $(if $(UCLIBC_GLIBC_LOCALE_SHIM),GLIBC_LOCALE_SHIM=$(UCLIBC_GLIBC_LOCALE_SHIM))
 
 ifeq ($(strip $(FREETZ_TARGET_ARCH_MIPS)),y)
 UCLIBC_COMMON_BUILD_FLAGS += MIPS_CUSTOM_ARCH_CPU_CFLAGS="$(strip $(filter -march=% -mcpu=% -mtune=%,$(TARGET_CFLAGS_HW_CAPABILITIES)))"
@@ -89,7 +102,7 @@ $(UCLIBC_DIR)/.unpacked: $(DL_DIR)/$(UCLIBC_SOURCE) $(DL_DIR)/$(UCLIBC_LOCALE_DA
 	@$(call _ECHO,preparing,$(UCLIBC_ECHO_TYPE),$(UCLIBC_ECHO_MAKE))
 	$(RM) -r $(UCLIBC_DIR)
 	$(call UNPACK_TARBALL,$(DL_DIR)/$(UCLIBC_SOURCE),$(TARGET_TOOLCHAIN_DIR))
-	$(call APPLY_PATCHES,$(UCLIBC_PATCHES_DIR)/avm $(UCLIBC_PATCHES_DIR),$(UCLIBC_DIR))
+	$(call APPLY_PATCHES,$(UCLIBC_PATCHES_DIR)/avm $(UCLIBC_PATCHES_DIR) $(UCLIBC_PATCHES_DIRS_MACOS),$(UCLIBC_DIR))
 ifeq ($(strip $(FREETZ_TARGET_UCLIBC_0)),y)
 	@echo "#fixing ncurses detection bug" $(SILENT); \
 	$(SED) 's/main() {}/int &/' -i "$(UCLIBC_DIR)/extra/config/Makefile" "$(UCLIBC_DIR)/extra/config/lxdialog/check-lxdialog.sh" 2>/dev/null || true
@@ -249,9 +262,9 @@ endif
 	$(UCLIBC_MAKE) -C $(UCLIBC_DIR)/utils \
 		$(UCLIBC_COMMON_BUILD_FLAGS) \
 		PREFIX=$(TARGET_TOOLCHAIN_STAGING_DIR) \
-		HOSTCC="$(TOOLCHAIN_HOSTCC) $(UCLIBC_HOST_CFLAGS) $(if $(or $(FREETZ_TARGET_UCLIBC_0_9_29),$(FREETZ_TARGET_UCLIBC_0_9_32)),-DARCH_NATIVE_BIT=32)" \
+		HOSTCC="$(TOOLCHAIN_HOSTCC) $(UCLIBC_HOST_CFLAGS) $(UCLIBC_HOSTUTILS_CFLAGS) $(if $(or $(FREETZ_TARGET_UCLIBC_0_9_29),$(FREETZ_TARGET_UCLIBC_0_9_32)),-DARCH_NATIVE_BIT=32)" \
 		BUILD_LDFLAGS="" \
-		hostutils $(SILENT)
+		$(UCLIBC_HOSTUTILS) $(SILENT)
 	for i in ldd ldconfig; do \
 		install -c $(UCLIBC_DIR)/utils/$$i.host $(TARGET_TOOLCHAIN_STAGING_DIR)/usr/$(REAL_GNU_TARGET_NAME)/bin/$$i; \
 		$(HOST_STRIP) $(TARGET_TOOLCHAIN_STAGING_DIR)/usr/$(REAL_GNU_TARGET_NAME)/bin/$$i; \
