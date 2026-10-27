@@ -47,11 +47,13 @@ $($(PKG)_DIR)/.installed: $($(PKG)_TARGET_BINARY)
 	$(call WGET_HOST_FIXHARDCODED)
 	@touch $@
 
+ifeq ($(OPENSSL_HOST_SHARED),y)
 define $(PKG)_FIXHARDCODED
 	@for libfile in libcrypto libssl; do \
 	$(PATCHELF_HOST) --replace-needed $(1)$${libfile}.so.$(OPENSSL_HOST_LIB_VERSION) $(OPENSSL_HOST_DESTDIR)/$${libfile}.so.$(OPENSSL_HOST_LIB_VERSION) $(WGET_HOST_TARGET_BINARY) ;\
 	done ;
 endef
+endif
 
 $(pkg)-fixhardcoded:
 	$(call WGET_HOST_FIXHARDCODED,$(TOOLS_HARDCODED_DIR)/freetz/)

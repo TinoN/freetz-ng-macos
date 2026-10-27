@@ -15,9 +15,9 @@ HOST_ARCH:=$(shell uname -m)
 # contains: 32 or 64
 HOST_BITNESS:=$(if $(findstring 64,$(HOST_ARCH)),64,32)
 
-# for biarch a 64 bit cpu is required which can run 32 bit code - aarch64 does not
+# for biarch a 64 bit cpu is required which can run 32 bit code - aarch64 and macOS do not
 # contains: y or nothing
-HOST_BIARCH:=$(if $(findstring aarch64,$(HOST_ARCH)),,$(if $(findstring 64,$(HOST_BITNESS)),y,))
+HOST_BIARCH:=$(if $(or $(findstring aarch64,$(HOST_ARCH)),$(filter Darwin,$(HOST_OS))),,$(if $(findstring 64,$(HOST_BITNESS)),y,))
 
 # on 32-bit systems no special CFLAGS are required, on all other systems use -m32 [ and hope it's supported :-) aarch64 does not :{ ]
 # contains: -m32 or nothing

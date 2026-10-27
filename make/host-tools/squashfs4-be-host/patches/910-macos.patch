@@ -1,0 +1,191 @@
+--- squashfs-tools/action.c
++++ squashfs-tools/action.c
+@@ -32,6 +32,16 @@
+ #include <sys/types.h>
+ #include <unistd.h>
+ #include <fnmatch.h>
++#ifndef FNM_EXTMATCH
++/* macOS has no extended patterns, like squashfs-tools 4.4 */
++#define FNM_EXTMATCH 0
++#endif
++#if defined(__APPLE__)
++#include <alloca.h>
++#define strdupa(s) \
++	({ const char *__s = (s); size_t __n = strlen(__s) + 1; \
++	   (char *) memcpy(alloca(__n), __s, __n); })
++#endif
+ #include <pwd.h>
+ #include <grp.h>
+ #include <sys/wait.h>
+--- squashfs-tools/info.c
++++ squashfs-tools/info.c
+@@ -142,6 +142,12 @@ void *info_thrd(void *arg)
+ 	sigaddset(&sigmask, SIGHUP);
+ 
+ 	while(1) {
++#if defined(__APPLE__)
++		/* macOS has no sigtimedwait/sigwaitinfo, like squashfs-tools 4.4 */
++		if(sigwait(&sigmask, &sig) != 0)
++			BAD_ERROR("sigwait failed\n");
++		waiting = 0;
++#else
+ 		if(waiting)
+ 			sig = sigtimedwait(&sigmask, NULL, &timespec);
+ 		else
+@@ -162,6 +168,7 @@ void *info_thrd(void *arg)
+ 					"because %s\n", strerror(errno));
+ 			}
+ 		}
++#endif
+ 
+ 		if(sig == SIGQUIT && !waiting) {
+ 			print_filename();
+--- squashfs-tools/mksquashfs.c
++++ squashfs-tools/mksquashfs.c
+@@ -50,6 +50,10 @@
+ #include <pthread.h>
+ #include <regex.h>
+ #include <fnmatch.h>
++#ifndef FNM_EXTMATCH
++/* macOS has no extended patterns, like squashfs-tools 4.4 */
++#define FNM_EXTMATCH 0
++#endif
+ #include <sys/wait.h>
+ #include <limits.h>
+ #include <ctype.h>
+@@ -770,13 +774,13 @@ char *subpathname(struct dir_ent *dir_ent)
+ }
+ 
+ 
+-inline unsigned int get_inode_no(struct inode_info *inode)
++static inline unsigned int get_inode_no(struct inode_info *inode)
+ {
+ 	return inode->inode_number;
+ }
+ 
+ 
+-inline unsigned int get_parent_no(struct dir_info *dir)
++static inline unsigned int get_parent_no(struct dir_info *dir)
+ {
+ 	return dir->depth ? get_inode_no(dir->dir_ent->inode) : inode_no;
+ }
+@@ -1999,7 +2003,7 @@ struct file_info *duplicate(long long file_size, long long bytes,
+ }
+ 
+ 
+-inline int is_fragment(struct inode_info *inode)
++static inline int is_fragment(struct inode_info *inode)
+ {
+ 	int file_size = inode->buf.st_size;
+ 
+@@ -2962,20 +2966,20 @@ struct inode_info *lookup_inode2(struct stat *buf, int pseudo, int id)
+ }
+ 
+ 
+-inline struct inode_info *lookup_inode(struct stat *buf)
++static inline struct inode_info *lookup_inode(struct stat *buf)
+ {
+ 	return lookup_inode2(buf, 0, 0);
+ }
+ 
+ 
+-inline void alloc_inode_no(struct inode_info *inode, unsigned int use_this)
++static inline void alloc_inode_no(struct inode_info *inode, unsigned int use_this)
+ {
+ 	if (inode->inode_number == 0)
+ 		inode->inode_number = use_this ? : inode_no ++;
+ }
+ 
+ 
+-inline struct dir_ent *create_dir_entry(char *name, char *source_name,
++static inline struct dir_ent *create_dir_entry(char *name, char *source_name,
+ 	char *nonstandard_pathname, struct dir_info *dir)
+ {
+ 	struct dir_ent *dir_ent = malloc(sizeof(struct dir_ent));
+@@ -2992,7 +2996,7 @@ inline struct dir_ent *create_dir_entry(char *name, char *source_name,
+ }
+ 
+ 
+-inline void add_dir_entry(struct dir_ent *dir_ent, struct dir_info *sub_dir,
++static inline void add_dir_entry(struct dir_ent *dir_ent, struct dir_info *sub_dir,
+ 	struct inode_info *inode_info)
+ {
+ 	struct dir_info *dir = dir_ent->our_dir;
+@@ -3008,7 +3012,7 @@ inline void add_dir_entry(struct dir_ent *dir_ent, struct dir_info *sub_dir,
+ }
+ 
+ 
+-inline void add_dir_entry2(char *name, char *source_name,
++static inline void add_dir_entry2(char *name, char *source_name,
+ 	char *nonstandard_pathname, struct dir_info *sub_dir,
+ 	struct inode_info *inode_info, struct dir_info *dir)
+ {
+@@ -3020,7 +3024,7 @@ inline void add_dir_entry2(char *name, char *source_name,
+ }
+ 
+ 
+-inline void free_dir_entry(struct dir_ent *dir_ent)
++static inline void free_dir_entry(struct dir_ent *dir_ent)
+ {
+ 	if(dir_ent->name)
+ 		free(dir_ent->name);
+@@ -3032,7 +3036,7 @@ inline void free_dir_entry(struct dir_ent *dir_ent)
+ }
+ 
+ 
+-inline void add_excluded(struct dir_info *dir)
++static inline void add_excluded(struct dir_info *dir)
+ {
+ 	dir->excluded ++;
+ }
+Binary files squashfs-tools/read_fs.o and squashfs-tools/read_fs.o differ
+--- squashfs-tools/unsquashfs.c
++++ squashfs-tools/unsquashfs.c
+@@ -32,7 +32,11 @@
+ #include "unsquashfs_info.h"
+ #include "stdarg.h"
+ 
++#ifndef linux
++#include <sys/sysctl.h>
++#else
+ #include <sys/sysinfo.h>
++#endif
+ #include <sys/types.h>
+ #if defined(__linux__)
+ #include <sys/sysmacros.h>
+--- squashfs-tools/unsquashfs.h
++++ squashfs-tools/unsquashfs.h
+@@ -41,6 +41,10 @@
+ #include <time.h>
+ #include <regex.h>
+ #include <fnmatch.h>
++#ifndef FNM_EXTMATCH
++/* macOS has no extended patterns, like squashfs-tools 4.4 */
++#define FNM_EXTMATCH 0
++#endif
+ #include <signal.h>
+ #include <pthread.h>
+ #include <math.h>
+--- squashfs-tools/unsquashfs_info.c
++++ squashfs-tools/unsquashfs_info.c
+@@ -105,6 +105,12 @@ void *info_thrd(void *arg)
+ 	sigaddset(&sigmask, SIGHUP);
+ 
+ 	while(1) {
++#if defined(__APPLE__)
++		/* macOS has no sigtimedwait/sigwaitinfo, like squashfs-tools 4.4 */
++		if(sigwait(&sigmask, &sig) != 0)
++			BAD_ERROR("sigwait failed\n");
++		waiting = 0;
++#else
+ 		if(waiting)
+ 			sig = sigtimedwait(&sigmask, NULL, &timespec);
+ 		else
+@@ -125,6 +131,7 @@ void *info_thrd(void *arg)
+ 					"because %s\n", strerror(errno));
+ 			}
+ 		}
++#endif
+ 
+ 		if(sig == SIGQUIT && !waiting) {
+ 			if(pathname)

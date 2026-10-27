@@ -1,0 +1,87 @@
+--- include/libbb.h
++++ include/libbb.h
+@@ -143,6 +143,7 @@
+ # include <arpa/inet.h>
+ #elif defined __APPLE__
+ # include <netinet/in.h>
++# include <arpa/inet.h>
+ #else
+ # include <arpa/inet.h>
+ //This breaks on bionic:
+--- include/platform.h
++++ include/platform.h
+@@ -157,8 +157,14 @@
+ #include <limits.h>
+ #if defined(__digital__) && defined(__unix__)
+ # include <sex.h>
+-#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) \
+-   || defined(__APPLE__)
++#elif defined(__APPLE__)
++# include <sys/resource.h>  /* rlimit */
++# include <machine/endian.h>
++# include <libkern/OSByteOrder.h>
++# define bswap_64 OSSwapInt64
++# define bswap_32 OSSwapInt32
++# define bswap_16 OSSwapInt16
++#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
+ # include <sys/resource.h>  /* rlimit */
+ # include <machine/endian.h>
+ # define bswap_64 __bswap64
+@@ -500,6 +506,7 @@ typedef unsigned smalluint;
+ #endif
+ 
+ #if defined(__APPLE__)
++# undef HAVE_MEMPCPY
+ # undef HAVE_STRCHRNUL
+ #endif
+ 
+--- libbb/alloc_affinity.c
++++ libbb/alloc_affinity.c
+@@ -9,6 +9,11 @@
+ #include <sched.h>
+ #include "libbb.h"
+ 
++#if defined(__APPLE__)
++/* macOS has no CPU affinity API */
++# define sched_getaffinity(pid, sz, mask) (errno = ENOSYS, -1)
++#endif
++
+ unsigned long* FAST_FUNC get_malloc_cpu_affinity(int pid, unsigned *sz)
+ {
+ 	unsigned long *mask = NULL;
+--- libbb/poll_with_signals.c
++++ libbb/poll_with_signals.c
+@@ -42,7 +42,13 @@ int FAST_FUNC check_got_signal_and_poll(struct pollfd pfd[1], int timeout)
+ 		errno = EINTR; /* inform the caller that we got a signal */
+ 		return -1;
+ 	}
++#if defined(__APPLE__)
++	/* macOS has no ppoll(), accept the small race window */
++	sigprocmask2(SIG_SETMASK, &orig_mask);
++	n = poll(pfd, 1, timeout);
++#else
+ 	n = ppoll(pfd, 1, timeout >= 0 ? &tv : NULL, &orig_mask);
+ 	sigprocmask2(SIG_SETMASK, &orig_mask);
++#endif
+ 	return n;
+ }
+--- scripts/Makefile.build
++++ scripts/Makefile.build
+@@ -258,7 +258,7 @@ quiet_cmd_link_o_target = LD      $@
+ # -nostdlib is added to make "make LD=gcc ..." work (some people use that)
+ cmd_link_o_target = $(if $(strip $(obj-y)),\
+ 		$(LD) -nostdlib $(ld_flags) -r -o $@ $(filter $(obj-y), $^),\
+-		rm -f $@; $(AR) rcs $@)
++		rm -f $@; $(AR) rcs $@ 2>/dev/null || $(CC) -c -x c /dev/null -o $@)
+ 
+ $(builtin-target): $(obj-y) FORCE
+ 	$(call if_changed,link_o_target)
+@@ -271,7 +271,7 @@ endif # builtin-target
+ #
+ ifdef lib-target
+ quiet_cmd_link_l_target = AR      $@
+-cmd_link_l_target = rm -f $@; $(AR) $(EXTRA_ARFLAGS) rcs $@ $(lib-y)
++cmd_link_l_target = rm -f $@; $(AR) $(EXTRA_ARFLAGS) rcs $@ $(lib-y)$(if $(strip $(lib-y)),, 2>/dev/null || printf '!<arch>\n' >$@)
+ 
+ $(lib-target): $(lib-y) FORCE
+ 	$(call if_changed,link_l_target)

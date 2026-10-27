@@ -19,6 +19,8 @@ $(PKG)_CONFIGURE_OPTIONS += --build=$(GNU_HOST_NAME)
 $(PKG)_CONFIGURE_OPTIONS += --host=$(GNU_HOST_NAME)
 $(PKG)_CONFIGURE_OPTIONS += --disable-shared
 $(PKG)_CONFIGURE_OPTIONS += --enable-static
+# macOS: executables are position-independent, so the assembler code has to be too
+$(PKG)_CONFIGURE_OPTIONS += $(if $(filter Darwin,$(HOST_OS)),--with-pic)
 
 $(PKG)_CONFIGURE_PRE_CMDS += $(AUTORECONF)
 
