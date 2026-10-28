@@ -51,6 +51,7 @@
 /patch
 /patchelf
 /patchelf-target
+/rpcgen
 /sed
 /sfk
 /sha1sum
