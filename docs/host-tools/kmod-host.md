@@ -3,5 +3,5 @@
   - Manpage: [https://man.archlinux.org/man/depmod.8](https://man.archlinux.org/man/depmod.8)
   - Changelog: [https://github.com/kmod-project/kmod/blob/master/NEWS](https://github.com/kmod-project/kmod/blob/master/NEWS)
   - Repository: [https://github.com/kmod-project/kmod](https://github.com/kmod-project/kmod)
-  - Host-Tool: [master/make/host-tools/kmod-host/](https://github.com/Freetz-NG/freetz-ng/tree/master/make/host-tools/kmod-host/)
+  - Host-Tool: [make/host-tools/kmod-host/](../../make/host-tools/kmod-host/)
 

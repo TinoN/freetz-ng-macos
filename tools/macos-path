@@ -9,20 +9,25 @@ GNUBIN="coreutils findutils gnu-sed gawk grep gnu-tar make gpatch libtool"
 # keg-only formulae or formulae with tools which are shadowed by the system
 KEGBIN="diffutils bison flex m4 gnu-getopt"
 
+# brew is not in PATH without 'brew shellenv', use its default prefixes then
 PREFIX="$(brew --prefix 2>/dev/null)"
-[ -z "$PREFIX" ] && PREFIX="$HOMEBREW_PREFIX"
-if [ ! -d "$PREFIX/opt" ]; then
+for p in /opt/homebrew /usr/local; do
+	[ -z "$PREFIX" ] && [ -x "$p/bin/brew" ] && PREFIX="$p"
+done
+if [ -z "$PREFIX" ]; then
 	echo "ERROR: Homebrew not found, see docs/prerequisites/README.md" >&2
 	exit 1
 fi
 
-DIRS=""
-for f in $GNUBIN; do DIRS="$DIRS $PREFIX/opt/$f/libexec/gnubin"; done
-for f in $KEGBIN; do DIRS="$DIRS $PREFIX/opt/$f/bin"; done
-DIRS="$DIRS $PREFIX/bin"
-
 OUT=""
-for d in $DIRS; do
-	[ -d "$d" ] && OUT="${OUT:+$OUT:}$d"
+MISSING=""
+for f in $GNUBIN $KEGBIN; do
+	d="$PREFIX/opt/$f/bin"
+	[[ " $GNUBIN " == *" $f "* ]] && d="$PREFIX/opt/$f/libexec/gnubin"
+	[ -d "$d" ] && OUT="$OUT$d:" || MISSING="$MISSING $f"
 done
-echo "$OUT"
+if [ -n "$MISSING" ]; then
+	echo "ERROR: Homebrew formulae missing:$MISSING, install them with 'tools/prerequisites install'" >&2
+	exit 1
+fi
+echo "$OUT$PREFIX/bin"

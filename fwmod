@@ -378,6 +378,8 @@ if [ -n "$FWMOD_RECURSIVE" ] && [ $UID -eq 0 ]; then
 	fi
 else
 	# No -> fakeroot/pseudo is inactive
+	# Started by ourselves -> fakeroot/pseudo did not take effect, do not start it again
+	[ -n "$FWMOD_RECURSIVE" ] && error 1 "fakeroot/pseudo did not take effect for $BASH"
 	if [ "$(cat "$UNPACKED_FILE" 2>/dev/null)" != "$FIRMWARE_MD5" ]; then
 		# Dont keep old databases on a new unpack
 		mkdir -p "$FAKEROOT_CACHE_DIR"

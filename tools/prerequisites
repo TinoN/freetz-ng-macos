@@ -9,21 +9,29 @@ PACKAGES="$PARENT/tools/.prerequisites"
 # Linux-only requisites are skipped, because they have no macOS counterpart
 if [ "$(uname -s)" == "Darwin" ]; then
 	DARWIN_FIND="-L"
-	DARWIN_INCLUDES="$(xcrun --show-sdk-path 2>/dev/null)/usr/include $(brew --prefix 2>/dev/null)/include"
+	# brew is not in PATH without 'brew shellenv', use its default prefixes then
+	BREW_PREFIX="$(brew --prefix 2>/dev/null)"
+	for p in /opt/homebrew /usr/local; do
+		[ -z "$BREW_PREFIX" ] && [ -x "$p/bin/brew" ] && BREW_PREFIX="$p"
+	done
+	DARWIN_INCLUDES="$(xcrun --show-sdk-path 2>/dev/null)/usr/include${BREW_PREFIX:+ $BREW_PREFIX/include}"
+	DARWIN_PKGCONFIG="${BREW_PREFIX:+$BREW_PREFIX/lib/pkgconfig/}"
 	# depmod is built as kmod-host
 	DARWIN_SKIPPED="ldconfig depmod sys/capability.h libatomic.so libsqlite3.so"
 	# the locale data of uClibc is generated from glibc's locale sources by python3
 	DARWIN_REQUIRED="program python3"
+	# fakeroot does not work with the SIP protected bash of macOS, fwmod needs the one of Homebrew
+	DARWIN_REQUIRED="$DARWIN_REQUIRED"$'\n'"nosip $BASH"
 fi
 
 
 check_requisite() {
 	case "$2" in
 		pkgconf)
-			[ -n "$(find /usr/lib*/pkgconfig/ /usr/local/lib*/pkgconfig/ /usr/lib/*/pkgconfig/ -name "$1" 2>/dev/null)" ]
+			[ -n "$(find /usr/lib*/pkgconfig/ /usr/local/lib*/pkgconfig/ /usr/lib/*/pkgconfig/ $DARWIN_PKGCONFIG -name "$1" 2>/dev/null)" ]
 			;;
 		pkgconf32)
-			[ -n "$(find /usr/lib/pkgconfig/  /usr/local/lib/pkgconfig/  /usr/lib/*/pkgconfig/ -name "$1" 2>/dev/null | grep -v 'x86_64')" ]
+			[ -n "$(find /usr/lib/pkgconfig/  /usr/local/lib/pkgconfig/  /usr/lib/*/pkgconfig/ $DARWIN_PKGCONFIG -name "$1" 2>/dev/null | grep -v 'x86_64')" ]
 			;;
 		program)
 			[ -x "$(command -v $1)" ]
@@ -36,6 +44,9 @@ check_requisite() {
 			;;
 		lib32)
 			ldconfig -p | grep -v 'x86-64' | grep -Eq "^[[:space:]]*$1(\.[01])* "
+			;;
+		nosip)
+			[[ "$1" != /bin/* && "$1" != /usr/bin/* ]]
 			;;
 		header)
 			[ -n "$(find $DARWIN_FIND /usr/include/ /usr/local/include/ $DARWIN_INCLUDES -path "*/$1" 2>/dev/null)" ]
@@ -68,6 +79,9 @@ failed_requisite() {
 			;;
 		header)
 			echo "ERROR: The header file '$1' was not found in /usr/(local/)include"
+			;;
+		nosip)
+			echo "ERROR: The program '$1' is protected by SIP and does not work with fakeroot, use the one of Homebrew"
 			;;
 		*)
 			echo "Unknown requisite type '$2' for '$1'."
