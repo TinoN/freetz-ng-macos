@@ -11,6 +11,14 @@ $(PKG)_SITE:=@DEBIAN/netkit-ftp
 
 $(PKG)_DEPENDS_ON+=cmake-host
 
+# macOS: crypt() is in libc, there is no obstack (taken from libiberty), setmode() of libc
+# conflicts, getaddrinfo() returns no canonical name for addresses, connect() and bind()
+# need the size of the address family and clang does not define __unix__, which skips
+# the SYST after login
+ifeq ($(HOST_OS),Darwin)
+$(PKG)_CONDITIONAL_PATCHES += macos
+endif
+
 $(PKG)_BUILD_DIR:=$($(PKG)_DIR)/builddir
 $(PKG)_BINARY:=$($(PKG)_BUILD_DIR)/ftp/netkit-ftp
 $(PKG)_TARGET_BINARY:=$(TOOLS_DIR)/ftp
