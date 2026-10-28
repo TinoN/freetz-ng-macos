@@ -1870,7 +1870,8 @@ if [ "$action_names" ]; then
 			modstring+="-${FREETZ_IMAGE_NAME_EXTRA}"
 		fi
 		#done
-		echo -n "$modstring"
+		# a slash, e.g. of a git branch like 'feature/x', is no part of a file name
+		echo -n "${modstring//\//-}"
 	}
 	modmakedate="$(date +%Y%m%d-%H%M%S)"
 	modstring="$(get_modstring)"
