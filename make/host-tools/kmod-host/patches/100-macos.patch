@@ -1,0 +1,87 @@
+--- libkmod/libkmod-module.c
++++ libkmod/libkmod-module.c
+@@ -587,6 +587,13 @@ KMOD_EXPORT const char *kmod_module_get_path(const struct kmod_module *mod)
+ }
+ 
+ extern long delete_module(const char *name, unsigned int flags);
++#ifdef __APPLE__
++long delete_module(const char *name, unsigned int flags)
++{
++	errno = ENOSYS;
++	return -1;
++}
++#endif
+ 
+ KMOD_EXPORT int kmod_module_remove_module(struct kmod_module *mod, unsigned int flags)
+ {
+@@ -612,6 +619,13 @@ KMOD_EXPORT int kmod_module_remove_module(struct kmod_module *mod, unsigned int
+ }
+ 
+ extern long init_module(const void *mem, unsigned long len, const char *args);
++#ifdef __APPLE__
++long init_module(const void *mem, unsigned long len, const char *args)
++{
++	errno = ENOSYS;
++	return -1;
++}
++#endif
+ 
+ static int do_finit_module(struct kmod_module *mod, unsigned int flags, const char *args)
+ {
+--- shared/missing.h
++++ shared/missing.h
+@@ -3,6 +3,19 @@
+ #include <unistd.h>
+ #include <sys/syscall.h>
+ 
++#ifdef __APPLE__
++/* macOS: replacements for glibc extensions, Linux modules can not be loaded */
++#include <stdio.h>
++#include <stdlib.h>
++#define __NR_finit_module -1
++#define program_invocation_short_name getprogname()
++#define fread_unlocked fread
++static inline char *get_current_dir_name(void)
++{
++	return getcwd(NULL, 0);
++}
++#endif
++
+ /*
+  * Macros pulled from linux/module.h, to avoid pulling the header.
+  *
+--- shared/util.c
++++ shared/util.c
+@@ -502,9 +502,20 @@ int sleep_until_msec(unsigned long long msec)
+ {
+ 	struct timespec ts = msec_ts(msec);
+ 
++#ifdef __APPLE__
++	/* macOS has no clock_nanosleep(), sleep for the remaining time */
++	unsigned long long now = now_msec();
++
++	if (msec <= now)
++		return 0;
++	ts = msec_ts(msec - now);
++	if (nanosleep(&ts, NULL) < 0 && errno != EINTR)
++		return -errno;
++#else
+ 	if (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &ts, NULL) < 0 &&
+ 	    errno != EINTR)
+ 		return -errno;
++#endif
+ 
+ 	return 0;
+ }
+--- tools/kmod.h
++++ tools/kmod.h
+@@ -8,6 +8,9 @@
+ #include <stdio.h>
+ 
+ #include <shared/macro.h>
++#ifdef __APPLE__
++#include <shared/missing.h>
++#endif
+ 
+ struct kmod_cmd {
+ 	const char *name;

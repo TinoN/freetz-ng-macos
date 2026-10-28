@@ -1,0 +1,69 @@
+--- macos/compat.h
++++ macos/compat.h
+@@ -0,0 +1,11 @@
++#ifndef _COMPAT_H
++#define _COMPAT_H
++/* macOS: force-included replacement for the used glibc extensions */
++#include <alloca.h>
++#include <string.h>
++#define strdupa(s) \
++  ({ const char *__s = (s); size_t __n = strlen(__s) + 1; \
++     (char *) memcpy(alloca(__n), __s, __n); })
++/* libelf: use the types of <elf.h> instead of its own */
++#define __LIBELF_HEADER_ELF_H <elf.h>
++#endif
+--- macos/sys/xattr.h
++++ macos/sys/xattr.h
+@@ -0,0 +1,8 @@
++#ifndef _COMPAT_SYS_XATTR_H
++#define _COMPAT_SYS_XATTR_H
++/* macOS: the xattr functions have additional position and options arguments */
++#include_next <sys/xattr.h>
++#define listxattr(path, list, size) listxattr(path, list, size, 0)
++#define getxattr(path, name, value, size) getxattr(path, name, value, size, 0, 0)
++#define setxattr(path, name, value, size, flags) setxattr(path, name, value, size, 0, flags)
++#endif
+--- src/dso.c
++++ src/dso.c
+@@ -274,7 +274,7 @@
+   int i, j, k, last, *sections, *invsections;
+   DSO *dso = NULL;
+   struct PLArch *plarch;
+-  extern struct PLArch __start_pl_arch[], __stop_pl_arch[];
++  extern struct PLArch __start_pl_arch[] PL_ARCH_START, __stop_pl_arch[] PL_ARCH_STOP;
+ 
+   elf = elf_begin (fd, ELF_C_READ, NULL);
+   if (elf == NULL)
+--- src/layout.c
++++ src/layout.c
+@@ -227,7 +227,7 @@
+   for (arch = 0; arch < narches; ++arch)
+     {
+       struct PLArch *plarch;
+-      extern struct PLArch __start_pl_arch[], __stop_pl_arch[];
++      extern struct PLArch __start_pl_arch[] PL_ARCH_START, __stop_pl_arch[] PL_ARCH_STOP;
+       int i, j, k, m, done, class;
+       GElf_Addr mmap_start, mmap_base, mmap_end, mmap_fin, max_page_size;
+       GElf_Addr base, size;
+--- src/prelink.h
++++ src/prelink.h
+@@ -316,8 +316,18 @@
+ 				       GElf_Addr size);
+ int get_sym_from_iterator (struct data_iterator *it, GElf_Sym *sym);
+ 
++#ifdef __APPLE__
++/* Mach-O: section names need a segment, start/stop symbols have special names */
++# define PL_ARCH_SECTION "__DATA,pl_arch"
++# define PL_ARCH_START __asm("section$start$__DATA$pl_arch")
++# define PL_ARCH_STOP __asm("section$end$__DATA$pl_arch")
++#else
++# define PL_ARCH_SECTION "pl_arch"
++# define PL_ARCH_START
++# define PL_ARCH_STOP
++#endif
+ #define PL_ARCH \
+-static struct PLArch plarch __attribute__((section("pl_arch"),used))
++static struct PLArch plarch __attribute__((section(PL_ARCH_SECTION),used))
+ 
+ #define addr_adjust(addr, start, adjust)	\
+   do {						\

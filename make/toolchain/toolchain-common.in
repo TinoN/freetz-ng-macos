@@ -11,6 +11,12 @@ TOOLCHAIN_HOST_CFLAGS+=-fno-stack-protector
 
 endif
 
+# macOS: the old zlib of binutils and gcc defines fdopen() as NULL if TARGET_OS_MAC is set,
+# which breaks <stdio.h>. A self-referencing macro prevents this and calls the real function.
+ifeq ($(HOST_OS),Darwin)
+TOOLCHAIN_HOST_CFLAGS+=-Dfdopen=fdopen
+endif
+
 
 GCC_COMMON_CONFIGURE_OPTIONS_HW_CAPABILITIES:=
 #

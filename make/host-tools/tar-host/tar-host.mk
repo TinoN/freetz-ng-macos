@@ -15,6 +15,11 @@ $(PKG)_TARGET_BINARY:=$(TOOLS_DIR)/tar-gnu
 
 $(PKG)_CONFIGURE_OPTIONS += --without-selinux
 $(PKG)_CONFIGURE_OPTIONS += --disable-acl
+# macOS: iconv and gettext are not part of libc and src/Makefile misses $(LIBICONV) and $(LIBINTL)
+ifeq ($(HOST_OS),Darwin)
+$(PKG)_CONFIGURE_ENV += LIBS=-liconv
+$(PKG)_CONFIGURE_OPTIONS += --disable-nls
+endif
 ifeq ($(strip $(FREETZ_ANCIENT_SYSTEM)),y)
 $(PKG)_CONFIGURE_OPTIONS += --disable-year2038
 endif

@@ -1,5 +1,13 @@
 
+HOST_OS:=$(shell uname -s)
+ifeq ($(HOST_OS),Darwin)
+# replacements for headers of glibc like <elf.h>, used by host-tools and the kernel
+HOST_MACOS_INCLUDE_DIR:=$(FREETZ_BASE_DIR)/include/macos
+# strip of Xcode has no options for ELF sections
+HOST_STRIP:=strip
+else
 HOST_STRIP:=strip --strip-all -R .note -R .comment
+endif
 HOSTCC:=gcc
 HOST_ARCH:=$(shell $(HOSTCC) -dumpmachine | sed -e s'/-.*//' \
 	-e 's/sparc.*/sparc/' \
@@ -14,5 +22,9 @@ HOST_ARCH:=$(shell $(HOSTCC) -dumpmachine | sed -e s'/-.*//' \
 	-e 's/cris.*/cris/' \
 	-e 's/i[3-9]86/i386/' \
 	)
+ifeq ($(HOST_OS),Darwin)
+GNU_HOST_NAME:=$(shell $(HOSTCC) -dumpmachine)
+else
 GNU_HOST_NAME:=$(HOST_ARCH)-pc-linux-gnu
+endif
 

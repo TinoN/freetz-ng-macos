@@ -26,6 +26,22 @@ ENVIRA_LAST_REV:=.envira.log
 ENVIRA_REV_TOOL:=tools/freetz_revision
 ENVIRA_PATH_REL:=tools/path
 ENVIRA_PATH_ABS:=$(shell realpath $(ENVIRA_PATH_REL))
+
+# macOS: use the GNU tools from Homebrew instead of the BSD tools of the system
+ifeq ($(shell uname -s),Darwin)
+ENVIRA_PATH_MACOS:=$(shell tools/macos-path)
+ifeq ($(ENVIRA_PATH_MACOS),)
+$(error Homebrew with GNU tools is required on macOS, see docs/prerequisites/README.md)
+endif
+ifeq ($(findstring $(ENVIRA_PATH_MACOS):,$(PATH)),)
+export PATH:=$(ENVIRA_PATH_MACOS):$(PATH)
+endif
+# the make of Xcode is too old, continue with GNU make
+ifneq ($(filter 3.7% 3.80 3.81,$(MAKE_VERSION)),)
+MAKE:=make
+endif
+endif
+
 ENVIRA_SYS_LANG:=$(shell locale | sed -n 's/^LANG=//p')
 ENVIRA_MAKE_VARS:=$(ENVIRA_MARK)=y
 ENVIRA_MAKE_VARS+=SYS_LANG=$(ENVIRA_SYS_LANG)
@@ -206,6 +222,13 @@ ifeq ($(shell uname -o),Cygwin)
 $(error Cygwin is not supported! Please use a real Linux environment)
 endif
 
+# macOS: APFS is case-insensitive by default, but e.g. the kernel sources need case-sensitivity
+ifeq ($(shell uname -s),Darwin)
+ifeq ($(shell [ -e mAKEFILE ] && echo y),y)
+$(error Your filesystem is case-insensitive! Please use a case-sensitive APFS volume, see docs/prerequisites/README.md)
+endif
+endif
+
 # git-svn removes empty directories, check for one of them
 ifneq (OK,$(shell [ -d make/pkgs/mod/files/root/sys ] && echo OK))
 $(error The empty directory root/sys is missing! Please do a clean checkout)
@@ -291,7 +314,7 @@ endif
 # check gcc for ccache
 ifeq ($(FREETZ_TOOLCHAIN_CCACHE),y)
 ifneq ($(FREETZ_DOWNLOAD_TOOLCHAIN),y)
-ifneq ($(shell test "$(shell gcc -dumpversion)" -ge 10 && echo y),y)
+ifneq ($(shell test "$(shell gcc -dumpversion | sed 's/\..*//')" -ge 10 && echo y),y)
 DLCHG:=$(shell echo 'y' ; sed 's/^FREETZ_TOOLCHAIN_CCACHE=.*/\# FREETZ_TOOLCHAIN_CCACHE is not set/' -i $(TOPDIR)/.config)
 $(warning You have installed gcc older than version 10, ccache automatically disabled.)
 endif
@@ -315,6 +338,18 @@ DLCHG:=$(shell echo 'y' ; sed 's/^FREETZ_HOSTTOOLS_DOWNLOAD=.*/\# FREETZ_HOSTTOO
 $(warning You have no x86_64 CPU, precompiled (download) host-tools automatically disabled.)
 endif
 endif
+# check macos for linux binaries
+ifeq ($(shell uname -s),Darwin)
+ifeq ($(FREETZ_DOWNLOAD_TOOLCHAIN),y)
+DLCHG:=$(shell echo 'y' ; sed 's/^\# FREETZ_BUILD_TOOLCHAIN .*/FREETZ_BUILD_TOOLCHAIN=y/' -i $(TOPDIR)/.config)
+DLCHG:=$(shell echo 'y' ; sed 's/^FREETZ_DOWNLOAD_TOOLCHAIN=.*/\# FREETZ_DOWNLOAD_TOOLCHAIN is not set/' -i $(TOPDIR)/.config)
+$(warning You are running macOS, precompiled (download) toolchains automatically disabled.)
+endif
+ifeq ($(FREETZ_HOSTTOOLS_DOWNLOAD),y)
+DLCHG:=$(shell echo 'y' ; sed 's/^FREETZ_HOSTTOOLS_DOWNLOAD=.*/\# FREETZ_HOSTTOOLS_DOWNLOAD is not set/' -i $(TOPDIR)/.config)
+$(warning You are running macOS, precompiled (download) host-tools automatically disabled.)
+endif
+else
 # check cpu for AVX2
 ifneq ($(shell grep -q ' avx2 ' /proc/cpuinfo && echo y),y)
 ifeq ($(FREETZ_DOWNLOAD_TOOLCHAIN),y)
@@ -325,6 +360,7 @@ endif
 ifeq ($(FREETZ_HOSTTOOLS_DOWNLOAD),y)
 DLCHG:=$(shell echo 'y' ; sed 's/^FREETZ_HOSTTOOLS_DOWNLOAD=.*/\# FREETZ_HOSTTOOLS_DOWNLOAD is not set/' -i $(TOPDIR)/.config)
 $(warning You have no CPU with AVX2 support, precompiled (download) host-tools automatically disabled.)
+endif
 endif
 endif
 # check debian for <11

@@ -5,14 +5,33 @@ PACKAGES="$PARENT/tools/.prerequisites"
 [ -x "$(command -v sudo)" ] && SUDO="sudo" || SUDO=""
 [ -x "$(command -v apt)"  ] && APT="apt"   || APT="apt-get"
 
+# macOS: system headers are in the SDK, Homebrew provides the rest as symlinked directories
+# Linux-only requisites are skipped, because they have no macOS counterpart
+if [ "$(uname -s)" == "Darwin" ]; then
+	DARWIN_FIND="-L"
+	# brew is not in PATH without 'brew shellenv', use its default prefixes then
+	BREW_PREFIX="$(brew --prefix 2>/dev/null)"
+	for p in /opt/homebrew /usr/local; do
+		[ -z "$BREW_PREFIX" ] && [ -x "$p/bin/brew" ] && BREW_PREFIX="$p"
+	done
+	DARWIN_INCLUDES="$(xcrun --show-sdk-path 2>/dev/null)/usr/include${BREW_PREFIX:+ $BREW_PREFIX/include}"
+	DARWIN_PKGCONFIG="${BREW_PREFIX:+$BREW_PREFIX/lib/pkgconfig/}"
+	# depmod is built as kmod-host
+	DARWIN_SKIPPED="ldconfig depmod sys/capability.h libatomic.so libsqlite3.so"
+	# the locale data of uClibc is generated from glibc's locale sources by python3
+	DARWIN_REQUIRED="program python3"
+	# fakeroot does not work with the SIP protected bash of macOS, fwmod needs the one of Homebrew
+	[ -n "$BREW_PREFIX" ] && DARWIN_REQUIRED="$DARWIN_REQUIRED"$'\n'"binary $BREW_PREFIX/bin/bash" || DARWIN_REQUIRED="$DARWIN_REQUIRED"$'\n'"program brew"
+fi
+
 
 check_requisite() {
 	case "$2" in
 		pkgconf)
-			[ -n "$(find /usr/lib*/pkgconfig/ /usr/local/lib*/pkgconfig/ /usr/lib/*/pkgconfig/ -name "$1" 2>/dev/null)" ]
+			[ -n "$(find /usr/lib*/pkgconfig/ /usr/local/lib*/pkgconfig/ /usr/lib/*/pkgconfig/ $DARWIN_PKGCONFIG -name "$1" 2>/dev/null)" ]
 			;;
 		pkgconf32)
-			[ -n "$(find /usr/lib/pkgconfig/  /usr/local/lib/pkgconfig/  /usr/lib/*/pkgconfig/ -name "$1" 2>/dev/null | grep -v 'x86_64')" ]
+			[ -n "$(find /usr/lib/pkgconfig/  /usr/local/lib/pkgconfig/  /usr/lib/*/pkgconfig/ $DARWIN_PKGCONFIG -name "$1" 2>/dev/null | grep -v 'x86_64')" ]
 			;;
 		program)
 			[ -x "$(command -v $1)" ]
@@ -27,7 +46,7 @@ check_requisite() {
 			ldconfig -p | grep -v 'x86-64' | grep -Eq "^[[:space:]]*$1(\.[01])* "
 			;;
 		header)
-			[ -n "$(find /usr/include/ /usr/local/include/ -path "*/$1" 2>/dev/null)" ]
+			[ -n "$(find $DARWIN_FIND /usr/include/ /usr/local/include/ $DARWIN_INCLUDES -path "*/$1" 2>/dev/null)" ]
 			;;
 		*)
 			false
@@ -47,7 +66,7 @@ failed_requisite() {
 			echo "ERROR: The program '$1' was not found in path"
 			;;
 		binary)
-			echo "ERROR: The exeutabe binary '$1' was not found"
+			echo "ERROR: The executable binary '$1' was not found"
 			;;
 		lib)
 			echo "ERROR: The library '$1' was not found in /etc/ld.so.cache"
@@ -81,16 +100,18 @@ makefile_internal() {
 		done
 		[ "$MODE" == "and" -a "$ands" != "y" ] && mandatory='n'
 		[ "$mandatory" != 'y' ] && continue
+		[[ " $DARWIN_SKIPPED " == *" $file "* ]] && continue
 		# check installed
 		check_requisite "$file" "$parser" && continue
 		failed_requisite "$file" "$parser"
 		retval=1
-	done < <(sed 's/#.*//g;/^[ \t]*$/d' "$PARENT/.prerequisites" 2>/dev/null)
+	done < <(sed 's/#.*//g;/^[ \t]*$/d' "$PARENT/.prerequisites" 2>/dev/null; echo "$DARWIN_REQUIRED")
 	exit $retval
 }
 
 
 detect_linux() {
+	[ "$(uname -s)" == "Darwin" ] && echo "macOS" && return
 	NAME="$(sed -rn 's/^NAME=//p' /etc/os-release 2>/dev/null)"
 	NAME="$(echo $NAME | sed 's/"//g;s/ *Linux *//;s/ .*//;s/\..*//')"
 	VERSION="$(sed -rn 's/^VERSION=//p' /etc/os-release 2>/dev/null)"
@@ -122,6 +143,7 @@ install_requisite() {
 		Fedora*)                                    $SUDO dnf --refresh  install $DOY $vals || exit 1 ;;
 		Debian*|Devuan*|LMDE*) $SUDO $APT update && $SUDO $APT           install $DOY $vals || exit 1 ;;
 		Ubuntu*|Mint*)         $SUDO $APT update && $SUDO $APT           install $DOY $vals || exit 1 ;;
+		macOS*)                                     brew                 install      $vals || exit 1 ;;
 		*)                     echo 'No known installer'                                    && exit 1 ;;
 	esac
 	exit 0

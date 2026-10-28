@@ -14,6 +14,7 @@ Es gibt folgende Möglichkeiten die benötigten Pakete (prerequisites) zu instal
   - [Mint](#mint)
   - [Kali](#kali)
   - [Arch](#arch)
+  - [macOS](#macos) (kein Linux, aber ebenfalls getestet)
   - sonst keine
 
 ### Problematische Distributionen
@@ -250,4 +251,74 @@ Das meiste wird bei Kali sowieso schon dabei installiert sein.
 
 ### Arch
 Unter Arch wurde das Metapackage [freetz-ng-tools](https://aur.archlinux.org/packages/freetz-ng-tools-git)<sup>AUR</sup> erfolgreich zum Bauen benutzt.
+
+### macOS
+Freetz-NG lässt sich auch nativ unter macOS bauen, ohne VM oder Container.
+Getestet wurde bisher nur macOS 26 auf Intel (x86_64) mit Homebrew unter `/usr/local`.
+Gebaut wurde dabei ein Image für die FRITZ!Box 7530 mit FRITZ!OS 8.25.
+Die getesteten Toolchains sind gcc 8.4 mit binutils 2.31.1 für den Kernel und gcc 13.4 mit binutils 2.43.1 und uClibc-ng 1.0.59 für das Ziel.
+Andere FRITZ!Boxen, andere Toolchains und Macs mit Apple Silicon sind ungetestet, die bekannten Lücken stehen unter "Einschränkungen".
+Da die vorkompilierten Toolchains und Host-Tools Linux-Programme sind, werden diese unter macOS immer selbst gebaut.
+Der erste Build dauert deshalb deutlich länger als unter Linux.
+
+  - Xcode Command Line Tools und [Homebrew](https://brew.sh) installieren:
+```
+xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+  - Case-sensitive Volume anlegen und Freetz-NG darin auschecken:<br>
+APFS unterscheidet standardmäßig nicht zwischen Groß- und Kleinschreibung, die Quellen des Kernels brauchen dies aber.
+Ein Sparse-Image mit "Case-sensitive APFS" wächst nur mit dem Inhalt und lässt sich ohne sudo anlegen und einhängen.
+Auf einem Volume ohne Unterscheidung bricht `make` mit einem Hinweis ab.
+```
+hdiutil create -size 100g -type SPARSEBUNDLE -fs "Case-sensitive APFS" -volname Freetz ~/freetz.sparsebundle
+mkdir -p ~/freetz && hdiutil attach -nobrowse -mountpoint ~/freetz ~/freetz.sparsebundle
+git clone https://github.com/Freetz-NG/freetz-ng ~/freetz/freetz-ng
+```
+Nach einem Neustart muss das Image erneut mit `hdiutil attach` eingehängt werden.
+
+  - Benötigte Pakete mit Homebrew installieren:
+```
+cd ~/freetz/freetz-ng
+tools/prerequisites install
+```
+Dies entspricht:
+```
+brew install %%macOS%%
+```
+
+  - Firmware bauen, in `make menuconfig` wird die eigene FRITZ!Box und FRITZ!OS-Version ausgewählt:
+```
+cd ~/freetz/freetz-ng
+make menuconfig
+make
+```
+Das fertige Image liegt danach wie unter Linux in `images/`.
+
+  - GNU-Tools:<br>
+Freetz-NG benötigt die GNU-Versionen von make, sed, find, tar, grep, awk und coreutils.
+Unter macOS stellt das `Makefile` mit `tools/macos-path` die GNU-Tools von Homebrew automatisch vor die BSD-Tools des Systems, auch wenn `make` von Xcode aufgerufen wird.
+Werden Skripte aus `tools/` direkt aufgerufen, muss der `PATH` vorher selbst gesetzt werden:
+```
+export PATH="$(tools/macos-path):$PATH"
+```
+
+  - Geschwindigkeit:<br>
+macOS prüft jedes neu erzeugte Programm, was die vielen Testprogramme von `configure` stark ausbremst.
+Ist das Terminal unter "Systemeinstellungen > Datenschutz & Sicherheit > Entwicklertools" freigegeben, entfällt diese Prüfung.
+
+  - Einschränkungen:<br>
+`fakeroot` funktioniert nicht mit den von SIP geschützten Programmen des Systems (`/bin`, `/usr/bin`, auch nicht als `#! /usr/bin/env` von Skripten).
+Freetz-NG ruft deshalb in `fwmod` die betroffenen Skripte über `bash` auf.
+Dafür wird die `bash` von Homebrew benötigt, `tools/prerequisites` prüft, ob sie installiert ist.
+Die Alternative `pseudo` wird unter macOS nicht unterstützt.
+Die Anpassung von gcc an die libc++ von clang gibt es nur für gcc 8.3, 8.4, 9.3 und 9.4.
+Außer gcc 8.4 und 13.4 ist keine gcc-Version unter macOS getestet.
+Die Locale-Daten aus der glibc erzeugt Freetz-NG nur für die separate uClibc-ng, nicht für die älteren uClibc-Versionen.
+Auf Apple Silicon wird Homebrew unter `/opt/homebrew` gefunden, der Build selbst ist dort aber ungetestet und ältere gcc-Versionen kennen macOS auf arm64 nicht als Host.
+
+  - Locales:<br>
+Die uClibc übernimmt beim Bauen die Locale-Daten des Systems, unter Linux die der glibc.
+Damit ein unter macOS gebautes Image die gleichen Daten enthält, erzeugt Freetz-NG sie dort aus den mitgelieferten Locale-Quellen der glibc, siehe `make/toolchain/target/uclibc/glibc-locale/README.md`.
 

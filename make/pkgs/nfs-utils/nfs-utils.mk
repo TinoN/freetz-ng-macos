@@ -36,6 +36,11 @@ $(PKG)_CONFIGURE_OPTIONS += --disable-nfsv4
 $(PKG)_CONFIGURE_OPTIONS += --disable-mount
 $(PKG)_CONFIGURE_OPTIONS += --disable-gss
 $(PKG)_CONFIGURE_OPTIONS += --disable-uuid
+# macOS: the rpcgen of the system generates code for its own RPC headers, use the one of Linux
+ifeq ($(HOST_OS),Darwin)
+$(PKG)_DEPENDS_ON += rpcsvc-proto-host
+$(PKG)_CONFIGURE_OPTIONS += --with-rpcgen=$(FREETZ_BASE_DIR)/$(TOOLS_DIR)/rpcgen
+endif
 
 $(PKG)_CFLAGS := $(TARGET_CFLAGS)
 ifneq ($(strip $(FREETZ_TARGET_UCLIBC_SUPPORTS_rpc)),y)

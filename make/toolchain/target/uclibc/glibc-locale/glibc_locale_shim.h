@@ -1,0 +1,254 @@
+/*
+ * glibc locale emulation for the locale generators of uClibc-ng on macOS.
+ *
+ * gen_locale, gen_wctype and gen_wc8bit query the locale data of the build
+ * host. To get the same tables as on a Linux host with glibc, this header is
+ * force-included into them and redirects the used functions to a shim which
+ * serves data converted from glibc's locale sources.
+ */
+#ifndef GLIBC_LOCALE_SHIM_H
+#define GLIBC_LOCALE_SHIM_H
+
+#include <ctype.h>
+#include <langinfo.h>
+#include <locale.h>
+#include <wchar.h>
+#include <wctype.h>
+
+enum glibc_shim_item {
+	GLIBC_SHIM_ITEM_ABDAY_1, GLIBC_SHIM_ITEM_ABDAY_2, GLIBC_SHIM_ITEM_ABDAY_3,
+	GLIBC_SHIM_ITEM_ABDAY_4, GLIBC_SHIM_ITEM_ABDAY_5, GLIBC_SHIM_ITEM_ABDAY_6,
+	GLIBC_SHIM_ITEM_ABDAY_7,
+	GLIBC_SHIM_ITEM_DAY_1, GLIBC_SHIM_ITEM_DAY_2, GLIBC_SHIM_ITEM_DAY_3,
+	GLIBC_SHIM_ITEM_DAY_4, GLIBC_SHIM_ITEM_DAY_5, GLIBC_SHIM_ITEM_DAY_6,
+	GLIBC_SHIM_ITEM_DAY_7,
+	GLIBC_SHIM_ITEM_ABMON_1, GLIBC_SHIM_ITEM_ABMON_2, GLIBC_SHIM_ITEM_ABMON_3,
+	GLIBC_SHIM_ITEM_ABMON_4, GLIBC_SHIM_ITEM_ABMON_5, GLIBC_SHIM_ITEM_ABMON_6,
+	GLIBC_SHIM_ITEM_ABMON_7, GLIBC_SHIM_ITEM_ABMON_8, GLIBC_SHIM_ITEM_ABMON_9,
+	GLIBC_SHIM_ITEM_ABMON_10, GLIBC_SHIM_ITEM_ABMON_11, GLIBC_SHIM_ITEM_ABMON_12,
+	GLIBC_SHIM_ITEM_MON_1, GLIBC_SHIM_ITEM_MON_2, GLIBC_SHIM_ITEM_MON_3,
+	GLIBC_SHIM_ITEM_MON_4, GLIBC_SHIM_ITEM_MON_5, GLIBC_SHIM_ITEM_MON_6,
+	GLIBC_SHIM_ITEM_MON_7, GLIBC_SHIM_ITEM_MON_8, GLIBC_SHIM_ITEM_MON_9,
+	GLIBC_SHIM_ITEM_MON_10, GLIBC_SHIM_ITEM_MON_11, GLIBC_SHIM_ITEM_MON_12,
+	GLIBC_SHIM_ITEM_AM_STR, GLIBC_SHIM_ITEM_PM_STR,
+	GLIBC_SHIM_ITEM_D_T_FMT, GLIBC_SHIM_ITEM_D_FMT, GLIBC_SHIM_ITEM_T_FMT,
+	GLIBC_SHIM_ITEM_T_FMT_AMPM, GLIBC_SHIM_ITEM_ERA, GLIBC_SHIM_ITEM_ERA_YEAR,
+	GLIBC_SHIM_ITEM_ERA_D_FMT, GLIBC_SHIM_ITEM_ALT_DIGITS,
+	GLIBC_SHIM_ITEM_ERA_D_T_FMT, GLIBC_SHIM_ITEM_ERA_T_FMT,
+	GLIBC_SHIM_ITEM_RADIXCHAR, GLIBC_SHIM_ITEM_THOUSEP, GLIBC_SHIM_ITEM_GROUPING,
+	GLIBC_SHIM_ITEM_INT_CURR_SYMBOL, GLIBC_SHIM_ITEM_CURRENCY_SYMBOL,
+	GLIBC_SHIM_ITEM_MON_DECIMAL_POINT, GLIBC_SHIM_ITEM_MON_THOUSANDS_SEP,
+	GLIBC_SHIM_ITEM_MON_GROUPING, GLIBC_SHIM_ITEM_POSITIVE_SIGN,
+	GLIBC_SHIM_ITEM_NEGATIVE_SIGN, GLIBC_SHIM_ITEM_INT_FRAC_DIGITS,
+	GLIBC_SHIM_ITEM_FRAC_DIGITS, GLIBC_SHIM_ITEM_P_CS_PRECEDES,
+	GLIBC_SHIM_ITEM_P_SEP_BY_SPACE, GLIBC_SHIM_ITEM_N_CS_PRECEDES,
+	GLIBC_SHIM_ITEM_N_SEP_BY_SPACE, GLIBC_SHIM_ITEM_P_SIGN_POSN,
+	GLIBC_SHIM_ITEM_N_SIGN_POSN, GLIBC_SHIM_ITEM_INT_P_CS_PRECEDES,
+	GLIBC_SHIM_ITEM_INT_P_SEP_BY_SPACE, GLIBC_SHIM_ITEM_INT_N_CS_PRECEDES,
+	GLIBC_SHIM_ITEM_INT_N_SEP_BY_SPACE, GLIBC_SHIM_ITEM_INT_P_SIGN_POSN,
+	GLIBC_SHIM_ITEM_INT_N_SIGN_POSN, GLIBC_SHIM_ITEM_CRNCYSTR,
+	GLIBC_SHIM_ITEM_YESEXPR, GLIBC_SHIM_ITEM_NOEXPR, GLIBC_SHIM_ITEM_YESSTR,
+	GLIBC_SHIM_ITEM_NOSTR,
+	GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT0_MB, GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT1_MB,
+	GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT2_MB, GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT3_MB,
+	GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT4_MB, GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT5_MB,
+	GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT6_MB, GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT7_MB,
+	GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT8_MB, GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT9_MB,
+	GLIBC_SHIM_ITEM_CODESET,
+	GLIBC_SHIM_ITEMS
+};
+
+/* Replace the item names of the host with the ones of glibc */
+#undef ABDAY_1
+#undef ABDAY_2
+#undef ABDAY_3
+#undef ABDAY_4
+#undef ABDAY_5
+#undef ABDAY_6
+#undef ABDAY_7
+#undef DAY_1
+#undef DAY_2
+#undef DAY_3
+#undef DAY_4
+#undef DAY_5
+#undef DAY_6
+#undef DAY_7
+#undef ABMON_1
+#undef ABMON_2
+#undef ABMON_3
+#undef ABMON_4
+#undef ABMON_5
+#undef ABMON_6
+#undef ABMON_7
+#undef ABMON_8
+#undef ABMON_9
+#undef ABMON_10
+#undef ABMON_11
+#undef ABMON_12
+#undef MON_1
+#undef MON_2
+#undef MON_3
+#undef MON_4
+#undef MON_5
+#undef MON_6
+#undef MON_7
+#undef MON_8
+#undef MON_9
+#undef MON_10
+#undef MON_11
+#undef MON_12
+#undef AM_STR
+#undef PM_STR
+#undef D_T_FMT
+#undef D_FMT
+#undef T_FMT
+#undef T_FMT_AMPM
+#undef ERA
+#undef ERA_D_FMT
+#undef ALT_DIGITS
+#undef ERA_D_T_FMT
+#undef ERA_T_FMT
+#undef RADIXCHAR
+#undef THOUSEP
+#undef YESEXPR
+#undef NOEXPR
+#undef YESSTR
+#undef NOSTR
+#undef CRNCYSTR
+#undef CODESET
+
+#define ABDAY_1 GLIBC_SHIM_ITEM_ABDAY_1
+#define ABDAY_2 GLIBC_SHIM_ITEM_ABDAY_2
+#define ABDAY_3 GLIBC_SHIM_ITEM_ABDAY_3
+#define ABDAY_4 GLIBC_SHIM_ITEM_ABDAY_4
+#define ABDAY_5 GLIBC_SHIM_ITEM_ABDAY_5
+#define ABDAY_6 GLIBC_SHIM_ITEM_ABDAY_6
+#define ABDAY_7 GLIBC_SHIM_ITEM_ABDAY_7
+#define DAY_1 GLIBC_SHIM_ITEM_DAY_1
+#define DAY_2 GLIBC_SHIM_ITEM_DAY_2
+#define DAY_3 GLIBC_SHIM_ITEM_DAY_3
+#define DAY_4 GLIBC_SHIM_ITEM_DAY_4
+#define DAY_5 GLIBC_SHIM_ITEM_DAY_5
+#define DAY_6 GLIBC_SHIM_ITEM_DAY_6
+#define DAY_7 GLIBC_SHIM_ITEM_DAY_7
+#define ABMON_1 GLIBC_SHIM_ITEM_ABMON_1
+#define ABMON_2 GLIBC_SHIM_ITEM_ABMON_2
+#define ABMON_3 GLIBC_SHIM_ITEM_ABMON_3
+#define ABMON_4 GLIBC_SHIM_ITEM_ABMON_4
+#define ABMON_5 GLIBC_SHIM_ITEM_ABMON_5
+#define ABMON_6 GLIBC_SHIM_ITEM_ABMON_6
+#define ABMON_7 GLIBC_SHIM_ITEM_ABMON_7
+#define ABMON_8 GLIBC_SHIM_ITEM_ABMON_8
+#define ABMON_9 GLIBC_SHIM_ITEM_ABMON_9
+#define ABMON_10 GLIBC_SHIM_ITEM_ABMON_10
+#define ABMON_11 GLIBC_SHIM_ITEM_ABMON_11
+#define ABMON_12 GLIBC_SHIM_ITEM_ABMON_12
+#define MON_1 GLIBC_SHIM_ITEM_MON_1
+#define MON_2 GLIBC_SHIM_ITEM_MON_2
+#define MON_3 GLIBC_SHIM_ITEM_MON_3
+#define MON_4 GLIBC_SHIM_ITEM_MON_4
+#define MON_5 GLIBC_SHIM_ITEM_MON_5
+#define MON_6 GLIBC_SHIM_ITEM_MON_6
+#define MON_7 GLIBC_SHIM_ITEM_MON_7
+#define MON_8 GLIBC_SHIM_ITEM_MON_8
+#define MON_9 GLIBC_SHIM_ITEM_MON_9
+#define MON_10 GLIBC_SHIM_ITEM_MON_10
+#define MON_11 GLIBC_SHIM_ITEM_MON_11
+#define MON_12 GLIBC_SHIM_ITEM_MON_12
+#define AM_STR GLIBC_SHIM_ITEM_AM_STR
+#define PM_STR GLIBC_SHIM_ITEM_PM_STR
+#define D_T_FMT GLIBC_SHIM_ITEM_D_T_FMT
+#define D_FMT GLIBC_SHIM_ITEM_D_FMT
+#define T_FMT GLIBC_SHIM_ITEM_T_FMT
+#define T_FMT_AMPM GLIBC_SHIM_ITEM_T_FMT_AMPM
+#define ERA GLIBC_SHIM_ITEM_ERA
+#define ERA_YEAR GLIBC_SHIM_ITEM_ERA_YEAR
+#define ERA_D_FMT GLIBC_SHIM_ITEM_ERA_D_FMT
+#define ALT_DIGITS GLIBC_SHIM_ITEM_ALT_DIGITS
+#define ERA_D_T_FMT GLIBC_SHIM_ITEM_ERA_D_T_FMT
+#define ERA_T_FMT GLIBC_SHIM_ITEM_ERA_T_FMT
+#define RADIXCHAR GLIBC_SHIM_ITEM_RADIXCHAR
+#define THOUSEP GLIBC_SHIM_ITEM_THOUSEP
+#define GROUPING GLIBC_SHIM_ITEM_GROUPING
+#define INT_CURR_SYMBOL GLIBC_SHIM_ITEM_INT_CURR_SYMBOL
+#define CURRENCY_SYMBOL GLIBC_SHIM_ITEM_CURRENCY_SYMBOL
+#define MON_DECIMAL_POINT GLIBC_SHIM_ITEM_MON_DECIMAL_POINT
+#define MON_THOUSANDS_SEP GLIBC_SHIM_ITEM_MON_THOUSANDS_SEP
+#define MON_GROUPING GLIBC_SHIM_ITEM_MON_GROUPING
+#define POSITIVE_SIGN GLIBC_SHIM_ITEM_POSITIVE_SIGN
+#define NEGATIVE_SIGN GLIBC_SHIM_ITEM_NEGATIVE_SIGN
+#define INT_FRAC_DIGITS GLIBC_SHIM_ITEM_INT_FRAC_DIGITS
+#define FRAC_DIGITS GLIBC_SHIM_ITEM_FRAC_DIGITS
+#define P_CS_PRECEDES GLIBC_SHIM_ITEM_P_CS_PRECEDES
+#define P_SEP_BY_SPACE GLIBC_SHIM_ITEM_P_SEP_BY_SPACE
+#define N_CS_PRECEDES GLIBC_SHIM_ITEM_N_CS_PRECEDES
+#define N_SEP_BY_SPACE GLIBC_SHIM_ITEM_N_SEP_BY_SPACE
+#define P_SIGN_POSN GLIBC_SHIM_ITEM_P_SIGN_POSN
+#define N_SIGN_POSN GLIBC_SHIM_ITEM_N_SIGN_POSN
+#define INT_P_CS_PRECEDES GLIBC_SHIM_ITEM_INT_P_CS_PRECEDES
+#define INT_P_SEP_BY_SPACE GLIBC_SHIM_ITEM_INT_P_SEP_BY_SPACE
+#define INT_N_CS_PRECEDES GLIBC_SHIM_ITEM_INT_N_CS_PRECEDES
+#define INT_N_SEP_BY_SPACE GLIBC_SHIM_ITEM_INT_N_SEP_BY_SPACE
+#define INT_P_SIGN_POSN GLIBC_SHIM_ITEM_INT_P_SIGN_POSN
+#define INT_N_SIGN_POSN GLIBC_SHIM_ITEM_INT_N_SIGN_POSN
+#define CRNCYSTR GLIBC_SHIM_ITEM_CRNCYSTR
+#define YESEXPR GLIBC_SHIM_ITEM_YESEXPR
+#define NOEXPR GLIBC_SHIM_ITEM_NOEXPR
+#define YESSTR GLIBC_SHIM_ITEM_YESSTR
+#define NOSTR GLIBC_SHIM_ITEM_NOSTR
+#define _NL_CTYPE_OUTDIGIT0_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT0_MB
+#define _NL_CTYPE_OUTDIGIT1_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT1_MB
+#define _NL_CTYPE_OUTDIGIT2_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT2_MB
+#define _NL_CTYPE_OUTDIGIT3_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT3_MB
+#define _NL_CTYPE_OUTDIGIT4_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT4_MB
+#define _NL_CTYPE_OUTDIGIT5_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT5_MB
+#define _NL_CTYPE_OUTDIGIT6_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT6_MB
+#define _NL_CTYPE_OUTDIGIT7_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT7_MB
+#define _NL_CTYPE_OUTDIGIT8_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT8_MB
+#define _NL_CTYPE_OUTDIGIT9_MB GLIBC_SHIM_ITEM__NL_CTYPE_OUTDIGIT9_MB
+#define CODESET GLIBC_SHIM_ITEM_CODESET
+
+/* Redirect the queries of the generators to the shim */
+char *glibc_shim_setlocale(int category, const char *locale);
+char *glibc_shim_nl_langinfo(int item);
+int glibc_shim_iswalnum(wint_t wc);
+int glibc_shim_iswalpha(wint_t wc);
+int glibc_shim_iswblank(wint_t wc);
+int glibc_shim_iswcntrl(wint_t wc);
+int glibc_shim_iswdigit(wint_t wc);
+int glibc_shim_iswgraph(wint_t wc);
+int glibc_shim_iswlower(wint_t wc);
+int glibc_shim_iswprint(wint_t wc);
+int glibc_shim_iswpunct(wint_t wc);
+int glibc_shim_iswspace(wint_t wc);
+int glibc_shim_iswupper(wint_t wc);
+int glibc_shim_iswxdigit(wint_t wc);
+wint_t glibc_shim_towlower(wint_t wc);
+wint_t glibc_shim_towupper(wint_t wc);
+wctype_t glibc_shim_wctype(const char *name);
+int glibc_shim_iswctype(wint_t wc, wctype_t desc);
+wctrans_t glibc_shim_wctrans(const char *name);
+wint_t glibc_shim_towctrans(wint_t wc, wctrans_t desc);
+
+#define setlocale glibc_shim_setlocale
+#define nl_langinfo glibc_shim_nl_langinfo
+#define iswalnum glibc_shim_iswalnum
+#define iswalpha glibc_shim_iswalpha
+#define iswblank glibc_shim_iswblank
+#define iswcntrl glibc_shim_iswcntrl
+#define iswdigit glibc_shim_iswdigit
+#define iswgraph glibc_shim_iswgraph
+#define iswlower glibc_shim_iswlower
+#define iswprint glibc_shim_iswprint
+#define iswpunct glibc_shim_iswpunct
+#define iswspace glibc_shim_iswspace
+#define iswupper glibc_shim_iswupper
+#define iswxdigit glibc_shim_iswxdigit
+#define towlower glibc_shim_towlower
+#define towupper glibc_shim_towupper
+#define wctype glibc_shim_wctype
+#define iswctype glibc_shim_iswctype
+#define wctrans glibc_shim_wctrans
+#define towctrans glibc_shim_towctrans
+
+#endif

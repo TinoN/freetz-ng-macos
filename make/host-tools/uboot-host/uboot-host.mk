@@ -40,6 +40,7 @@ $($(PKG)_DIR)/.installed: $($(PKG)_BINARIES_TARGET_DIR)
 	$(call UBOOT_HOST_FIXHARDCODED)
 	@touch $@
 
+ifeq ($(OPENSSL_HOST_SHARED),y)
 define $(PKG)_FIXHARDCODED
 	@for binfile in $(UBOOT_HOST_BINARIES_TARGET_DIR); do \
 	for libfile in libcrypto libssl; do \
@@ -47,6 +48,7 @@ define $(PKG)_FIXHARDCODED
 	done ;\
 	done ;
 endef
+endif
 
 $(pkg)-fixhardcoded:
 	$(call UBOOT_HOST_FIXHARDCODED,$(TOOLS_HARDCODED_DIR)/freetz/)

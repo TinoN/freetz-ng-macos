@@ -21,7 +21,8 @@ $(PKG)_DOC_TARGET_DIR      := $($(PKG)_DESTDIR)/doc/$(pkg_short)-$($(PKG)_MAJOR_
 
 $(PKG)_CONFIGURE_OPTIONS += --prefix=$(CMAKE_HOST_DESTDIR)
 $(PKG)_CONFIGURE_OPTIONS += --generator='Unix Makefiles'
-$(PKG)_CONFIGURE_OPTIONS += --enable-ccache
+# ccache of the host is optional, it only speeds up building cmake
+$(PKG)_CONFIGURE_OPTIONS += $(if $(shell command -v ccache),--enable-ccache)
 $(PKG)_CONFIGURE_OPTIONS += --no-qt-gui
 $(PKG)_CONFIGURE_OPTIONS += --no-debugger
 $(PKG)_CONFIGURE_OPTIONS += --no-system-libs
@@ -29,8 +30,8 @@ $(PKG)_CONFIGURE_OPTIONS += --
 $(PKG)_CONFIGURE_OPTIONS += -DCMAKE_USE_OPENSSL=ON
 $(PKG)_CONFIGURE_OPTIONS += -DOPENSSL_ROOT_DIR="$(OPENSSL_HOST_INSTALLDIR)"
 $(PKG)_CONFIGURE_OPTIONS += -DOPENSSL_INCLUDE_DIR="$(OPENSSL_HOST_INSTALLDIR)/include"
-$(PKG)_CONFIGURE_OPTIONS += -DOPENSSL_CRYPTO_LIBRARY="$(OPENSSL_HOST_INSTALLDIR)/lib/libcrypto.so.$(OPENSSL_HOST_LIB_VERSION)"
-$(PKG)_CONFIGURE_OPTIONS += -DOPENSSL_SSL_LIBRARY="$(OPENSSL_HOST_INSTALLDIR)/lib/libssl.so.$(OPENSSL_HOST_LIB_VERSION)"
+$(PKG)_CONFIGURE_OPTIONS += -DOPENSSL_CRYPTO_LIBRARY="$(OPENSSL_HOST_INSTALLDIR)/lib/libcrypto.$(OPENSSL_HOST_LIB_SUFFIX)"
+$(PKG)_CONFIGURE_OPTIONS += -DOPENSSL_SSL_LIBRARY="$(OPENSSL_HOST_INSTALLDIR)/lib/libssl.$(OPENSSL_HOST_LIB_SUFFIX)"
 
 
 $(TOOLS_SOURCE_DOWNLOAD)
@@ -48,6 +49,7 @@ $($(PKG)_DIR)/.installed: $($(PKG)_DIR)/.compiled
 	$(call CMAKE_HOST_FIXHARDCODED)
 	@touch $@
 
+ifeq ($(OPENSSL_HOST_SHARED),y)
 define $(PKG)_FIXHARDCODED
 	@for binfile in $(CMAKE_HOST_BINARIES); do \
 	for libfile in libcrypto libssl; do \
@@ -55,6 +57,7 @@ define $(PKG)_FIXHARDCODED
 	done ;\
 	done ;
 endef
+endif
 
 $(pkg)-fixhardcoded:
 	$(call CMAKE_HOST_FIXHARDCODED,$(TOOLS_HARDCODED_DIR)/freetz/)

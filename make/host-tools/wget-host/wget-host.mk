@@ -29,6 +29,11 @@ $(PKG)_CONFIGURE_OPTIONS += --without-libgnutls-prefix
 $(PKG)_CONFIGURE_OPTIONS += --with-ssl=openssl
 
 $(PKG)_CONFIGURE_ENV += PKG_CONFIG_PATH="$(OPENSSL_HOST_INSTALLDIR)/lib/pkgconfig/"
+# macOS: pkg-config finds the OpenSSL of Homebrew first, use the static libraries of openssl-host
+ifeq ($(HOST_OS),Darwin)
+$(PKG)_CONFIGURE_ENV += OPENSSL_CFLAGS="-I$(OPENSSL_HOST_INSTALLDIR)/include"
+$(PKG)_CONFIGURE_ENV += OPENSSL_LIBS="$(OPENSSL_HOST_INSTALLDIR)/lib/libssl.a $(OPENSSL_HOST_INSTALLDIR)/lib/libcrypto.a"
+endif
 
 
 ifneq ($($(PKG)_SOURCE),$(WGET_HOST_SOURCE))
@@ -47,11 +52,13 @@ $($(PKG)_DIR)/.installed: $($(PKG)_TARGET_BINARY)
 	$(call WGET_HOST_FIXHARDCODED)
 	@touch $@
 
+ifeq ($(OPENSSL_HOST_SHARED),y)
 define $(PKG)_FIXHARDCODED
 	@for libfile in libcrypto libssl; do \
 	$(PATCHELF_HOST) --replace-needed $(1)$${libfile}.so.$(OPENSSL_HOST_LIB_VERSION) $(OPENSSL_HOST_DESTDIR)/$${libfile}.so.$(OPENSSL_HOST_LIB_VERSION) $(WGET_HOST_TARGET_BINARY) ;\
 	done ;
 endef
+endif
 
 $(pkg)-fixhardcoded:
 	$(call WGET_HOST_FIXHARDCODED,$(TOOLS_HARDCODED_DIR)/freetz/)

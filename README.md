@@ -19,6 +19,7 @@ More features - less bugs!
 
 ### Requirements:
   * You need an up to date Linux System with some [prerequisites](docs/prerequisites/README.md).
+  * Or a Mac with Homebrew and a case-sensitive volume, see [macOS](docs/prerequisites/README.md#macos).
   * Or download a ready-to-use VM like Gismotro's [Freetz-Linux](https://freetz.digital-eliteboard.com/?dir=Teamserver/Freetz/Freetz-VM/VirtualBox/) (user & pass: `freetz`).
   * There are also Docker images available like [pfichtner-freetz](https://hub.docker.com/r/pfichtner/freetz) ([README](https://github.com/pfichtner/pfichtner-freetz#readme)).
 

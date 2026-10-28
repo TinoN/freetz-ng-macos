@@ -39,11 +39,14 @@ $(pkg)-oldconfig $(pkg)-olddefconfig: $($(PKG)_DIR)/.configured
 
 $($(PKG)_DIR)/.prepared: $($(PKG)_DIR)/.configured
 	cp $(BUSYBOX_HOST_CONFIG_FILE) $(BUSYBOX_HOST_DIR)/.config
+ifeq ($(HOST_OS),Darwin)
+	$(SED) -ri 's/^(CONFIG_(SHA1_HWACCEL|SHA256_HWACCEL|FEATURE_USE_SENDFILE))=y/# \1 is not set/' $(BUSYBOX_HOST_DIR)/.config
+endif
 	$(TOOLS_SUBMAKE) -C $(BUSYBOX_HOST_DIR) oldconfig
 	touch $@
 
 $($(PKG)_BINARY): $($(PKG)_DIR)/.prepared
-	$(TOOLS_SUBMAKE) CC="$(TOOLS_CC)" CXX="$(TOOLS_CXX)" CFLAGS="$(TOOLS_CFLAGS)" LDFLAGS="$(TOOLS_LDFLAGS)" -C $(BUSYBOX_HOST_DIR)
+	$(TOOLS_SUBMAKE) CC="$(TOOLS_CC)" CXX="$(TOOLS_CXX)" CFLAGS="$(TOOLS_CFLAGS)" LDFLAGS="$(TOOLS_LDFLAGS)" $(if $(filter Darwin,$(HOST_OS)),SKIP_STRIP=y) -C $(BUSYBOX_HOST_DIR)
 
 $($(PKG)_TARGET_BINARY): $($(PKG)_BINARY)
 	$(INSTALL_FILE)

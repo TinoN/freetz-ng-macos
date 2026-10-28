@@ -56,6 +56,8 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **[kconfig 7.3](kconfig-host.md)<a id='kconfig-host'></a>**<br>
 
+  * **[kmod 34.2](kmod-host.md)<a id='kmod-host'></a>**<br>
+
 ### L
 
   * **[libtool 2.6.2](libtool-host.md)<a id='libtool-host'></a>**<br>
@@ -127,6 +129,10 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[python3-referencing 0.37.0](python3-referencing-host.md)<a id='python3-referencing-host'></a>**<br>
 
   * **[python3-setuptools 84.0.0](python3-setuptools-host.md)<a id='python3-setuptools-host'></a>**<br>
+
+### R
+
+  * **[rpcsvc-proto 1.4.4](rpcsvc-proto-host.md)<a id='rpcsvc-proto-host'></a>**<br>
 
 ### S
 
