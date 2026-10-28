@@ -427,7 +427,7 @@ Das fertige Image liegt danach wie unter Linux in `images/`.
   - GNU-Tools:<br>
 Freetz-NG benötigt die GNU-Versionen von make, sed, find, tar, grep, awk und coreutils.
 Unter macOS stellt das `Makefile` mit `tools/macos-path` die GNU-Tools von Homebrew automatisch vor die BSD-Tools des Systems, auch wenn `make` von Xcode aufgerufen wird.
-Werden Skripte aus `tools/` direkt aufgerufen, muss der `PATH` vorher selbst gesetzt werden:
+Werden Skripte aus `tools/` direkt aufgerufen, muss der `PATH` vorher selbst gesetzt werden, `tools/push_firmware` macht dies selbst:
 ```
 export PATH="$(tools/macos-path):$PATH"
 ```
@@ -449,4 +449,61 @@ Auf Apple Silicon wird Homebrew unter `/opt/homebrew` gefunden, der Build selbst
   - Locales:<br>
 Die uClibc übernimmt beim Bauen die Locale-Daten des Systems, unter Linux die der glibc.
 Damit ein unter macOS gebautes Image die gleichen Daten enthält, erzeugt Freetz-NG sie dort aus den mitgelieferten Locale-Quellen der glibc, siehe `make/toolchain/target/uclibc/glibc-locale/README.md`.
+
+#### FRITZ!Box 7530 mit FRITZ!OS 8.25 vom Mac aus
+Schritt für Schritt vom Auswählen der Funktionen bis zur installierten Firmware auf einer FRITZ!Box 7530 (nicht der 7530 AX) mit FRITZ!OS 8.25.
+Geprüft wurde dies auf einem Intel-Mac mit macOS 26, aber ohne echte FRITZ!Box.
+`push_firmware` lief gegen eine Simulation des Bootloaders und schickte dabei die gleichen Befehle und Daten wie unter Linux.
+Die Signaturen wurden mit dem Prüfcode von FRITZ!OS 8.25 selbst geprüft.
+Was sich nur an einer echten Box zeigen kann, steht unter "Nicht an einer echten Box getestet".
+
+  - Funktionen auswählen:<br>
+In `make menuconfig` unter "Hardware type" die "7530" und unter "Firmware version" "FRITZ!OS 08.25+" wählen, danach unter "Packages" die gewünschten Funktionen.
+Die Option "Sign image" ist voreingestellt und muss eingeschaltet bleiben, ohne sie nimmt die Oberfläche von AVM später keine Updates an.
+Sie und das Passwort des Signaturschlüssels (voreingestellt `freetz`) stehen unter "Firmware packaging (fwmod) options", sichtbar ab "Level of user competence" "Expert".
+
+  - Bauen:
+```
+make
+```
+Das Image liegt danach in `images/`, `images/latest.image` zeigt auf das neueste.
+Beim ersten Build mit "Sign image" legt Freetz-NG ein Schlüsselpaar in `~/.freetz-signature/` an und legt den öffentlichen Schlüssel als `/etc/avm_firmware_public_key8` ins Image.
+Dieses Verzeichnis und das Passwort aufheben, die Box nimmt später über die Oberfläche von AVM nur Images mit demselben Schlüssel an.
+
+  - Erstinstallation über den Bootloader:<br>
+FRITZ!OS 8.25 nimmt über die Oberfläche von AVM nur von AVM signierte Images an, die erste Installation geht deshalb über den Bootloader (EVA).
+Für die 7530 lädt `push_firmware` das Image in den Arbeitsspeicher ("ram-boot"), die Box startet es von dort und schreibt es selbst in den Flash.
+Die Programme dafür (ftp, dos2unix, tichksum) baut Freetz-NG als Host-Tools:
+```
+make tools-push_firmware
+```
+Den Mac per LAN-Kabel an eine LAN-Buchse der Box anschließen und das WLAN des Macs ausschalten.
+Der Bootloader hat die Adresse `192.168.178.1`, unabhängig von der Adresse, die in der Oberfläche der Box eingestellt ist.
+Damit der Mac ihn auch während des Neustarts der Box erreicht, unter "Systemeinstellungen > Netzwerk > Ethernet > Details > TCP/IP" "IPv4 konfigurieren" auf "Manuell" stellen, mit z.B. der IP-Adresse `192.168.178.2` und der Teilnetzmaske `255.255.255.0`.
+Dann installieren:
+```
+tools/push_firmware images/latest.image
+```
+Nach `Proceed? (y/[n])` mit `y` wartet das Skript, bis die Box aus ist: den Netzstecker der Box ziehen und wieder einstecken.
+Sobald der Bootloader antwortet, prüft `push_firmware`, dass es die EVA einer 7530 ist (HWRevision 236), lädt das Image hoch und stellt die andere der beiden Firmware-Partitionen als aktiv ein.
+Die Box startet das Image aus dem Arbeitsspeicher, schreibt es in den Flash und startet neu, dabei den Strom nicht trennen.
+Danach ist die Oberfläche von Freetz auf Port 81 der Box erreichbar, z.B. unter `http://fritz.box:81`.
+
+  - Spätere Updates:<br>
+Über die Oberfläche von AVM unter "System > Update > FRITZ!OS-Datei", sie nimmt jedes Freetz-Image an, das mit dem Schlüssel aus `~/.freetz-signature/` signiert ist.
+Oder über die Oberfläche von Freetz unter "System > Firmware-Update", sie prüft keine Signatur.
+Oder wieder mit `tools/push_firmware` wie bei der Erstinstallation.
+
+  - Wenn etwas schiefgeht:<br>
+Das Recovery-Programm von AVM für die 7530 stellt das originale FRITZ!OS wieder her, es läuft nur unter Windows.
+Vom Mac aus lässt sich das originale Image von AVM ebenfalls mit `push_firmware` installieren, es ist wie das von Freetz ein ram-boot-Image:
+```
+tools/push_firmware dl/fw/FRITZ.Box_7530-08.25.image
+```
+`tools/recover-eva` (`make recover`) ist nur für alte Boxen mit NOR-Flash und lehnt die 7530 ab.
+
+  - Nicht an einer echten Box getestet:<br>
+Das Verhalten der echten EVA (Zeitpunkt und genaue Antworten) und ob der Mac sie während des Neustarts der Box unter `192.168.178.1` erreicht.
+Dass die Box das Image aus dem Arbeitsspeicher startet und in den Flash schreibt.
+Die Uploads über die Oberflächen von AVM und Freetz und das Recovery-Programm von AVM.
 
