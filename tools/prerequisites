@@ -66,7 +66,7 @@ failed_requisite() {
 			echo "ERROR: The program '$1' was not found in path"
 			;;
 		binary)
-			echo "ERROR: The exeutabe binary '$1' was not found"
+			echo "ERROR: The executable binary '$1' was not found"
 			;;
 		lib)
 			echo "ERROR: The library '$1' was not found in /etc/ld.so.cache"
