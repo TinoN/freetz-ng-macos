@@ -439,7 +439,7 @@ Ist das Terminal unter "Systemeinstellungen > Datenschutz & Sicherheit > Entwick
   - Einschränkungen:<br>
 `fakeroot` funktioniert nicht mit den von SIP geschützten Programmen des Systems (`/bin`, `/usr/bin`, auch nicht als `#! /usr/bin/env` von Skripten).
 Freetz-NG ruft deshalb in `fwmod` die betroffenen Skripte über `bash` auf.
-Dafür wird die `bash` von Homebrew benötigt, `tools/prerequisites` lehnt die `bash` des Systems ab.
+Dafür wird die `bash` von Homebrew benötigt, `tools/prerequisites` prüft, ob sie installiert ist.
 Die Alternative `pseudo` wird unter macOS nicht unterstützt.
 Die Anpassung von gcc an die libc++ von clang gibt es nur für gcc 8.3, 8.4, 9.3 und 9.4.
 Außer gcc 8.4 und 13.4 ist keine gcc-Version unter macOS getestet.

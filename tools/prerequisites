@@ -21,7 +21,7 @@ if [ "$(uname -s)" == "Darwin" ]; then
 	# the locale data of uClibc is generated from glibc's locale sources by python3
 	DARWIN_REQUIRED="program python3"
 	# fakeroot does not work with the SIP protected bash of macOS, fwmod needs the one of Homebrew
-	DARWIN_REQUIRED="$DARWIN_REQUIRED"$'\n'"nosip $BASH"
+	[ -n "$BREW_PREFIX" ] && DARWIN_REQUIRED="$DARWIN_REQUIRED"$'\n'"binary $BREW_PREFIX/bin/bash" || DARWIN_REQUIRED="$DARWIN_REQUIRED"$'\n'"program brew"
 fi
 
 
@@ -44,9 +44,6 @@ check_requisite() {
 			;;
 		lib32)
 			ldconfig -p | grep -v 'x86-64' | grep -Eq "^[[:space:]]*$1(\.[01])* "
-			;;
-		nosip)
-			[[ "$1" != /bin/* && "$1" != /usr/bin/* ]]
 			;;
 		header)
 			[ -n "$(find $DARWIN_FIND /usr/include/ /usr/local/include/ $DARWIN_INCLUDES -path "*/$1" 2>/dev/null)" ]
@@ -79,9 +76,6 @@ failed_requisite() {
 			;;
 		header)
 			echo "ERROR: The header file '$1' was not found in /usr/(local/)include"
-			;;
-		nosip)
-			echo "ERROR: The program '$1' is protected by SIP and does not work with fakeroot, use the one of Homebrew"
 			;;
 		*)
 			echo "Unknown requisite type '$2' for '$1'."
