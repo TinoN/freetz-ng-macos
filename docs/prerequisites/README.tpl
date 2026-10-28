@@ -407,12 +407,13 @@ Das Dateisystem des Images wird damit 35,6 MB groß, 44 MB sind möglich.
   - Dnsmasq einstellen:<br>
 Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen (Benutzer `admin`, Passwort `freetz`, solange es nicht geändert wurde) und im Menü rechts "Dnsmasq" wählen.
 Bei "Starttyp" "Automatisch" wählen und "vor multid starten" eingeschaltet lassen.
-Unter "Allgemeine Optionen" bei "Optionen" `--rebind-domain-ok=/fritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/` eintragen.
+Unter "Allgemeine Optionen" bei "Optionen" `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/` eintragen.
 Unter "DNS Server" "Reverse DNS-Anfragen für private IP-Adressen (RFC1918) nicht an andere DNS-Server (z.B. im VPN) weiterleiten." ausschalten.
 Dort auch "Durch AVM/Provider zugewiesene Upstream Nameserver nutzen." ausschalten und bei "zusätzlich diese Upstream Nameserver nutzen" `127.0.0.1#50053` eintragen.
 Den "DHCP Server" auf "Deaktiviert" lassen und unten "Übernehmen" klicken.
 `127.0.0.1#50053` ist der DNS-Server von `multid` auf der Box, so laufen alle nicht gesperrten Anfragen weiter über AVM.
-Dnsmasq lehnt Antworten mit Adressen aus dem Heimnetz ab (Schutz vor DNS-Rebinding), die Option nimmt davon die Namen aus, unter denen `multid` die Box und die Geräte im Heimnetz meldet.
+Dnsmasq lehnt Antworten mit Adressen aus dem Heimnetz ab (Schutz vor DNS-Rebinding), die Option nimmt davon die Namen aus, unter denen die Box sich selbst und die Geräte im Heimnetz meldet.
+Namen, die in der Oberfläche von AVM unter "Heimnetz" > "Netzwerk" > "Netzwerkeinstellungen" als Ausnahmen vom DNS-Rebind-Schutz eingetragen sind, ebenfalls in dieser Option ergänzen, denn Dnsmasq prüft die Antworten zusätzlich selbst.
 Ist "Reverse DNS-Anfragen ..." eingeschaltet, beantwortet Dnsmasq die Frage nach dem Namen zu einer Adresse im Heimnetz selbst ohne Ergebnis, statt `multid` zu fragen, und Programme zeigen statt `laptop.fritz.box` nur noch die Adresse.
 
   - Automatische Aktualisierung einstellen:<br>
@@ -454,7 +455,7 @@ Die Box beantwortet keine LLMNR- und mDNS-Anfragen (Namen ohne DNS, z.B. unter W
 Dnsmasq braucht mit den voreingestellten Listen in der Simulation etwa 5 MB mehr Arbeitsspeicher, die 7530 hat 256 MB.
 Sind in Addhole weitere Listen eingeschaltet, wächst der Bedarf entsprechend.
 Antworten mit Adressen aus dem Heimnetz oder anderen privaten Netzen lehnt Dnsmasq außer für die bei "Optionen" eingetragenen Namen ab, auch für die Box selbst.
-Verwendet der Anbieter für die Telefonie einen Server mit einer solchen Adresse und meldet sich die Telefonie nicht mehr an, dessen Namen bei "Optionen" ergänzen, z.B. `--rebind-domain-ok=/fritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/sip.example.de/`.
+Verwendet der Anbieter für die Telefonie einen Server mit einer solchen Adresse und meldet sich die Telefonie nicht mehr an, dessen Namen bei "Optionen" ergänzen, z.B. `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/sip.example.de/`.
 
   - Werbefilter: nicht an einer echten Box getestet:<br>
 Die Simulation lief mit AVMs eigenen Programmen aus FRITZ!OS 8.25 unter qemu, aber ohne DSL, WLAN und Telefonie.
