@@ -78,6 +78,7 @@ Um es kurz zusammenzufassen: Einfach `tools/push_firmware` verwenden und den Res
 ### push_firmware
   * Um alle möglichen Optionen anzuzeigen: `tools/push_firmware --help`
   * Alternativ kann es auch mit `make push_firmware` aufgerufen werden, Parameter sind dann nicht möglich.
+  * Unter macOS siehe [FRITZ!Box 7530 mit FRITZ!OS 8.25 vom Mac aus](prerequisites/README.md#fritzbox-7530-mit-fritzos-825-vom-mac-aus).
   * Ohne Parameter wird das zuletzt erzeugte Image genutzt.
   * Wenn man nicht weiss weshalb man einen Parameter angegeben hat sollte man diesen weglassen! Es müsste alles automatisch erkannt werden.
 
