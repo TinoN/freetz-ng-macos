@@ -714,7 +714,7 @@ if [ "$oa" == "unknown" ]; then
 			*)	echo " One(!) of these commands could help to fix:" ;;
 		esac
 		echo "$IFNUMS" | while read x IPNUM; do
-			[ -n "$x" ] && echo -e  "   $ \033[4msudo ifconfig $x alias ${ip%.*}.$IPNUM 255.255.255.0\033[0m"
+			[ -n "$x" ] && echo -e  "   $ \033[4msudo ifconfig $x alias ${ip%.*}.$IPNUM netmask 255.255.255.0\033[0m"
 		done
 		echo     "   Or set a manual IPv4 address of ${ip%.*}.0/24 in the network settings of macOS."
 	else
