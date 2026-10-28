@@ -55,7 +55,16 @@ endif
 #  deprecated in openssl 3.5
 #  and removed in openssl 4.0
 ifeq ($(strip $(FREETZ_KERNEL_VERSION_4_4_MIN)),y)
-KERNEL_COMMON_MAKE_OPTIONS += HOSTCFLAGS="$(HOSTCFLAGS) -DOPENSSL_ENGINE_STUBS"
+KERNEL_HOSTCFLAGS += -DOPENSSL_ENGINE_STUBS
+endif
+# macOS: replacements for <elf.h> and other glibc headers used by the host programs of the kernel,
+# and bash for all recipes, as /bin/sh is a bash in POSIX mode whose echo does not know -n
+ifeq ($(HOST_OS),Darwin)
+KERNEL_HOSTCFLAGS += -I$(HOST_MACOS_INCLUDE_DIR)
+KERNEL_COMMON_MAKE_OPTIONS += SHELL=bash
+endif
+ifneq ($(strip $(KERNEL_HOSTCFLAGS)),)
+KERNEL_COMMON_MAKE_OPTIONS += HOSTCFLAGS="$(HOSTCFLAGS) $(strip $(KERNEL_HOSTCFLAGS))"
 endif
 
 KERNEL_VANILLA_SOURCE:=$(call qstrip,$(FREETZ_DL_KERNEL_VANILLA_SOURCE))
