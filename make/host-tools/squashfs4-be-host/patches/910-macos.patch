@@ -53,7 +53,7 @@
  #include <sys/wait.h>
  #include <limits.h>
  #include <ctype.h>
-@@ -770,13 +774,13 @@ char *subpathname(struct dir_ent *dir_ent)
+@@ -770,13 +774,13 @@ char *subpathname(struct dir_ent *dir_en
  }
  
  
@@ -69,7 +69,7 @@
  {
  	return dir->depth ? get_inode_no(dir->dir_ent->inode) : inode_no;
  }
-@@ -1999,7 +2003,7 @@ struct file_info *duplicate(long long file_size, long long bytes,
+@@ -1999,7 +2003,7 @@ struct file_info *duplicate(long long fi
  }
  
  
@@ -78,7 +78,20 @@
  {
  	int file_size = inode->buf.st_size;
  
-@@ -2962,20 +2966,20 @@ struct inode_info *lookup_inode2(struct stat *buf, int pseudo, int id)
+@@ -2913,6 +2917,12 @@ struct inode_info *lookup_inode2(struct
+ 	int ino_hash = INODE_HASH(buf->st_dev, buf->st_ino);
+ 	struct inode_info *inode;
+ 
++#ifdef __APPLE__
++	/* symlinks have no permissions on Linux (always 0777), macOS applies the umask */
++	if((buf->st_mode & S_IFMT) == S_IFLNK)
++		buf->st_mode |= 0777;
++#endif
++
+ 	/*
+ 	 * Look-up inode in hash table, if it already exists we have a
+ 	 * hard-link, so increment the nlink count and return it.
+@@ -2962,20 +2972,20 @@ struct inode_info *lookup_inode2(struct
  }
  
  
@@ -102,7 +115,7 @@
  	char *nonstandard_pathname, struct dir_info *dir)
  {
  	struct dir_ent *dir_ent = malloc(sizeof(struct dir_ent));
-@@ -2992,7 +2996,7 @@ inline struct dir_ent *create_dir_entry(char *name, char *source_name,
+@@ -2992,7 +3002,7 @@ inline struct dir_ent *create_dir_entry(
  }
  
  
@@ -111,7 +124,7 @@
  	struct inode_info *inode_info)
  {
  	struct dir_info *dir = dir_ent->our_dir;
-@@ -3008,7 +3012,7 @@ inline void add_dir_entry(struct dir_ent *dir_ent, struct dir_info *sub_dir,
+@@ -3008,7 +3018,7 @@ inline void add_dir_entry(struct dir_ent
  }
  
  
@@ -120,7 +133,7 @@
  	char *nonstandard_pathname, struct dir_info *sub_dir,
  	struct inode_info *inode_info, struct dir_info *dir)
  {
-@@ -3020,7 +3024,7 @@ inline void add_dir_entry2(char *name, char *source_name,
+@@ -3020,7 +3030,7 @@ inline void add_dir_entry2(char *name, c
  }
  
  
@@ -129,7 +142,7 @@
  {
  	if(dir_ent->name)
  		free(dir_ent->name);
-@@ -3032,7 +3036,7 @@ inline void free_dir_entry(struct dir_ent *dir_ent)
+@@ -3032,7 +3042,7 @@ inline void free_dir_entry(struct dir_en
  }
  
  
@@ -138,7 +151,6 @@
  {
  	dir->excluded ++;
  }
-Binary files squashfs-tools/read_fs.o and squashfs-tools/read_fs.o differ
 --- squashfs-tools/unsquashfs.c
 +++ squashfs-tools/unsquashfs.c
 @@ -32,7 +32,11 @@
