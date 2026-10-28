@@ -41,6 +41,8 @@ echo
 PATH="${PATH:+${PATH}:}/sbin"
 
 TOOLS_DIR="${0%/*}"
+# macOS: the GNU tools of Homebrew instead of the BSD tools of the system
+[ "$(uname -s)" == "Darwin" ] && { PATH="$("${TOOLS_DIR}/macos-path"):${PATH}" || exit 1; }
 PATH="${TOOLS_DIR}/path:${PATH}"
 
 UIMG_TOOL="${TOOLS_DIR}/uimg"
@@ -672,7 +674,13 @@ prepare_image
 # IPs
 [ ! $ip ] && ip=192.168.178.1
 oa="unknown"
-for horst in $(ip -4 -o addr show up | grep -Po 'inet \K[\d.]+'); do
+if [ "$(uname -s)" == "Darwin" ]; then
+	# macOS has no ip command
+	horsts="$(ifconfig -a -u inet | sed -n 's/^[[:space:]]*inet \([0-9.]*\) .*/\1/p')"
+else
+	horsts="$(ip -4 -o addr show up | grep -Po 'inet \K[\d.]+')"
+fi
+for horst in $horsts; do
 	[ ${horst%.*} == ${ip%.*} ] && oa=$horst
 done
 if [ "$oa" == "unknown" ]; then
@@ -696,6 +704,19 @@ if [ "$oa" == "unknown" ]; then
 			echo '   netsh interface ip set address "Ethernet" static 192.168.178.220 255.255.255.0 192.168.178.1'
 			echo
 		fi
+	elif [ "$(uname -s)" == "Darwin" ]; then
+		echo -ne "\n * Warning: It seems your network is not able to reach\n   $ip directly."
+		# interfaces with an IPv4 address and its last number, there is no /sys/class/net
+		IFNUMS="$(ifconfig -a -u inet | awk '/^[^[:space:]]/ { x = $1; sub(/:$/, "", x) } /^[[:space:]]+inet / && x != "lo0" { n = $2; sub(/.*\./, "", n); print x, n }')"
+		case $(echo "$IFNUMS" | grep -c .) in
+			0)	echo ;;
+			1)	echo " This command could help to fix:" ;;
+			*)	echo " One(!) of these commands could help to fix:" ;;
+		esac
+		echo "$IFNUMS" | while read x IPNUM; do
+			[ -n "$x" ] && echo -e  "   $ \033[4msudo ifconfig $x alias ${ip%.*}.$IPNUM 255.255.255.0\033[0m"
+		done
+		echo     "   Or set a manual IPv4 address of ${ip%.*}.0/24 in the network settings of macOS."
 	else
 		echo -ne "\n * Warning: It seems your network is not able to reach\n   $ip directly."
 		case $(ls /sys/class/net/ | grep -v "^lo$" | wc -w) in
@@ -730,6 +751,8 @@ elif [ "$(uname -o)" == "Cygwin" ]; then
 fi
 [ -x "$(command -v ncftpput)" ] && FOUND_NCFTP=true
 [ "$(uname -s)" == "Linux" -a -x "$(command -v ftp)" ] && FOUND_FTP=true
+# macOS has no ftp any more, the one of netkit-ftp-host works like on Linux
+[ "$(uname -s)" == "Darwin" -a -x "${TOOLS_DIR}/ftp" ] && FOUND_FTP=true
 if [ -z "$FOUND_FTP" ]; then
 	[ -z "$ISSINGLE" ] && echo "You have to install 'ftp' in order to use this script. Run 'make netkit-ftp-host' first." && exit 1
 	[ -z "$FOUND_NCFTP" ] && "You have to install 'ncftp' or 'ftp' in order to use this script. Run 'make netkit-ftp-host' first." && exit 1
