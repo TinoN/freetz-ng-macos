@@ -379,3 +379,86 @@ Das Verhalten der echten EVA (Zeitpunkt und genaue Antworten) und ob der Mac sie
 Dass die Box das Image aus dem Arbeitsspeicher startet und in den Flash schreibt.
 Die Uploads über die Oberflächen von AVM und Freetz und das Recovery-Programm von AVM.
 
+#### Werbefilter für das ganze Heimnetz auf der 7530
+Damit filtert die FRITZ!Box 7530 mit FRITZ!OS 8.25 selbst Werbung und Tracking für alle Geräte im Heimnetz, auf den Geräten muss nichts eingerichtet werden.
+Den DNS-Filter aus dem FRITZ!Lab von AVM gibt es für die 7530 nicht, Freetz-NG bringt dafür die Pakete Dnsmasq (DNS-Server) und Addhole (lädt Sperrlisten für Dnsmasq) mit.
+Fragt ein Gerät nach dem Namen eines Werbe- oder Tracking-Servers, antwortet die Box mit `0.0.0.0` (IPv6: `::`) und die Werbung wird nicht geladen.
+Geprüft wurde dies mit einem auf dem Mac gebauten Image in einer Simulation der 7530, in der AVMs eigene Dienste `multid` und `avmipcd` aus FRITZ!OS 8.25 liefen, aber nicht an einer echten Box.
+Was sich nur an einer echten Box zeigen kann, steht unter "Werbefilter: nicht an einer echten Box getestet".
+
+  - So arbeitet der Filter:<br>
+Ohne Freetz beantwortet AVMs Dienst `multid` die DNS-Anfragen auf Port 53, er verteilt per DHCP die Adressen und teilt den Geräten dabei die Box als DNS-Server mit.
+Ist Dnsmasq eingeschaltet, startet Freetz beim Hochfahren zuerst Dnsmasq auf Port 53 und dann `multid` so, dass dessen DNS-Server auf Port 50053 liegt.
+DHCP bleibt bei `multid`, die Geräte fragen also weiter die Box und damit Dnsmasq, über IPv4 und IPv6.
+Steht ein Name in den Sperrlisten, antwortet Dnsmasq selbst, alle anderen Anfragen gibt es an `multid` weiter.
+So gelten AVMs DNS-Einstellungen (DNS-Server des Anbieters oder eigene, DNS over TLS) weiter und Namen im Heimnetz wie `fritz.box`, `fritzbox.home.arpa` oder `laptop.fritz.box` funktionieren mit den Einstellungen unten wie bisher, auch rückwärts von der Adresse zum Namen.
+Die Sperrlisten liegen im internen Speicher der Box und bleiben bei einem Neustart erhalten, Addhole lädt sie einmal pro Woche neu.
+
+  - Funktionen auswählen:<br>
+In `make menuconfig` wie oben "7530" und "FRITZ!OS 08.25+" wählen und unter "Packages" > "D" "Dnsmasq 2.80/2.93" einschalten.
+Darunter "Select Addhole" einschalten, "Disable multid's DNS" eingeschaltet lassen und "Disable multid's DHCP" ausschalten.
+Bleibt "Disable multid's DHCP" eingeschaltet, verteilt die Box keine Adressen mehr und neue Geräte kommen nicht mehr ins Netz.
+Wget mit SSL und die CA-Zertifikate zum Laden der Listen wählt Addhole selbst aus.
+
+  - Bauen und installieren:<br>
+Wie oben mit `make` bauen und installieren, das erste Mal über den Bootloader, sonst als Update.
+Das Dateisystem des Images wird damit 35,6 MB groß, 44 MB sind möglich.
+
+  - Dnsmasq einstellen:<br>
+Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen (Benutzer `admin`, Passwort `freetz`, solange es nicht geändert wurde) und im Menü rechts "Dnsmasq" wählen.
+Bei "Starttyp" "Automatisch" wählen und "vor multid starten" eingeschaltet lassen.
+Unter "Allgemeine Optionen" bei "Optionen" `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/` eintragen.
+Unter "DNS Server" "Reverse DNS-Anfragen für private IP-Adressen (RFC1918) nicht an andere DNS-Server (z.B. im VPN) weiterleiten." ausschalten.
+Dort auch "Durch AVM/Provider zugewiesene Upstream Nameserver nutzen." ausschalten und bei "zusätzlich diese Upstream Nameserver nutzen" `127.0.0.1#50053` eintragen.
+Den "DHCP Server" auf "Deaktiviert" lassen und unten "Übernehmen" klicken.
+`127.0.0.1#50053` ist der DNS-Server von `multid` auf der Box, so laufen alle nicht gesperrten Anfragen weiter über AVM.
+Dnsmasq lehnt Antworten mit Adressen aus dem Heimnetz ab (Schutz vor DNS-Rebinding), die Option nimmt davon die Namen aus, unter denen die Box sich selbst und die Geräte im Heimnetz meldet.
+Namen, die in der Oberfläche von AVM unter "Heimnetz" > "Netzwerk" > "Netzwerkeinstellungen" als Ausnahmen vom DNS-Rebind-Schutz eingetragen sind, ebenfalls in dieser Option ergänzen, denn Dnsmasq prüft die Antworten zusätzlich selbst.
+Ist "Reverse DNS-Anfragen ..." eingeschaltet, beantwortet Dnsmasq die Frage nach dem Namen zu einer Adresse im Heimnetz selbst ohne Ergebnis, statt `multid` zu fragen, und Programme zeigen statt `laptop.fritz.box` nur noch die Adresse.
+
+  - Automatische Aktualisierung einstellen:<br>
+Im Menü "Freetz" > "Einstellungen" im Abschnitt "Cron" "Automatisch" wählen und unten "Übernehmen" klicken, ohne den Dienst crond aktualisiert Addhole die Listen nicht.
+Im Menü "Addhole" im Abschnitt "Cron" "Blockierte Hosts automatisch updaten." einschalten, bei "Wochentag" `0` (Sonntag), "Stunde" `4` und "Minute" `0` eintragen und "Übernehmen" klicken.
+
+  - Neu starten und Listen laden:<br>
+Die Box im Menü "System" bei "Box neustarten" mit "Reboot" neu starten, erst dabei übernimmt Dnsmasq den Port 53.
+Danach im Menü "Addhole" "Hosts jetzt herunterladen" klicken und mit "OK" bestätigen.
+Ein Fenster zeigt das Laden und am Ende die Zahl der gesperrten Namen ("New count of blocked domains"), mit den voreingestellten Listen etwa 18000.
+
+  - Prüfen, ob der Filter wirkt:<br>
+Auf dem Mac im Terminal (unter Windows in der Eingabeaufforderung):
+```
+nslookup doubleclick.net
+nslookup heise.de
+```
+Für `doubleclick.net` muss `0.0.0.0` kommen, für `heise.de` eine normale Adresse.
+Geräte und Browser merken sich Namen eine Weile, im Zweifel das WLAN des Geräts aus- und wieder einschalten oder den Browser neu starten.
+Browser oder Geräte mit eigenem verschlüsseltem DNS ("Sicheres DNS" in Chrome und Firefox, "Privates DNS" unter Android) fragen nicht die Box und werden nicht gefiltert, dort die Einstellung "Aus" oder "Automatisch" wählen.
+
+  - Eine Domain freigeben:<br>
+Funktioniert eine Seite oder App nicht mehr, weil ein Name gesperrt ist, im Menü "Addhole" > "Ausnahmen" den Namen eintragen, einen pro Zeile, und "Übernehmen" klicken.
+Der Name muss genau so eingetragen werden, wie er gesperrt ist, z.B. `pagead2.googlesyndication.com`, ein Eintrag gibt keine weiteren Namen darunter frei.
+Ob ein Name gesperrt ist, zeigt `nslookup` (Antwort `0.0.0.0`) oder die Liste im Menü "Addhole" > "Hosts".
+Die Ausnahmen bleiben gespeichert und gelten auch für die wöchentlichen Aktualisierungen.
+Zusätzliche Namen lassen sich im Menü "Addhole" > "Eigene" sperren.
+
+  - Filter ausschalten:<br>
+Vorübergehend: im Menü "Addhole" "Hosts-Datei leeren" klicken, dann sind nur noch die Namen unter "Eigene" gesperrt und sonst bleibt alles, wie es ist.
+Wieder ein mit "Hosts jetzt herunterladen", die wöchentliche Aktualisierung lädt die Listen ebenfalls wieder, für längere Zeit dort "Blockierte Hosts automatisch updaten." ausschalten.
+Ganz: im Menü "Dnsmasq" den "Starttyp" auf "Manuell" stellen, "Übernehmen" klicken und die Box neu starten, danach beantwortet wieder AVMs `multid` die DNS-Anfragen wie ohne Freetz.
+Dnsmasq nicht mit "stop" oben auf seiner Seite oder unter "Status" > "Dienste" anhalten: `multid` bleibt dann auf Port 50053 und bis zum Start von Dnsmasq oder zum nächsten Neustart kann kein Gerät, auch die Box selbst nicht, Namen auflösen.
+Lösen Geräte keine Namen mehr auf, die Oberfläche von Freetz über die Adresse `http://192.168.178.1:81` öffnen und Dnsmasq mit "start" starten oder wie oben ganz ausschalten.
+Zurück zum originalen FRITZ!OS geht es wie unter "Wenn etwas schiefgeht" beschrieben.
+
+  - Was sich ändert:<br>
+Die Box beantwortet keine LLMNR- und mDNS-Anfragen (Namen ohne DNS, z.B. unter Windows) mehr, Freetz verschiebt diese Ports von `multid` zusammen mit dem DNS-Port.
+Dnsmasq braucht mit den voreingestellten Listen in der Simulation etwa 5 MB mehr Arbeitsspeicher, die 7530 hat 256 MB.
+Sind in Addhole weitere Listen eingeschaltet, wächst der Bedarf entsprechend.
+Antworten mit Adressen aus dem Heimnetz oder anderen privaten Netzen lehnt Dnsmasq außer für die bei "Optionen" eingetragenen Namen ab, auch für die Box selbst.
+Verwendet der Anbieter für die Telefonie einen Server mit einer solchen Adresse und meldet sich die Telefonie nicht mehr an, dessen Namen bei "Optionen" ergänzen, z.B. `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/sip.example.de/`.
+
+  - Werbefilter: nicht an einer echten Box getestet:<br>
+Die Simulation lief mit AVMs eigenen Programmen aus FRITZ!OS 8.25 unter qemu, aber ohne DSL, WLAN und Telefonie.
+`multid` bekam seine DNS-Server dort aus "Andere DNSv4-Server verwenden" (Quad9), nicht vom Anbieter, DNS over TLS wurde nicht geprüft.
+Nicht geprüft sind das Gastnetz, die Anmeldung der Telefonie, die Reihenfolge, in der AVMs Supervisor auf der echten Box startet, und der Speicherverbrauch auf der Box selbst.
+
