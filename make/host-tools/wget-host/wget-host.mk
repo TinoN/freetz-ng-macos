@@ -29,6 +29,11 @@ $(PKG)_CONFIGURE_OPTIONS += --without-libgnutls-prefix
 $(PKG)_CONFIGURE_OPTIONS += --with-ssl=openssl
 
 $(PKG)_CONFIGURE_ENV += PKG_CONFIG_PATH="$(OPENSSL_HOST_INSTALLDIR)/lib/pkgconfig/"
+# macOS: pkg-config finds the OpenSSL of Homebrew first, use the static libraries of openssl-host
+ifeq ($(HOST_OS),Darwin)
+$(PKG)_CONFIGURE_ENV += OPENSSL_CFLAGS="-I$(OPENSSL_HOST_INSTALLDIR)/include"
+$(PKG)_CONFIGURE_ENV += OPENSSL_LIBS="$(OPENSSL_HOST_INSTALLDIR)/lib/libssl.a $(OPENSSL_HOST_INSTALLDIR)/lib/libcrypto.a"
+endif
 
 
 ifneq ($($(PKG)_SOURCE),$(WGET_HOST_SOURCE))
