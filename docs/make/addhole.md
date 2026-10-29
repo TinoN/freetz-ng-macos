@@ -11,6 +11,9 @@ Addhole ist eine Erweiterung für Dnsmasq.<br>
    Ausnahmen geben eine Domain samt ihrer Subdomains wieder frei.
    Das Package ist vergleichbar mit Pi-Hole, nur ohne Webinterface mit den Zugriffsstatistiken und ohne ein zusätzliches Gerät.
 
+ - Die Option "Preset ad filter (7530 guide)" unter "Dnsmasq" in `make menuconfig` stellt Dnsmasq, Addhole und crond im Image so ein wie die Anleitung zum Werbefilter auf der 7530 in [docs/prerequisites](../prerequisites/README.md), mit HaGeZi Multi PRO als Liste.
+   Das sind nur Voreinstellungen, auf der Box gespeicherte Einstellungen gelten weiter und alles bleibt im Webinterface änderbar.
+
  - Dnsmasq benötigt für die Listen zusätzlichen Ram, etwa 5 MB je 100000 blockierte Domains.
    Gemessen in einer Simulation der FRITZ!Box 7530: etwa 9,5 MB mit HaGeZi Multi PRO (etwa 211000 Domains).
    Hinweis: Dies macht keinen Sinn auf einer Fritzbox mit 32 MB Ram!

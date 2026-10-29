@@ -598,6 +598,38 @@ collect_pkg_files() {
 }
 
 #
+# modcfgdefault <pkg> <variable> <value>
+# Replaces the value of "export <variable>='...'" (which may span several lines) in
+# the defaults /etc/default.<pkg>/<pkg>.cfg of a package installed into the image.
+# Fails unless the variable is set exactly once. Values must not contain "'".
+#
+modcfgdefault() {
+	local pkg="$1" var="$2" value="$3"
+	local cfg="${FILESYSTEM_MOD_DIR}/etc/default.${pkg}/${pkg}.cfg"
+	local count
+
+	[ $# -ne 3 ] && error 1 "modcfgdefault failed, wrong number of parameters."
+	[ "${value//\'/}" != "$value" ] && error 1 "modcfgdefault failed, value of $var contains a single quote."
+	[ -f "$cfg" ] || error 1 "modcfgdefault failed, $cfg not found."
+	count="$(grep -c "^export ${var}='" "$cfg")"
+	[ "$count" == "1" ] || error 1 "modcfgdefault failed, $var found $count times in $cfg."
+
+	echo2 "$pkg: $var"
+	VAR="$var" VALUE="$value" awk '
+		BEGIN { q = sprintf("%c", 39); start = "export " ENVIRON["VAR"] "=" q }
+		skip { if ($0 ~ q "$") skip = 0; next }
+		index($0, start) == 1 {
+			print start ENVIRON["VALUE"] q
+			rest = substr($0, length(start) + 1)
+			if (rest !~ q "$") skip = 1
+			next
+		}
+		{ print }
+	' "$cfg" > "$cfg.tmp" || error 1 "modcfgdefault failed editing $cfg"
+	cat "$cfg.tmp" > "$cfg" && rm -f "$cfg.tmp" || error 1 "modcfgdefault failed editing $cfg"
+}
+
+#
 # checks if (.)fwmod_custom scripts exists, have correct syntax, and invokes them
 # with exactly the same parameters as those passed to invoke_fwmod_custom itself
 #
