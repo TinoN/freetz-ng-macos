@@ -518,7 +518,8 @@ Was sich nur an einer echten Box zeigen kann, steht unter "Werbefilter: nicht an
 Ohne Freetz beantwortet AVMs Dienst `multid` die DNS-Anfragen auf Port 53, er verteilt per DHCP die Adressen und teilt den Geräten dabei die Box als DNS-Server mit.
 Ist Dnsmasq eingeschaltet, startet Freetz beim Hochfahren zuerst Dnsmasq auf Port 53 und dann `multid` so, dass dessen DNS-Server auf Port 50053 liegt.
 DHCP bleibt bei `multid`, die Geräte fragen also weiter die Box und damit Dnsmasq, über IPv4 und IPv6.
-Steht ein Name in den Sperrlisten, antwortet Dnsmasq selbst, alle anderen Anfragen gibt es an `multid` weiter.
+Steht ein Name in den Sperrlisten, antwortet Dnsmasq selbst, auch für alle Namen darunter: ein Eintrag `werbung.de` sperrt auch `ads.werbung.de`.
+Alle anderen Anfragen gibt Dnsmasq an `multid` weiter.
 So gelten AVMs DNS-Einstellungen (DNS-Server des Anbieters oder eigene, DNS over TLS) weiter und Namen im Heimnetz wie `fritz.box`, `fritzbox.home.arpa` oder `laptop.fritz.box` funktionieren mit den Einstellungen unten wie bisher, auch rückwärts von der Adresse zum Namen.
 Die Sperrlisten liegen im internen Speicher der Box und bleiben bei einem Neustart erhalten, Addhole lädt sie einmal pro Woche neu.
 
@@ -551,7 +552,7 @@ Im Menü "Addhole" im Abschnitt "Cron" "Blockierte Hosts automatisch updaten." e
   - Neu starten und Listen laden:<br>
 Die Box im Menü "System" bei "Box neustarten" mit "Reboot" neu starten, erst dabei übernimmt Dnsmasq den Port 53.
 Danach im Menü "Addhole" "Hosts jetzt herunterladen" klicken und mit "OK" bestätigen.
-Ein Fenster zeigt das Laden und am Ende die Zahl der gesperrten Namen ("New count of blocked domains"), mit den voreingestellten Listen etwa 18000.
+Ein Fenster zeigt das Laden und am Ende die Zahl der gesperrten Domains ("New count of blocked domains"), mit den voreingestellten Listen etwa 18000.
 
   - Prüfen, ob der Filter wirkt:<br>
 Auf dem Mac im Terminal (unter Windows in der Eingabeaufforderung):
@@ -564,11 +565,13 @@ Geräte und Browser merken sich Namen eine Weile, im Zweifel das WLAN des Gerät
 Browser oder Geräte mit eigenem verschlüsseltem DNS ("Sicheres DNS" in Chrome und Firefox, "Privates DNS" unter Android) fragen nicht die Box und werden nicht gefiltert, dort die Einstellung "Aus" oder "Automatisch" wählen.
 
   - Eine Domain freigeben:<br>
-Funktioniert eine Seite oder App nicht mehr, weil ein Name gesperrt ist, im Menü "Addhole" > "Ausnahmen" den Namen eintragen, einen pro Zeile, und "Übernehmen" klicken.
-Der Name muss genau so eingetragen werden, wie er gesperrt ist, z.B. `pagead2.googlesyndication.com`, ein Eintrag gibt keine weiteren Namen darunter frei.
-Ob ein Name gesperrt ist, zeigt `nslookup` (Antwort `0.0.0.0`) oder die Liste im Menü "Addhole" > "Hosts".
+Funktioniert eine Seite oder App nicht mehr, weil ein Name gesperrt ist, im Menü "Addhole" > "Ausnahmen" die Domain eintragen, eine pro Zeile, und "Übernehmen" klicken.
+Eine Ausnahme gibt die Domain samt allen Namen darunter frei, z.B. `googlesyndication.com` auch `pagead2.googlesyndication.com`.
+Sie kann auch nur einen Teil einer gesperrten Domain freigeben, z.B. bleibt mit der Ausnahme `ib.adnxs.com` die Domain `adnxs.com` mit ihren übrigen Namen gesperrt.
+Ob ein Name gesperrt ist, zeigt `nslookup` (Antwort `0.0.0.0`).
+Die Liste im Menü "Addhole" > "Hosts" enthält eine Zeile `address=/domain/#` je gesperrter Domain, ein Name ist auch gesperrt, wenn dort nur eine Domain darüber steht.
 Die Ausnahmen bleiben gespeichert und gelten auch für die wöchentlichen Aktualisierungen.
-Zusätzliche Namen lassen sich im Menü "Addhole" > "Eigene" sperren.
+Zusätzliche Domains lassen sich im Menü "Addhole" > "Eigene" sperren, auch sie samt allen Namen darunter.
 
   - Filter ausschalten:<br>
 Vorübergehend: im Menü "Addhole" "Hosts-Datei leeren" klicken, dann sind nur noch die Namen unter "Eigene" gesperrt und sonst bleibt alles, wie es ist.
@@ -578,10 +581,21 @@ Dnsmasq nicht mit "stop" oben auf seiner Seite oder unter "Status" > "Dienste" a
 Lösen Geräte keine Namen mehr auf, die Oberfläche von Freetz über die Adresse `http://192.168.178.1:81` öffnen und Dnsmasq mit "start" starten oder wie oben ganz ausschalten.
 Zurück zum originalen FRITZ!OS geht es wie unter "Wenn etwas schiefgeht" beschrieben.
 
+  - Eine Sperrliste wie HaGeZi hinzufügen:<br>
+Addhole lädt Listen im Hosts-Format (`0.0.0.0 werbung.de`) und Listen mit einer Domain pro Zeile, z.B. die Listen von [HaGeZi](https://github.com/hagezi/dns-blocklists) im Format "Wildcard Domains".
+Jede Domain einer Liste sperrt auch alle Namen darunter, so wie es diese Listen vorsehen, ein vorangestelltes `*.` wird ignoriert.
+Für HaGeZi Multi PRO im Menü "Addhole" unter "Von diesen URLs herunterladen" eine Zeile `https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt` ergänzen.
+Soll nur diese Liste gelten, vor die übrigen Zeilen ein `#` setzen, solche Zeilen lädt Addhole nicht.
+Unten "Übernehmen" klicken, dann "Hosts-Datei leeren" und danach "Hosts jetzt herunterladen", jeweils mit "OK" bestätigen.
+Ohne "Hosts-Datei leeren" bleiben die Domains der bisherigen Listen zusätzlich gesperrt, denn "Beim Updaten die vorherigen Hosts behalten." ist eingeschaltet, das gilt bei jedem Wechsel der Listen.
+Mit HaGeZi Multi PRO allein zeigt das Fenster am Ende etwa 211000 gesperrte Domains, die Liste ändert sich täglich.
+Eine kleinere Liste derselben Sammlung ist `https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.mini-onlydomains.txt`.
+
   - Was sich ändert:<br>
 Die Box beantwortet keine LLMNR- und mDNS-Anfragen (Namen ohne DNS, z.B. unter Windows) mehr, Freetz verschiebt diese Ports von `multid` zusammen mit dem DNS-Port.
-Dnsmasq braucht mit den voreingestellten Listen in der Simulation etwa 5 MB mehr Arbeitsspeicher, die 7530 hat 256 MB.
-Sind in Addhole weitere Listen eingeschaltet, wächst der Bedarf entsprechend.
+Dnsmasq braucht mit HaGeZi Multi PRO (etwa 211000 Domains) in der Simulation etwa 10 MB mehr Arbeitsspeicher, mit den voreingestellten Listen (etwa 18000 Domains) nur etwa 1 MB, die 7530 hat 256 MB.
+Beim Laden der Listen braucht die Box kurz etwa 16 MB zusätzlich.
+Nach jedem Laden der Listen und jeder Änderung unter "Ausnahmen" oder "Eigene" startet Addhole Dnsmasq neu, einige Sekunden lang lösen die Geräte dann keine Namen auf.
 Antworten mit Adressen aus dem Heimnetz oder anderen privaten Netzen lehnt Dnsmasq außer für die bei "Optionen" eingetragenen Namen ab, auch für die Box selbst.
 Verwendet der Anbieter für die Telefonie einen Server mit einer solchen Adresse und meldet sich die Telefonie nicht mehr an, dessen Namen bei "Optionen" ergänzen, z.B. `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/sip.example.de/`.
 
