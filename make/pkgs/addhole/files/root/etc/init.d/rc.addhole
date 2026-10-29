@@ -7,18 +7,35 @@ DAEMON_LONG_NAME=Addhole
 HOSTS=/tmp/.dnsmasq.addhole
 
 
+# dnsmasq reads the conf-file only on start, a SIGHUP does not reload it
 reload() {
-	/mod/etc/init.d/rc.dnsmasq reload >/dev/null
+	[ "$(/mod/etc/init.d/rc.dnsmasq status)" == "running" ] && /mod/etc/init.d/rc.dnsmasq restart >/dev/null
+}
+
+# reads domains from stdin and writes them as dnsmasq conf-file to $HOSTS:
+# every domain is blocked including its subdomains, every exception is resolved
+# by the normal servers including its subdomains
+generate() {
+	local ACK="$(sed 's/#.*//g;s/[ \t]//g;s/^/|/g' "${DAEMON_CFGFILE%/*}/allow.txt" 2>/dev/null | tr -d '\n' | sed 's/||/|/g;s/^|//;s/|$//')"
+	# '#' answers 0.0.0.0 and :: with a single entry, which halves memory and start time
+	local SINKS="address=/&/$ADDHOLE_SINK\naddress=/&/$ADDHOLE_SINK6"
+	[ "$ADDHOLE_SINK" == "0.0.0.0" -a "$ADDHOLE_SINK6" == "::" ] && SINKS="address=/&/#"
+
+	dos2unix | sed 's/^\*\.//' | grep -E '^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$' | grep -v 'localhost' | sort -u | grep -vE "^($ACK)$" \
+	  | sed "s,.*,$SINKS,g" > "$HOSTS"
+	sed 's/#.*//g;s/[ \t]//g' "${DAEMON_CFGFILE%/*}/allow.txt" 2>/dev/null | grep -E '^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$' \
+	  | sed 's,.*,server=/&/#,g' >> "$HOSTS"
+	[ -s "$ADDHOLE_FILE" ] || echo '#' > "$HOSTS"
 }
 
 download() {
-	local ACK STF OTH TMP="$HOSTS.tmp"
+	local STF OTH TMP="$HOSTS.tmp"
 	[ "$1" == "quiet" ] && STF="$1"
 	[ "$1" == "other" ] && OTH="$1"
 	[ -z "$STF" ] && echo -e "\n"
 
 	echo '#' > $TMP
-	[ "$ADDHOLE_KEEP" == "yes" ] && cat "$HOSTS" | awk '{print $2}' >> $TMP
+	[ "$ADDHOLE_KEEP" == "yes" ] && sed -n 's,^address=/\([^/]*\)/.*,\1,p' "$HOSTS" >> $TMP
 	cat "$DAEMON_CFGFILE" >> $TMP 2>/dev/null
 
 	[ -z "$OTH" ] && echo "$ADDHOLE_URLS" | sed 's/^ *//g;s/ *$//g' | grep -vE "^#|^$" | while read -r line; do
@@ -26,12 +43,9 @@ download() {
 		wget -q "$line" -O - | grep -vE "^[ \t]*#|^[ \t]*$" | sed 's/#.*//g;s/.*[ \t]//g' >> $TMP
 	done
 
-	ACK="$(sed 's/#.*//g;s/[ \t]//g;s/^/|/g' "${DAEMON_CFGFILE%/*}/allow.txt" 2>/dev/null | tr -d '\n' | sed 's/||/|/g;s/^|//;s/|$//')"
-
 	[ -z "$STF" ] && echo
 	[ -z "$STF" ] && echo -n "Old count of blocked domains: " && status
-	cat $TMP | dos2unix | grep -vE "^[ \t]*$|localhost|‐|ק|ɢ|é" | grep "\." | sort -u | grep -vE "^($ACK)$" | sed "s/.*/$ADDHOLE_SINK &\n$ADDHOLE_SINK6 &/g" > "$HOSTS"
-	[ -s "$ADDHOLE_FILE" ] || echo '#' > "$HOSTS"
+	generate < $TMP
 	[ -z "$STF" ] && echo -n "New count of blocked domains: " && status
 	[ -z "$STF" ] && echo
 	rm $TMP
@@ -40,8 +54,7 @@ download() {
 }
 
 clear_hosts() {
-	cat "$DAEMON_CFGFILE" | grep -vE "^[ \t]*#|^[ \t]*$|localhost" | sed 's/#.*//g' | grep "\." | sort -u | sed "s/.*/$ADDHOLE_SINK &\n$ADDHOLE_SINK6 &/g" > $HOSTS 2>/dev/null
-	[ -s "$ADDHOLE_FILE" ] || echo '#' > "$HOSTS"
+	sed 's/#.*//g;s/[ \t]//g' "$DAEMON_CFGFILE" 2>/dev/null | generate
 	reload
 }
 
@@ -60,14 +73,21 @@ config() {
 		rm -f "$HOSTS"
 		ln -s "$ADDHOLE_FILE" "$HOSTS"
 		[ ! -e "$HOSTS" ] && echo '#' > "$HOSTS"
+		# convert a hosts file of earlier versions
+		if grep -qvE '^(#|address=|server=)' "$HOSTS" 2>/dev/null; then
+			sed -n 's/^[^#][^ \t]*[ \t][ \t]*//p' "$HOSTS" > "$HOSTS.tmp"
+			generate < "$HOSTS.tmp"
+			rm -f "$HOSTS.tmp"
+		fi
 		reload
 	fi
 }
 
 status() {
 	local bytes="$(du -sh $(realpath $HOSTS) | sed 's/[ \t].*//')"
-	local count="$(grep -v '^#' $HOSTS | wc -l | sed 's/[ \t].*//')"
-	[ "$count" -gt 0 ] 2>/dev/null && count="$(( ( $count + 1 ) / 2 ))"
+	local count="$(grep -c '^address=' $HOSTS)"
+	# without '#' every domain has one line per sink
+	grep -q '^address=.*/#$' $HOSTS || count="$(( ( $count + 1 ) / 2 ))"
 	echo "$count (Bytes: $bytes)"
 }
 
