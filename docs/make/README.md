@@ -928,7 +928,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 # Web interfaces
 
   * **[Addhole (for dnsmasq)](addhole.md)<a id='addhole'></a>**<br>
-    Downloads block lists and adds them to dnsmasq. Warning: If you enable all included lists, dnsmasq will need 25 MB of RAM instead of 1MB without them.
+    Downloads block lists and adds them to dnsmasq. Warning: dnsmasq needs about 5 MB of additional RAM per 100000 blocked domains, e.g. about 9.5 MB for HaGeZi Multi PRO (about 211000 domains), measured in a simulation of the FRITZ!Box 7530.
 
   * **[authorized_keys: Frontend for SSH keys](authorized-keys.md)<a id='authorized-keys'></a>**<br>
     This frontend allows the management of the authorized_keys file used by either Dropbear or OpenSSH to allow a key-based authentication. The key-based authentication is much more secure than password-based authentication.
