@@ -593,7 +593,8 @@ Eine kleinere Liste derselben Sammlung ist `https://cdn.jsdelivr.net/gh/hagezi/d
 
   - Was sich ändert:<br>
 Die Box beantwortet keine LLMNR- und mDNS-Anfragen (Namen ohne DNS, z.B. unter Windows) mehr, Freetz verschiebt diese Ports von `multid` zusammen mit dem DNS-Port.
-Dnsmasq braucht mit HaGeZi Multi PRO (etwa 211000 Domains) in der Simulation etwa 10 MB mehr Arbeitsspeicher, mit den voreingestellten Listen (etwa 18000 Domains) nur etwa 1 MB, die 7530 hat 256 MB.
+Dnsmasq braucht mit HaGeZi Multi PRO (etwa 211000 Domains) in der Simulation etwa 10 MB mehr Arbeitsspeicher, die 7530 hat 256 MB.
+Der Bedarf wächst etwa mit der Zahl der Domains, um rund 5 MB je 100000 Domains, mit den voreingestellten Listen (etwa 18000 Domains) sind es also unter 2 MB.
 Beim Laden der Listen braucht die Box kurz etwa 16 MB zusätzlich.
 Nach jedem Laden der Listen und jeder Änderung unter "Ausnahmen" oder "Eigene" startet Addhole Dnsmasq neu, einige Sekunden lang lösen die Geräte dann keine Namen auf.
 Antworten mit Adressen aus dem Heimnetz oder anderen privaten Netzen lehnt Dnsmasq außer für die bei "Optionen" eingetragenen Namen ab, auch für die Box selbst.

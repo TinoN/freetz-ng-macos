@@ -11,7 +11,8 @@ Addhole ist eine Erweiterung für Dnsmasq.<br>
    Ausnahmen geben eine Domain samt ihrer Subdomains wieder frei.
    Das Package ist vergleichbar mit Pi-Hole, nur ohne Webinterface mit den Zugriffsstatistiken und ohne ein zusätzliches Gerät.
 
- - In der Standardkonfiguration von Addhole benötig Dnsmasq etwa 10MB Ram, werden alle vordefinierten Listen aktiviert 25MB Ram.
+ - Dnsmasq benötigt für die Listen zusätzlichen Ram, etwa 5 MB je 100000 blockierte Domains.
+   Gemessen in einer Simulation der FRITZ!Box 7530: etwa 9,5 MB mit HaGeZi Multi PRO (etwa 211000 Domains).
    Hinweis: Dies macht keinen Sinn auf einer Fritzbox mit 32 MB Ram!
    Die Listen können automatisch mit Cron aktualisert werden. Es könne zusätzlich eigene Hosts angegeben werden
 

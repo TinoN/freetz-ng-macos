@@ -12,6 +12,8 @@ config FREETZ_PACKAGE_ADDHOLE
 	help
 		Downloads block lists and adds them to dnsmasq.
 		Warning:
-		If you enable all included lists, dnsmasq will
-		need 25 MB of RAM instead of 1MB without them.
+		dnsmasq needs about 5 MB of additional RAM per
+		100000 blocked domains, e.g. about 9.5 MB for
+		HaGeZi Multi PRO (about 211000 domains), measured
+		in a simulation of the FRITZ!Box 7530.
 
