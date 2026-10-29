@@ -528,12 +528,17 @@ In `make menuconfig` wie oben "7530" und "FRITZ!OS 08.25+" wählen und unter "Pa
 Darunter "Select Addhole" einschalten, "Disable multid's DNS" eingeschaltet lassen und "Disable multid's DHCP" ausschalten.
 Bleibt "Disable multid's DHCP" eingeschaltet, verteilt die Box keine Adressen mehr und neue Geräte kommen nicht mehr ins Netz.
 Wget mit SSL und die CA-Zertifikate zum Laden der Listen wählt Addhole selbst aus.
+Darunter auch "Preset ad filter (7530 guide)" einschalten, die Option erscheint erst, wenn "Disable multid's DHCP" ausgeschaltet ist.
+Dann bringt das Image alle Einstellungen dieser Anleitung schon mit, als Sperrliste HaGeZi Multi PRO (siehe "Eine Sperrliste wie HaGeZi hinzufügen").
+Die Abschnitte "Dnsmasq einstellen" und "Automatische Aktualisierung einstellen" und der Neustart unter "Neu starten und Listen laden" entfallen, es bleibt nur der Klick auf "Hosts jetzt herunterladen".
+Es sind nur Voreinstellungen: alles bleibt in der Oberfläche von Freetz änderbar und auf der Box schon gespeicherte Einstellungen, z.B. von einem älteren Freetz-Image, gelten weiter.
 
   - Bauen und installieren:<br>
 Wie oben mit `make` bauen und installieren, das erste Mal über den Bootloader, sonst als Update.
 Das Dateisystem des Images wird damit 35,6 MB groß, 44 MB sind möglich.
 
   - Dnsmasq einstellen:<br>
+Mit "Preset ad filter (7530 guide)" ist alles in diesem Abschnitt schon eingestellt, dann weiter bei "Neu starten und Listen laden".
 Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen (Benutzer `admin`, Passwort `freetz`, solange es nicht geändert wurde) und im Menü rechts "Dnsmasq" wählen.
 Bei "Starttyp" "Automatisch" wählen und "vor multid starten" eingeschaltet lassen.
 Unter "Allgemeine Optionen" bei "Optionen" `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/` eintragen.
@@ -546,13 +551,16 @@ Namen, die in der Oberfläche von AVM unter "Heimnetz" > "Netzwerk" > "Netzwerke
 Ist "Reverse DNS-Anfragen ..." eingeschaltet, beantwortet Dnsmasq die Frage nach dem Namen zu einer Adresse im Heimnetz selbst ohne Ergebnis, statt `multid` zu fragen, und Programme zeigen statt `laptop.fritz.box` nur noch die Adresse.
 
   - Automatische Aktualisierung einstellen:<br>
+Mit "Preset ad filter (7530 guide)" ist auch das schon eingestellt.
 Im Menü "Freetz" > "Einstellungen" im Abschnitt "Cron" "Automatisch" wählen und unten "Übernehmen" klicken, ohne den Dienst crond aktualisiert Addhole die Listen nicht.
 Im Menü "Addhole" im Abschnitt "Cron" "Blockierte Hosts automatisch updaten." einschalten, bei "Wochentag" `0` (Sonntag), "Stunde" `4` und "Minute" `0` eintragen und "Übernehmen" klicken.
 
   - Neu starten und Listen laden:<br>
 Die Box im Menü "System" bei "Box neustarten" mit "Reboot" neu starten, erst dabei übernimmt Dnsmasq den Port 53.
-Danach im Menü "Addhole" "Hosts jetzt herunterladen" klicken und mit "OK" bestätigen.
-Ein Fenster zeigt das Laden und am Ende die Zahl der gesperrten Domains ("New count of blocked domains"), mit den voreingestellten Listen etwa 18000.
+Mit "Preset ad filter (7530 guide)" entfällt der Neustart, Dnsmasq übernimmt den Port 53 schon beim ersten Start nach der Installation.
+Danach in der Oberfläche von Freetz (`http://192.168.178.1:81`, siehe oben) im Menü "Addhole" "Hosts jetzt herunterladen" klicken und mit "OK" bestätigen.
+Ein Fenster zeigt das Laden und am Ende die Zahl der gesperrten Domains ("New count of blocked domains"), mit den Listen von Addhole etwa 18000, mit "Preset ad filter (7530 guide)" (HaGeZi Multi PRO) etwa 211000.
+Bis zu diesem Klick oder der ersten Aktualisierung am Sonntag um 4:00 ist die Sperrliste leer und der Filter sperrt noch nichts.
 
   - Prüfen, ob der Filter wirkt:<br>
 Auf dem Mac im Terminal (unter Windows in der Eingabeaufforderung):
@@ -586,6 +594,7 @@ Addhole lädt Listen im Hosts-Format (`0.0.0.0 werbung.de`) und Listen mit einer
 Jede Domain einer Liste sperrt auch alle Namen darunter, so wie es diese Listen vorsehen, ein vorangestelltes `*.` wird ignoriert.
 Für HaGeZi Multi PRO im Menü "Addhole" unter "Von diesen URLs herunterladen" eine Zeile `https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt` ergänzen.
 Soll nur diese Liste gelten, vor die übrigen Zeilen ein `#` setzen, solche Zeilen lädt Addhole nicht.
+Mit "Preset ad filter (7530 guide)" ist das schon so eingestellt: HaGeZi Multi PRO steht in der ersten Zeile, die bisherigen Listen von Addhole mit `#` darunter.
 Unten "Übernehmen" klicken, dann "Hosts-Datei leeren" und danach "Hosts jetzt herunterladen", jeweils mit "OK" bestätigen.
 Ohne "Hosts-Datei leeren" bleiben die Domains der bisherigen Listen zusätzlich gesperrt, denn "Beim Updaten die vorherigen Hosts behalten." ist eingeschaltet, das gilt bei jedem Wechsel der Listen.
 Mit HaGeZi Multi PRO allein zeigt das Fenster am Ende etwa 211000 gesperrte Domains, die Liste ändert sich täglich.
@@ -594,7 +603,7 @@ Eine kleinere Liste derselben Sammlung ist `https://cdn.jsdelivr.net/gh/hagezi/d
   - Was sich ändert:<br>
 Die Box beantwortet keine LLMNR- und mDNS-Anfragen (Namen ohne DNS, z.B. unter Windows) mehr, Freetz verschiebt diese Ports von `multid` zusammen mit dem DNS-Port.
 Dnsmasq braucht mit HaGeZi Multi PRO (etwa 211000 Domains) in der Simulation etwa 10 MB mehr Arbeitsspeicher, die 7530 hat 256 MB.
-Der Bedarf wächst etwa mit der Zahl der Domains, um rund 5 MB je 100000 Domains, mit den voreingestellten Listen (etwa 18000 Domains) sind es also unter 2 MB.
+Der Bedarf wächst etwa mit der Zahl der Domains, um rund 5 MB je 100000 Domains, mit den Listen von Addhole (etwa 18000 Domains) sind es also unter 2 MB.
 Beim Laden der Listen braucht die Box kurz etwa 16 MB zusätzlich.
 Nach jedem Laden der Listen und jeder Änderung unter "Ausnahmen" oder "Eigene" startet Addhole Dnsmasq neu, einige Sekunden lang lösen die Geräte dann keine Namen auf.
 Antworten mit Adressen aus dem Heimnetz oder anderen privaten Netzen lehnt Dnsmasq außer für die bei "Optionen" eingetragenen Namen ab, auch für die Box selbst.

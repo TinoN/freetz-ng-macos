@@ -1516,6 +1516,31 @@ if [ "$DO_MOD" -gt 0 ]; then
 		echo2 $dir
 	done
 
+	# Defaults of the ad filter in docs/prerequisites, settings saved on the box win
+	if [ "$FREETZ_PACKAGE_DNSMASQ_PRESET_ADFILTER" == "y" ]; then
+		echo0 "presetting ad filter"
+		modcfgdefault dnsmasq DNSMASQ_ENABLED 'yes'
+		modcfgdefault dnsmasq DNSMASQ_OPTIONS '--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/'
+		modcfgdefault dnsmasq DNSMASQ_BOGUSPRIV 'no'
+		modcfgdefault dnsmasq DNSMASQ_AVM_DNS 'no'
+		modcfgdefault dnsmasq DNSMASQ_UPSTREAM '127.0.0.1#50053'
+		modcfgdefault dnsmasq DNSMASQ_DHCP 'no'
+		modcfgdefault mod MOD_CROND 'yes'
+		modcfgdefault addhole ADDHOLE_CRON_ENABLED 'yes'
+		modcfgdefault addhole ADDHOLE_CRON_WEEKD '0'
+		modcfgdefault addhole ADDHOLE_CRON_TIMEH '4'
+		modcfgdefault addhole ADDHOLE_CRON_TIMEM '0'
+		modcfgdefault addhole ADDHOLE_URLS 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt
+#https://pgl.yoyo.org/adservers/serverlist.php?hostformat=nohtml;showintro=0
+#https://winhelp2002.mvps.org/hosts.txt
+#https://adaway.org/hosts.txt
+#https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt
+#https://someonewhocares.org/hosts/hosts
+#https://adblock.mahakala.is/
+#https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+#https://cdn.jsdelivr.net/gh/hoshsadiq/adblock-nocoin-list/hosts.txt'
+	fi
+
 	invoke_fwmod_custom all
 
 	# Processing some options, must be done after base package is in place

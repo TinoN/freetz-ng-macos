@@ -60,5 +60,20 @@ if FREETZ_PACKAGE_DNSMASQ
 		help
 			This selects the remapping of multid's DHCP port.
 
+	config FREETZ_PACKAGE_DNSMASQ_PRESET_ADFILTER
+		bool "Preset ad filter (7530 guide)"
+		depends on FREETZ_PACKAGE_DNSMASQ_ADDHOLE
+		depends on FREETZ_PACKAGE_DNSMASQ_DISABLE_DNS && !FREETZ_PACKAGE_DNSMASQ_DISABLE_DHCP
+		default n
+		help
+			Presets the default settings of Dnsmasq, Addhole and crond
+			for the ad filter of the 7530 guide in docs/prerequisites:
+			Dnsmasq starts automatically in front of multid and passes
+			unblocked queries to multid (127.0.0.1#50053), DHCP stays
+			with multid, crond starts automatically and Addhole updates
+			its lists every Sunday at 4:00 from HaGeZi Multi PRO.
+			These are defaults only, settings saved on the box win and
+			everything stays changeable in the web interface.
+
 endif # FREETZ_PACKAGE_DNSMASQ
 
