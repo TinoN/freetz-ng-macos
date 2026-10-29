@@ -12,19 +12,32 @@ reload() {
 	[ "$(/mod/etc/init.d/rc.dnsmasq status)" == "running" ] && /mod/etc/init.d/rc.dnsmasq restart >/dev/null
 }
 
+# reads names from stdin and writes the valid domains to stdout, a leading '*.' of wildcard lists is ignored;
+# dnsmasq does not start with a domain longer than 253 or a label longer than 63 characters
+domains() {
+	dos2unix | sed 's/#.*//g;s/[ \t]//g;s/^\*\.//' \
+	  | awk -F. '/^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$/ && length($0) <= 253 { for (i = 1; i <= NF; i++) if (length($i) > 63) next; print tolower($0) }' \
+	  | sort -u
+}
+
 # reads domains from stdin and writes them as dnsmasq conf-file to $HOSTS:
 # every domain is blocked including its subdomains, every exception is resolved
 # by the normal servers including its subdomains
 generate() {
-	local ACK="$(sed 's/#.*//g;s/[ \t]//g;s/^/|/g' "${DAEMON_CFGFILE%/*}/allow.txt" 2>/dev/null | tr -d '\n' | sed 's/||/|/g;s/^|//;s/|$//')"
+	local S SINKS ALLOW="$(cat "${DAEMON_CFGFILE%/*}/allow.txt" 2>/dev/null | domains)"
+	# dnsmasq does not start with an invalid address
+	for S in "$ADDHOLE_SINK" "$ADDHOLE_SINK6"; do
+		[ -n "$S" ] && dnsmasq --test -C /dev/null --address="/x/$S" >/dev/null 2>&1 && SINKS="$SINKS${SINKS:+\n}address=/&/$S"
+	done
 	# '#' answers 0.0.0.0 and :: with a single entry, which halves memory and start time
-	local SINKS="address=/&/$ADDHOLE_SINK\naddress=/&/$ADDHOLE_SINK6"
-	[ "$ADDHOLE_SINK" == "0.0.0.0" -a "$ADDHOLE_SINK6" == "::" ] && SINKS="address=/&/#"
+	[ -z "$SINKS" ] || [ "$ADDHOLE_SINK" == "0.0.0.0" -a "$ADDHOLE_SINK6" == "::" ] && SINKS="address=/&/#"
 
-	dos2unix | sed 's/^\*\.//' | grep -E '^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$' | grep -v 'localhost' | sort -u | grep -vE "^($ACK)$" \
+	# an exception also drops every listed domain below it
+	{ echo "$ALLOW" | sed 's/^/!/'; domains | grep -v 'localhost'; } \
+	  | awk '/^!/ { allow[substr($0, 2)] = 1; next } { d = $0; while (!(d in allow)) if (!sub(/^[^.]*\./, "", d)) { print; next } }' \
 	  | sed "s,.*,$SINKS,g" > "$HOSTS"
-	sed 's/#.*//g;s/[ \t]//g' "${DAEMON_CFGFILE%/*}/allow.txt" 2>/dev/null | grep -E '^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$' \
-	  | sed 's,.*,server=/&/#,g' >> "$HOSTS"
+	# an exception below a listed domain keeps the rest of that domain blocked
+	echo "$ALLOW" | sed -n 's,..*,server=/&/#,p' >> "$HOSTS"
 	[ -s "$ADDHOLE_FILE" ] || echo '#' > "$HOSTS"
 }
 
@@ -54,7 +67,7 @@ download() {
 }
 
 clear_hosts() {
-	sed 's/#.*//g;s/[ \t]//g' "$DAEMON_CFGFILE" 2>/dev/null | generate
+	cat "$DAEMON_CFGFILE" 2>/dev/null | generate
 	reload
 }
 
@@ -85,9 +98,8 @@ config() {
 
 status() {
 	local bytes="$(du -sh $(realpath $HOSTS) | sed 's/[ \t].*//')"
-	local count="$(grep -c '^address=' $HOSTS)"
-	# without '#' every domain has one line per sink
-	grep -q '^address=.*/#$' $HOSTS || count="$(( ( $count + 1 ) / 2 ))"
+	# every domain has one line per sink
+	local count="$(sed -n 's,^address=/\([^/]*\)/.*,\1,p' $HOSTS | uniq | grep -c '')"
 	echo "$count (Bytes: $bytes)"
 }
 
