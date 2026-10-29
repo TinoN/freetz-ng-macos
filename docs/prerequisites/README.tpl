@@ -271,10 +271,11 @@ xcode-select --install
 APFS unterscheidet standardmäßig nicht zwischen Groß- und Kleinschreibung, die Quellen des Kernels brauchen dies aber.
 Ein Sparse-Image mit "Case-sensitive APFS" wächst nur mit dem Inhalt und lässt sich ohne sudo anlegen und einhängen.
 Auf einem Volume ohne Unterscheidung bricht `make` mit einem Hinweis ab.
+Die Unterstützung für macOS gibt es bisher nur in [TinoN/freetz-ng-macos](https://github.com/TinoN/freetz-ng-macos), nicht in Freetz-NG selbst, deshalb wird dieses Repository geklont.
 ```
 hdiutil create -size 100g -type SPARSEBUNDLE -fs "Case-sensitive APFS" -volname Freetz ~/freetz.sparsebundle
 mkdir -p ~/freetz && hdiutil attach -nobrowse -mountpoint ~/freetz ~/freetz.sparsebundle
-git clone https://github.com/Freetz-NG/freetz-ng ~/freetz/freetz-ng
+git clone https://github.com/TinoN/freetz-ng-macos.git ~/freetz/freetz-ng
 ```
 Nach einem Neustart muss das Image erneut mit `hdiutil attach` eingehängt werden.
 
