@@ -1,4 +1,4 @@
-# Welcome to Freetz-NG
+# Freetz-NG for macOS
 
 ```
  _____              _            _   _  ____
@@ -9,88 +9,83 @@
 
 ```
 
-Freetz-NG is a fork of Freetz.
-More features - less bugs!
+This repository is a port of [Freetz-NG](https://github.com/Freetz-NG/freetz-ng) that builds natively on macOS, without a Linux VM or container.
+Freetz-NG lets you build a modified FRITZ!OS firmware image for your FRITZ!Box with additional packages, such as a DNS ad filter, an SSH server or a web interface for managing them.
+Everything that works in Freetz-NG on Linux is still there; this port adds macOS host support on top of it.
+Changes from upstream Freetz-NG are merged into this repository from time to time.
 
-### Basic infos:
-  * A web interface will be started on [port :81](http://fritz.box:81/), credentials: `admin`/`freetz`<br>
-  * Default credentials for shell/ssh/telnet access are: `root`/`freetz`<br>
-  * For more see: [freetz-ng.github.io](https://freetz-ng.github.io/)
+All credit for Freetz-NG goes to its upstream authors and contributors.
 
-### Requirements:
-  * You need an up to date Linux System with some [prerequisites](docs/prerequisites/README.md).
-  * Or a Mac with Homebrew and a case-sensitive volume, see [macOS](docs/prerequisites/README.md#macos).
-  * Or download a ready-to-use VM like Gismotro's [Freetz-Linux](https://freetz.digital-eliteboard.com/?dir=Teamserver/Freetz/Freetz-VM/VirtualBox/) (user & pass: `freetz`).
-  * There are also Docker images available like [pfichtner-freetz](https://hub.docker.com/r/pfichtner/freetz) ([README](https://github.com/pfichtner/pfichtner-freetz#readme)).
+## What you can do
 
-### Clone the main branch:
-```
-  git clone https://github.com/Freetz-NG/freetz-ng ~/freetz-ng
-```
+  * Choose your FRITZ!Box model, FRITZ!OS version and extra packages with `make menuconfig` and build a firmware image with `make`, all on a Mac.
+  * Install the image on the box from the Mac with `tools/push_firmware`, the first time through the bootloader (EVA), later as a normal update.
+  * Turn a FRITZ!Box 7530 into a network-wide ad and tracking filter with the Dnsmasq and Addhole packages.
+    The menuconfig option "Preset ad filter (7530 guide)" ships all settings of the guide in the image, with the HaGeZi Multi PRO blocklist.
+    Blocking a domain also blocks all names below it, and exceptions survive reboots and list updates.
 
-### Or clone a single [tag](../../tags):
-```
-  git clone https://github.com/Freetz-NG/freetz-ng ~/freetz-ng --single-branch --branch TAGNAME
-```
+## Limitations
 
-### Install prerequisites:
-```
-  cd ~/freetz-ng
-  tools/prerequisites install # -y
-```
+Please read these before flashing anything.
 
-### Build firmware:
-```
-  cd ~/freetz-ng
-  make menuconfig
-  make
-  # make help
-```
+  * The only tested setup is an Intel (x86_64) Mac with macOS 26 and Homebrew in `/usr/local`, building for a FRITZ!Box 7530 (not the 7530 AX) with FRITZ!OS 8.25.
+  * Installing the image and the ad filter were verified against a simulation of the 7530 (its bootloader and AVM's own FRITZ!OS 8.25 services), not on a real box.
+    The macOS guide lists exactly what has not been tested on real hardware.
+  * Other FRITZ!Box models and FRITZ!OS versions are untested on macOS.
+  * Apple Silicon Macs are untested; older gcc versions do not support macOS on arm64 as a host.
+  * Only gcc 8.4 (kernel) and gcc 13.4 with uClibc-ng 1.0.59 (target) are tested on macOS; the clang libc++ fixes exist only for gcc 8.3, 8.4, 9.3 and 9.4.
+  * The precompiled Linux toolchains and host-tools cannot be used, so the first build takes considerably longer than on Linux.
+  * `pseudo` is not supported as a `fakeroot` alternative on macOS.
+  * Glibc locale data is generated only for the separate uClibc-ng, not for the older uClibc versions.
+  * `tools/recover-eva` (`make recover`) only supports older boxes with NOR flash; AVM's recovery tool for the 7530 runs only on Windows.
+  * Flashing a modified firmware is at your own risk.
 
-### Flash firmware:
-```
-  cd ~/freetz-ng
-  tools/push_firmware -h
-```
+## How to use
 
-### Show GIT states:
-```
-  git status
-  git diff --no-prefix # --cached # > file.patch
-  git log --graph # --oneline
-```
+The detailed macOS guide is part of the [prerequisites](docs/prerequisites/README.md#macos) page and is written in German.
+The steps in short:
 
-### Delete local changes:
-```
-  git checkout master ; git fetch --all --prune ; git reset --hard origin/HEAD ; git clean -fd
-```
+1. Install the Xcode Command Line Tools and [Homebrew](https://brew.sh).
+2. Create a case-sensitive APFS volume, because the kernel sources need one (`make` stops with a hint on a case-insensitive volume), and clone this repository into it:
+   ```
+   hdiutil create -size 100g -type SPARSEBUNDLE -fs "Case-sensitive APFS" -volname Freetz ~/freetz.sparsebundle
+   mkdir -p ~/freetz && hdiutil attach -nobrowse -mountpoint ~/freetz ~/freetz.sparsebundle
+   git clone https://github.com/TinoN/freetz-ng-macos.git ~/freetz/freetz-ng
+   ```
+   After a restart of the Mac, attach the image again with `hdiutil attach`.
+3. Install the required Homebrew packages:
+   ```
+   cd ~/freetz/freetz-ng
+   tools/prerequisites install
+   ```
+4. Select your box, FRITZ!OS version and packages, then build:
+   ```
+   make menuconfig
+   make
+   ```
+   The image lands in `images/`, and `images/latest.image` points to the newest one.
+   For FRITZ!OS 8.25 keep "Sign image" enabled and keep `~/.freetz-signature/` and its password, otherwise AVM's web interface will not accept later updates.
+5. Install it on the box.
+   The first installation goes through the bootloader over a LAN cable:
+   ```
+   make tools-push_firmware
+   tools/push_firmware images/latest.image
+   ```
+   See [FRITZ!Box 7530 with FRITZ!OS 8.25 from the Mac](docs/prerequisites/README.md#fritzbox-7530-mit-fritzos-825-vom-mac-aus) (German) for the network settings, the power cycle and what to do if something goes wrong.
+6. Afterwards the Freetz web interface is at [port 81](http://fritz.box:81/) of the box (`admin`/`freetz`), and shell/SSH access uses `root`/`freetz` by default.
 
-### Update GIT:
-```
-  git pull
-```
+For the ad filter, follow [ad filter for the whole home network on the 7530](docs/prerequisites/README.md#werbefilter-f%C3%BCr-das-ganze-heimnetz-auf-der-7530) (German).
 
-### Checkout old revision:
-```
-  git checkout HASH-OF-COMMIT # -b NEW-BRANCH
-```
-### Checkout another branch:
-```
-  git checkout EXISTING-BRANCH
-```
+### Keeping it up to date
 
-### Mirrors:
-```
-  git clone https://gitlab.com/Freetz-NG/freetz-ng ~/freetz-ng
-  git clone https://bitbucket.org/Freetz-NG/freetz-ng ~/freetz-ng
-```
+  * To get the latest changes of this repository, run `git pull` and build again with `make`.
+  * To update the box, upload the new image in AVM's web interface under "System > Update > FRITZ!OS-Datei" (it must be signed with the same key), in the Freetz web interface under "System > Firmware-Update", or run `tools/push_firmware` again.
 
-### Documentation:
-See [https://freetz-ng.github.io/](https://freetz-ng.github.io/) (or [docs/](docs/README.md)).
+## Upstream documentation
 
-#### Testing Documentation changes
-```
-  cd ~/freetz-ng
-  tools/zensical_httpserver.sh
-```
+Everything that is not specific to macOS, such as the available packages, supported boxes and how Freetz works, is documented by upstream at [freetz-ng.github.io](https://freetz-ng.github.io/) (also in [docs/](docs/README.md)).
+For building on Linux, see the [upstream repository](https://github.com/Freetz-NG/freetz-ng).
 
+## License
+
+Freetz-NG is licensed under the GNU General Public License version 2, see [COPYING](COPYING).
