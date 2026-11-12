@@ -39,6 +39,8 @@ Please read these before flashing anything.
   * Glibc locale data is generated only for the separate uClibc-ng, not for the older uClibc versions.
   * `tools/recover-eva` (`make recover`) only supports older boxes with NOR flash; AVM's recovery tool for the 7530 runs only on Windows.
   * Flashing a modified firmware is at your own risk.
+  * GitHub Actions is disabled in this repository, because several upstream build workflows run in every repository except the upstream one; builds and checks for this port run locally on a Mac.
+    If you make your own standalone copy (not a GitHub fork), disable Actions there too, or those workflows will start automatically on your Actions minutes and most likely fail.
 
 ## How to use
 
