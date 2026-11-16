@@ -16,6 +16,7 @@ Addhole ist eine Erweiterung für Dnsmasq.<br>
 
  - Dnsmasq benötigt für die Listen zusätzlichen Ram, etwa 5 MB je 100000 blockierte Domains.
    Gemessen in einer Simulation der FRITZ!Box 7530: etwa 9,5 MB mit HaGeZi Multi PRO (etwa 211000 Domains).
+   Dazu kommt die Liste, die Addhole für Dnsmasq im Ram erzeugt, etwa 3 MB je 100000 Domains.
    Hinweis: Dies macht keinen Sinn auf einer Fritzbox mit 32 MB Ram!
    Die Listen können automatisch mit Cron aktualisert werden. Es könne zusätzlich eigene Hosts angegeben werden
 
