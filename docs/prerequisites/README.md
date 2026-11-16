@@ -622,15 +622,14 @@ Soll nur diese Liste gelten, vor die übrigen Zeilen ein `#` setzen, solche Zeil
 Mit "Preset ad filter (7530 guide)" ist das schon so eingestellt: HaGeZi Multi PRO steht in der ersten Zeile, die bisherigen Listen von Addhole mit `#` darunter.
 Unten "Übernehmen" klicken, dann "Hosts-Datei leeren" und danach "Hosts jetzt herunterladen", jeweils mit "OK" bestätigen.
 Ist "Beim Updaten die vorherigen Hosts behalten." eingeschaltet (Voreinstellung von Addhole), bleiben ohne "Hosts-Datei leeren" die Domains der bisherigen Listen zusätzlich gesperrt, das gilt bei jedem Wechsel der Listen.
-Mit "Preset ad filter (7530 guide)" ist es ausgeschaltet, aber auch dann ist "Hosts-Datei leeren" bei einem Wechsel nötig, wenn die neue Liste weniger als halb so viele Domains hat wie die bisherige (siehe unten).
+Mit "Preset ad filter (7530 guide)" ist es ausgeschaltet.
 Mit HaGeZi Multi PRO allein zeigt das Fenster am Ende etwa 211000 gesperrte Domains, die Liste ändert sich täglich.
 Eine kleinere Liste derselben Sammlung ist `https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.mini-onlydomains.txt`.
 
   - Aktualisierung und Vertrauen in die Liste:<br>
 Mit "Preset ad filter (7530 guide)" ersetzt jede Aktualisierung die bisherige Liste, Domains, die HaGeZi wieder freigibt, sind danach auch auf der Box frei.
-Schlägt das Laden einer Liste fehl, ist sie leer, größer als 20 MB oder hat sie mehr als 500000 Domains, behält Addhole die bisherige Liste.
-Ebenso, wenn die neue Liste weniger als halb so viele Domains hat wie die bisherige, so bleibt der Filter nicht wegen eines Fehlers beim Laden bis zur nächsten Woche aus.
-Addhole schreibt jedes Mal ins Systemprotokoll der Box, wenn es die bisherige Liste behält, und übernimmt ab dem dritten Mal in Folge die Listen der URLs, die noch eine liefern, und zwar so lange sofort, bis wieder alle URLs eine gültige Liste liefern.
+Addhole verwendet nur vollständig geladene Listen: schlägt das Laden fehl, ist die Liste größer als 20 MB, enthält sie keine gültige Domain oder weicht die Zahl ihrer Einträge von der Angabe im Kopf der Liste ab ("# Number of entries:" bei HaGeZi), lässt Addhole sie bei dieser Aktualisierung aus und schreibt das ins Systemprotokoll der Box.
+Die vollständigen Listen ersetzen die bisherige, auch wenn sie weniger Domains haben, nur wenn keine Liste vollständig ist oder alle zusammen mehr als 500000 Domains haben, behält Addhole die bisherige Liste.
 Einige Domains sperrt Addhole nie, auch wenn sie in einer Liste stehen: die der Box und von AVM (`avm.de`, `fritz.com`, `fritz.box`, `fritz.nas`, `myfritz.box`, `myfritz.net`), Zeitserver (`pool.ntp.org`, `ptb.de`, `time.apple.com`, `time.cloudflare.com`, `time.google.com`, `time.windows.com`) und `cdn.jsdelivr.net`, von wo die Listen von HaGeZi kommen.
 Der Filter vertraut der Liste: HaGeZi pflegt sie auf GitHub, jsDelivr liefert sie von dort aus.
 Wer eins von beiden übernimmt, könnte beliebige Domains für das ganze Heimnetz sperren, aber keine Namen umleiten und keine Einstellungen von Dnsmasq ändern.

@@ -24,10 +24,11 @@ config FREETZ_PACKAGE_ADDHOLE
 		change dnsmasq's settings through that file.
 		Addhole never blocks the domains the box needs
 		(e.g. avm.de, fritz.box, myfritz.net, NTP pools and
-		cdn.jsdelivr.net), and it keeps the previous list if
-		a download fails, is larger than 20 MB, has more
-		than 500000 domains or less than half as many as
-		before, except for the hard limits from the third
-		refusal in a row on, when it takes the lists of the
-		URLs that still deliver one until all of them do.
+		cdn.jsdelivr.net). It uses only complete lists: a
+		download that fails, is larger than 20 MB, has no
+		valid domain or not the number of entries its
+		header states is skipped and logged. The lists of
+		all complete downloads replace the previous list,
+		which stays only if no download is complete or the
+		new list has more than 500000 domains.
 
