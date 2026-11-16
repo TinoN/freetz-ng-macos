@@ -1,18 +1,8 @@
 # Freetz-NG for macOS
 
-```
- _____              _            _   _  ____
-|  ___| __ ___  ___| |_ ____    | \ | |/ ___|
-| |_ | '__/ _ \/ _ \ __|_  /____|  \| | |  _
-|  _|| | |  __/  __/ |_ / /_____| |\  | |_| |
-|_|  |_|  \___|\___|\__/___|    |_| \_|\____|
-
-```
-
 This repository is a port of [Freetz-NG](https://github.com/Freetz-NG/freetz-ng) that builds natively on macOS, without a Linux VM or container.
 Freetz-NG lets you build a modified FRITZ!OS firmware image for your FRITZ!Box with additional packages, such as a DNS ad filter, an SSH server or a web interface for managing them.
-Everything that works in Freetz-NG on Linux is still there; this port adds macOS host support on top of it.
-Changes from upstream Freetz-NG are merged into this repository from time to time.
+Everything that works in Freetz-NG on Linux is still there, and upstream changes are merged in from time to time.
 
 All credit for Freetz-NG goes to its upstream authors and contributors.
 
@@ -33,14 +23,11 @@ Please read these before flashing anything.
     The macOS guide lists exactly what has not been tested on real hardware.
   * Other FRITZ!Box models and FRITZ!OS versions are untested on macOS.
   * Apple Silicon Macs are untested; older gcc versions do not support macOS on arm64 as a host.
-  * Only gcc 8.4 (kernel) and gcc 13.4 with uClibc-ng 1.0.59 (target) are tested on macOS; the clang libc++ fixes exist only for gcc 8.3, 8.4, 9.3 and 9.4.
+  * Only certain toolchain versions are tested on macOS; the [macOS guide](docs/prerequisites/README.md#macos) lists them.
   * The precompiled Linux toolchains and host-tools cannot be used, so the first build takes considerably longer than on Linux.
-  * `pseudo` is not supported as a `fakeroot` alternative on macOS.
-  * Glibc locale data is generated only for the separate uClibc-ng, not for the older uClibc versions.
   * `tools/recover-eva` (`make recover`) only supports older boxes with NOR flash; AVM's recovery tool for the 7530 runs only on Windows.
   * Flashing a modified firmware is at your own risk.
-  * GitHub Actions is disabled in this repository, because several upstream build workflows run in every repository except the upstream one; builds and checks for this port run locally on a Mac.
-    If you make your own standalone copy (not a GitHub fork), disable Actions there too, or those workflows will start automatically on your Actions minutes and most likely fail.
+  * GitHub Actions is disabled here, since upstream build workflows would run in any copy and fail; disable it in your own standalone copy (not a GitHub fork) too.
 
 ## How to use
 
@@ -91,3 +78,5 @@ For building on Linux, see the [upstream repository](https://github.com/Freetz-N
 ## License
 
 Freetz-NG is licensed under the GNU General Public License version 2, see [COPYING](COPYING).
+
+🤖 Built with the friendly help of Claude, Anthropic's AI.
