@@ -5,6 +5,7 @@ config FREETZ_PACKAGE_ADDHOLE
 	bool "Addhole (for dnsmasq)"
 	depends on FREETZ_PACKAGE_DNSMASQ
 	select FREETZ_BUSYBOX_DOS2UNIX
+	select FREETZ_BUSYBOX_FEATURE_FANCY_HEAD
 	select FREETZ_PACKAGE_WGET
 	select FREETZ_PACKAGE_WGET_WITH_SSL
 	select FREETZ_PACKAGE_WGET_CA_BUNDLE
@@ -15,5 +16,15 @@ config FREETZ_PACKAGE_ADDHOLE
 		dnsmasq needs about 5 MB of additional RAM per
 		100000 blocked domains, e.g. about 9.5 MB for
 		HaGeZi Multi PRO (about 211000 domains), measured
-		in a simulation of the FRITZ!Box 7530.
+		in a simulation of the FRITZ!Box 7530, plus about
+		3 MB per 100000 domains for the list dnsmasq reads.
+		Addhole generates that list in RAM from its list
+		file, so nobody with access to the NAS storage can
+		change dnsmasq's settings through that file.
+		Addhole never blocks the domains the box needs
+		(e.g. avm.de, fritz.box, myfritz.net, NTP pools and
+		cdn.jsdelivr.net), and it keeps the previous list if
+		a download fails, is larger than 20 MB, has more
+		than 500000 domains or less than half as many as
+		before.
 

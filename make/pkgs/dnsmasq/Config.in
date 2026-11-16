@@ -71,7 +71,8 @@ if FREETZ_PACKAGE_DNSMASQ
 			Dnsmasq starts automatically in front of multid and passes
 			unblocked queries to multid (127.0.0.1#50053), DHCP stays
 			with multid, crond starts automatically and Addhole updates
-			its lists every Sunday at 4:00 from HaGeZi Multi PRO.
+			its lists every Sunday at 4:00 from HaGeZi Multi PRO and
+			replaces the previous list instead of keeping its domains.
 			These are defaults only, settings saved on the box win and
 			everything stays changeable in the web interface.
 
