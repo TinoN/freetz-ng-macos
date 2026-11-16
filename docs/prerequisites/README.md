@@ -620,6 +620,7 @@ Jede Domain einer Liste sperrt auch alle Namen darunter, so wie es diese Listen 
 Für HaGeZi Multi PRO im Menü "Addhole" unter "Von diesen URLs herunterladen" eine Zeile `https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt` ergänzen.
 Soll nur diese Liste gelten, vor die übrigen Zeilen ein `#` setzen, solche Zeilen lädt Addhole nicht.
 Mit "Preset ad filter (7530 guide)" ist das schon so eingestellt: HaGeZi Multi PRO steht in der ersten Zeile, die bisherigen Listen von Addhole mit `#` darunter.
+Im selben Menü "Beim Updaten die vorherigen Hosts behalten." ausschalten, wie es das Preset tut, sonst wächst die Liste mit jeder Aktualisierung und Domains, die HaGeZi wieder freigibt, bleiben gesperrt.
 Unten "Übernehmen" klicken, dann "Hosts-Datei leeren" und danach "Hosts jetzt herunterladen", jeweils mit "OK" bestätigen.
 Ist "Beim Updaten die vorherigen Hosts behalten." eingeschaltet (Voreinstellung von Addhole), bleiben ohne "Hosts-Datei leeren" die Domains der bisherigen Listen zusätzlich gesperrt, das gilt bei jedem Wechsel der Listen.
 Mit "Preset ad filter (7530 guide)" ist es ausgeschaltet.
