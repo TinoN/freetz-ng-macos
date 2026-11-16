@@ -630,6 +630,7 @@ Eine kleinere Liste derselben Sammlung ist `https://cdn.jsdelivr.net/gh/hagezi/d
 Mit "Preset ad filter (7530 guide)" ersetzt jede Aktualisierung die bisherige Liste, Domains, die HaGeZi wieder freigibt, sind danach auch auf der Box frei.
 Schlägt das Laden einer Liste fehl, ist sie leer, größer als 20 MB oder hat sie mehr als 500000 Domains, behält Addhole die bisherige Liste.
 Ebenso, wenn die neue Liste weniger als halb so viele Domains hat wie die bisherige, so bleibt der Filter nicht wegen eines Fehlers beim Laden bis zur nächsten Woche aus.
+Addhole schreibt jedes Mal ins Systemprotokoll der Box, wenn es die bisherige Liste behält, und übernimmt ab dem dritten Mal in Folge die Listen der URLs, die noch eine liefern.
 Einige Domains sperrt Addhole nie, auch wenn sie in einer Liste stehen: die der Box und von AVM (`avm.de`, `fritz.com`, `fritz.box`, `fritz.nas`, `myfritz.box`, `myfritz.net`), Zeitserver (`pool.ntp.org`, `ptb.de`, `time.apple.com`, `time.cloudflare.com`, `time.google.com`, `time.windows.com`) und `cdn.jsdelivr.net`, von wo die Listen von HaGeZi kommen.
 Der Filter vertraut der Liste: HaGeZi pflegt sie auf GitHub, jsDelivr liefert sie von dort aus.
 Wer eins von beiden übernimmt, könnte beliebige Domains für das ganze Heimnetz sperren, aber keine Namen umleiten und keine Einstellungen von Dnsmasq ändern.

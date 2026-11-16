@@ -70,8 +70,14 @@ rebuild() {
 	{ stored; cat "$DAEMON_CFGFILE" 2>/dev/null; } | domains | generate
 }
 
+# writes a message to stdout and to the system log, also when run by cron
+note() {
+	echo "$1"
+	logger -t addhole "$1"
+}
+
 download() {
-	local STF OTH OLD NEW KEPT TMP="$HOSTS.tmp" FAILED="$HOSTS.failed"
+	local STF OTH OLD NEW GOT KEPT N TMP="$HOSTS.tmp" FAILED="$HOSTS.failed" REFUSED="$ADDHOLE_FILE.refused"
 	[ "$1" == "quiet" ] && STF="$1"
 	[ "$1" == "other" ] && OTH="$1"
 	[ -z "$STF" ] && echo -e "\n"
@@ -82,31 +88,41 @@ download() {
 		: > "$TMP"
 		echo "$ADDHOLE_URLS" | sed 's/^ *//g;s/ *$//g' | grep -vE "^#|^$" | while read -r line; do
 			[ -z "$STF" ] && echo "Downloading $line"
-			# a list larger than $MAX_BYTES stops wget, which then fails
-			{ wget -q "$line" -O - || echo "$line" >> "$FAILED"; } | head -c $MAX_BYTES > "$TMP.url"
+			rm -f "$TMP.err"
+			# a list larger than $MAX_BYTES stops wget, which then fails and its data is not used
+			{ wget -q "$line" -O - || : > "$TMP.err"; } | head -c $MAX_BYTES > "$TMP.url"
 			grep -vE "^[ \t]*#|^[ \t]*$" "$TMP.url" | sed 's/#.*//g;s/.*[ \t]//g' | domains > "$TMP.dom"
-			[ -s "$TMP.dom" ] && cat "$TMP.dom" >> "$TMP" || echo "$line" >> "$FAILED"
+			[ ! -e "$TMP.err" -a -s "$TMP.dom" ] && cat "$TMP.dom" >> "$TMP" || echo "$line" >> "$FAILED"
 		done
-		rm -f "$TMP.url" "$TMP.dom"
+		rm -f "$TMP.url" "$TMP.dom" "$TMP.err"
+		[ -s "$TMP" ] && GOT=y
 		[ "$ADDHOLE_KEEP" == "yes" ] && stored | domains >> "$TMP"
 
 		OLD="$(count)"
 		NEW="$(sort -u "$TMP" | tee "$TMP.new" | grep -c '')"
 		rm -f "$TMP"
-		# a failed or implausible download keeps the previous list, so the filter never goes off by itself
+		# refused downloads in a row, next to the list file so the count survives a reboot
+		N="$(head -n 1 "$REFUSED" 2>/dev/null | grep -xE '[0-9]{1,6}')"
+		N="$((${N:-0} + 1))"
+		# a failed or implausible download keeps the previous list, so the filter never goes off by itself;
+		# from the third refusal in a row on the lists of the URLs that still deliver one are taken
 		KEPT=y
-		if [ -s "$FAILED" ]; then
-			echo "Download failed or empty, the previous list stays:" && sort -u "$FAILED"
-		elif [ "$NEW" -gt "$MAX_DOMAINS" ]; then
-			echo "Download has $NEW domains, more than $MAX_DOMAINS, the previous list stays."
-		elif [ "$((NEW * 2))" -lt "$OLD" ]; then
-			echo "Download has $NEW domains, less than half of the previous $OLD, the previous list stays."
+		if [ "$NEW" -gt "$MAX_DOMAINS" ]; then
+			note "Download has $NEW domains, more than $MAX_DOMAINS, the previous list stays."
+		elif [ "$N" -lt 3 -o -z "$GOT" ] && [ -s "$FAILED" ]; then
+			note "Download failed or empty, the previous list stays, refused $N times in a row: $(sort -u "$FAILED" | tr '\n' ' ')"
+			{ rm -f "$REFUSED"; echo "$N" > "$REFUSED"; } 2>/dev/null
+		elif [ "$N" -lt 3 -a "$((NEW * 2))" -lt "$OLD" ]; then
+			note "Download has $NEW domains, less than half of the previous $OLD, the previous list stays, refused $N times in a row."
 			echo "To change to a smaller list on purpose, clear the hosts file first."
-		elif ! { cat "$TMP.new" > "$ADDHOLE_FILE.tmp" && mv -f "$ADDHOLE_FILE.tmp" "$ADDHOLE_FILE"; } 2>/dev/null; then
+			{ rm -f "$REFUSED"; echo "$N" > "$REFUSED"; } 2>/dev/null
+		elif ! { rm -f "$ADDHOLE_FILE.tmp" && cat "$TMP.new" > "$ADDHOLE_FILE.tmp" && mv -f "$ADDHOLE_FILE.tmp" "$ADDHOLE_FILE"; } 2>/dev/null; then
 			rm -f "$ADDHOLE_FILE.tmp"
-			echo "Could not write $ADDHOLE_FILE, the previous list stays."
+			note "Could not write $ADDHOLE_FILE, the previous list stays."
 		else
 			KEPT=
+			[ "$N" -ge 3 ] && [ -s "$FAILED" -o "$((NEW * 2))" -lt "$OLD" ] && note "Download refused $((N - 1)) times in a row, taking the $NEW domains of the URLs that delivered a list."
+			rm -f "$REFUSED"
 		fi
 		rm -f "$FAILED"
 	fi
@@ -129,7 +145,7 @@ download() {
 }
 
 clear_hosts() {
-	{ : > "$ADDHOLE_FILE"; } 2>/dev/null
+	{ : > "$ADDHOLE_FILE"; rm -f "$ADDHOLE_FILE.refused"; } 2>/dev/null
 	rebuild
 	reload
 }
