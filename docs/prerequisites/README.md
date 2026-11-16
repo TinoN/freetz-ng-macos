@@ -657,6 +657,7 @@ Nach jedem Laden der Listen und jeder Änderung unter "Ausnahmen" oder "Eigene" 
 Antworten mit Adressen aus dem Heimnetz oder anderen privaten Netzen lehnt Dnsmasq außer für die bei "Optionen" eingetragenen Namen ab, auch für die Box selbst.
 Verwendet der Anbieter für die Telefonie einen Server mit einer solchen Adresse und meldet sich die Telefonie nicht mehr an, dessen Namen bei "Optionen" ergänzen, z.B. `--local-service --rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/sip.example.de/`.
 Dnsmasq lauscht auf allen Anschlüssen der Box, beantwortet mit `--local-service` aber nur Anfragen aus Netzen, in denen die Box selbst eine Adresse hat.
+Geräte in gerouteten Netzen, etwa über ein LAN-LAN-VPN mit einem anderen Netz oder über statische Routen zu weiteren Netzen, bekommen so vom DNS-Server der Box keine Antwort und brauchen einen anderen DNS-Server, oder `--local-service` bei "Optionen" entfernen.
 Hängt die Box mit "Internetzugang über LAN 1" hinter einem anderen Router, ob als Router oder als IP-Client, gehört das Netz dieses Routers dazu, das wurde nicht geprüft.
 Geräte dort können dann über Dnsmasq Namen auflösen, auch die der Geräte im Heimnetz wie `laptop.fritz.box`, und rückwärts von der Adresse zum Namen.
 Das ist unkritisch, solange dort nur eigene Geräte hängen, sonst die Box so ohne den Werbefilter betreiben.

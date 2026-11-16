@@ -39,9 +39,11 @@ listok() {
 	[ -f "$ADDHOLE_FILE" ] && [ ! -L "$ADDHOLE_FILE" ]
 }
 
-# writes stdin to the list file as a new regular file, the list file must not exist
-newfile() {
-	( set -C; cat > "$ADDHOLE_FILE" ) && listok
+# moves the file $1 to the list file: /tmp and the NAS storage are different file systems,
+# so busybox mv unlinks the list file and creates it with O_CREAT|O_EXCL (FEATURE_NON_POSIX_CP),
+# which never follows a link put there after the unlink, and -T refuses a link to a directory
+install_list() {
+	mv -fT -- "$1" "$ADDHOLE_FILE" && listok
 }
 
 # writes the names of the list file to stdout, for domains(), also of the hosts file
@@ -175,7 +177,7 @@ download() {
 			fi
 			if [ -e "$ADDHOLE_FILE" -o -L "$ADDHOLE_FILE" ] && ! listok; then
 				note "$ADDHOLE_FILE is a link or no regular file, the previous list stays, clearing replaces it."
-			elif ! { rm -f -- "$ADDHOLE_FILE" && newfile < "$TMP"; } 2>/dev/null; then
+			elif ! { cp -- "$TMP" "$W/new" && install_list "$W/new"; } 2>/dev/null; then
 				rm -f -- "$ADDHOLE_FILE"
 				note "Could not write $ADDHOLE_FILE, the previous list stays until the next restart."
 			else
@@ -196,12 +198,12 @@ download() {
 
 # replaces the list file with a new empty regular file, also a link or anything else there
 clear_hosts() {
-	{ rm -f -- "$ADDHOLE_FILE" && newfile < /dev/null; } 2>/dev/null || note "Could not clear $ADDHOLE_FILE."
+	{ rm -f -- "$ADDHOLE_FILE" && : > "$W/new" && install_list "$W/new"; } 2>/dev/null || note "Could not clear $ADDHOLE_FILE."
 	rebuild && reload
 }
 
 config() {
-	local NEW OLD="$(cat /tmp/cron.d/$DAEMON 2>/dev/null)"
+	local NEW OLD="$(cat /tmp/cron.d/$DAEMON 2>/dev/null)" HEAD="$(head -n 1 "$HOSTS" 2>/dev/null)"
 	if [ "$ADDHOLE_CRON_ENABLED" == "yes" -a -n "$ADDHOLE_CRON_TIMEM" -a -n "$ADDHOLE_CRON_TIMEH" -a -n "$ADDHOLE_CRON_WEEKD" ]; then
 		NEW="$ADDHOLE_CRON_TIMEM $ADDHOLE_CRON_TIMEH * * $ADDHOLE_CRON_WEEKD  /mod/etc/init.d/rc.addhole download quiet"
 	fi
@@ -211,8 +213,8 @@ config() {
 		/mod/etc/init.d/rc.crond reload >/dev/null
 	fi
 
-	# on boot, when the list file was changed in the settings and when it could not be read
-	if [ -L "$HOSTS" -o "$(head -n 1 "$HOSTS" 2>/dev/null)" != "# $ADDHOLE_FILE" ]; then
+	# on boot, when the list file was changed in the settings and when it could not be read but now can
+	if [ -L "$HOSTS" ] || { [ "$HEAD" != "# $ADDHOLE_FILE" ] && { [ "$HEAD" != "# $ADDHOLE_FILE unread" ] || listok; }; }; then
 		rebuild && reload
 	fi
 }
@@ -221,7 +223,7 @@ config() {
 # as soon as it is there, within 10 minutes
 wait_list() {
 	local i=0
-	trap - EXIT HUP INT TERM
+	trap - EXIT HUP INT PIPE TERM
 	while [ ! -e "$ADDHOLE_FILE" ]; do
 		[ $((i += 1)) -gt 60 ] && return
 		sleep 10
@@ -232,7 +234,7 @@ wait_list() {
 # one run at a time, cron, the buttons and the settings must not mix their lists;
 # a lock of a run that no longer exists is taken over
 begin() {
-	local PID i=0
+	local D PID i=0
 	until ln -s "$$" "$LOCK" 2>/dev/null; do
 		PID="$(readlink "$LOCK")"
 		if [ -n "$PID" ] && ! kill -0 "$PID" 2>/dev/null && rm -f "$LOCK"; then
@@ -245,8 +247,12 @@ begin() {
 		sleep 1
 	done
 	trap 'rm -rf "$W"; rm -f "$LOCK"' EXIT
-	trap 'exit 1' HUP INT TERM
-	# temporary files only root can read, never next to the list file
+	trap 'exit 1' HUP INT PIPE TERM
+	# temporary files only root can read, never next to the list file,
+	# also those left by a run that was killed
+	for D in /tmp/.addhole.*; do
+		[ -d "$D" ] && [ ! -L "$D" ] && rm -rf -- "$D"
+	done
 	W="$(mktemp -d /tmp/.addhole.XXXXXX)" || exit 1
 }
 
