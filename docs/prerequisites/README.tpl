@@ -416,6 +416,8 @@ So gelten AVMs DNS-Einstellungen (DNS-Server des Anbieters oder eigene, DNS over
 Die geladenen Domains speichert Addhole im internen Speicher der Box, damit sie einen Neustart überstehen, und lädt sie einmal pro Woche neu.
 Dnsmasq liest diese Datei nie selbst, denn den internen Speicher kann jeder mit Zugriff auf den Speicher (NAS) der Box beschreiben.
 Addhole prüft jede Zeile und erzeugt daraus die Liste für Dnsmasq im Arbeitsspeicher, sodass dort nur gültige Domains ankommen und keine Einstellungen von Dnsmasq.
+Wer auf dem Speicher (NAS) der Box schreiben darf, kann aber weitere Domains in diese Datei eintragen, sie sind ab dem nächsten Neustart oder Neuaufbau der Liste für das ganze Heimnetz gesperrt.
+Umleiten lassen sich Namen so nicht, und die Domains, die Addhole nie sperrt (siehe unten), halten Updates von AVM und die Box selbst erreichbar.
 
   - Funktionen auswählen:<br>
 In `make menuconfig` wie oben "7530" und "FRITZ!OS 08.25+" wählen und unter "Packages" > "D" "Dnsmasq 2.80/2.93" einschalten.
@@ -503,6 +505,8 @@ Ebenso, wenn die neue Liste weniger als halb so viele Domains hat wie die bisher
 Einige Domains sperrt Addhole nie, auch wenn sie in einer Liste stehen: die der Box und von AVM (`avm.de`, `fritz.com`, `fritz.box`, `fritz.nas`, `myfritz.box`, `myfritz.net`), Zeitserver (`pool.ntp.org`, `ptb.de`, `time.apple.com`, `time.cloudflare.com`, `time.google.com`, `time.windows.com`) und `cdn.jsdelivr.net`, von wo die Listen von HaGeZi kommen.
 Der Filter vertraut der Liste: HaGeZi pflegt sie auf GitHub, jsDelivr liefert sie von dort aus.
 Wer eins von beiden übernimmt, könnte beliebige Domains für das ganze Heimnetz sperren, aber keine Namen umleiten und keine Einstellungen von Dnsmasq ändern.
+Dasselbe gilt für jeden mit Schreibzugriff auf den Speicher (NAS) der Box, denn dort liegt die gespeicherte Liste.
+Dagegen hilft, den Schreibzugriff auf den Speicher (NAS) einzuschränken, oder im Menü "Addhole" "Hosts-Datei leeren" zu klicken, um fremde Einträge zu entfernen.
 Wer dem nicht traut, trägt eine andere Liste ein.
 
   - Was sich ändert:<br>
