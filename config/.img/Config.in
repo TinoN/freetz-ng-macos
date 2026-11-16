@@ -30,6 +30,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -116,6 +118,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -215,6 +219,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -333,6 +339,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -448,6 +456,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -548,6 +558,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -657,6 +669,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -773,6 +787,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -867,6 +883,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -969,6 +987,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -1069,6 +1089,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -1178,6 +1200,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -1296,6 +1320,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -1394,6 +1420,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -1495,6 +1523,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -1598,6 +1628,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -1709,6 +1741,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -1828,6 +1862,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -1954,6 +1990,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -2066,6 +2104,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -2186,6 +2226,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -2301,6 +2343,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -2415,6 +2459,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -2537,6 +2583,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -2658,6 +2706,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -2775,6 +2825,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -2887,6 +2939,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -3007,6 +3061,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -3124,6 +3180,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -3236,6 +3294,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -3351,6 +3411,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -3472,6 +3534,8 @@ config FREETZ_AVM_HAS_DDNSD
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -3610,6 +3674,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -3645,6 +3711,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -3745,6 +3813,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -3780,6 +3850,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -3867,6 +3939,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -3978,6 +4052,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -4095,6 +4171,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -4221,6 +4299,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -4335,6 +4415,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -4453,6 +4535,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -4569,6 +4653,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -4689,6 +4775,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -4804,6 +4892,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -4916,6 +5006,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -5034,6 +5126,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -5151,6 +5245,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -5265,6 +5361,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -5393,6 +5491,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -5428,6 +5528,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -5530,6 +5632,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -5565,6 +5669,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -5665,6 +5771,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_BASH_LINK
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -5702,6 +5810,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -5810,6 +5920,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_BASH_LINK
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -5847,6 +5959,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -5953,6 +6067,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_BASH_LINK
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -5990,6 +6106,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -6061,6 +6179,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -6162,6 +6282,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -6267,6 +6389,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -6384,6 +6508,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -6504,6 +6630,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -6594,6 +6722,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -6695,6 +6825,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -6799,6 +6931,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -6885,6 +7019,8 @@ config FREETZ_AVM_HAS_USB_HOST_AHCI
 config FREETZ_AVM_HAS_USB_HOST
 	def_bool y
 config FREETZ_AVM_HAS_TR064
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
@@ -6994,6 +7130,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -7116,6 +7254,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -7233,6 +7373,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -7345,6 +7487,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -7469,6 +7613,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_BASH_LINK
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -7506,6 +7652,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -7614,6 +7762,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_BASH_LINK
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -7651,6 +7801,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -7757,6 +7909,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_BASH_LINK
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -7794,6 +7948,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -7889,6 +8045,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -8006,6 +8164,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -8128,6 +8288,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -8245,6 +8407,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -8357,6 +8521,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -8477,6 +8643,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -8591,6 +8759,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -8710,6 +8880,8 @@ config FREETZ_AVM_HAS_DDNSD
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -8848,6 +9020,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -8883,6 +9057,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -8983,6 +9159,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -9018,6 +9196,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -9077,6 +9257,8 @@ config FREETZ_AVM_SERIAL_CONSOLE_DEVICE
 config FREETZ_AVM_HAS_WLAN
 	def_bool y
 config FREETZ_AVM_HAS_TR069
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -9144,6 +9326,8 @@ config FREETZ_AVM_SERIAL_CONSOLE_DEVICE
 config FREETZ_AVM_HAS_WLAN
 	def_bool y
 config FREETZ_AVM_HAS_TR069
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -9217,6 +9401,8 @@ config FREETZ_AVM_HAS_USB_HOST
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -9305,6 +9491,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
 config FREETZ_AVM_HAS_DSLD
@@ -9379,6 +9567,8 @@ config FREETZ_AVM_HAS_USB_HOST_AHCI
 config FREETZ_AVM_HAS_USB_HOST
 	def_bool y
 config FREETZ_AVM_HAS_TR064
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
@@ -9480,6 +9670,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -9603,6 +9795,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -9739,6 +9933,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
@@ -9866,6 +10062,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
@@ -9992,6 +10190,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -10130,6 +10330,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -10264,6 +10466,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -10411,6 +10615,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -10561,6 +10767,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -10708,6 +10916,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -10843,6 +11053,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -10977,6 +11189,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -11129,6 +11343,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -11276,6 +11492,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -11415,6 +11633,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -11549,6 +11769,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -11701,6 +11923,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -11847,6 +12071,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -12013,6 +12239,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -12154,6 +12382,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -12290,6 +12520,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -12433,6 +12665,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -12578,6 +12812,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -12727,6 +12963,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -12885,6 +13123,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -13033,6 +13273,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -13188,6 +13430,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -13345,6 +13589,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -13507,6 +13753,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -13668,6 +13916,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -13814,6 +14064,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -13976,6 +14228,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -14134,6 +14388,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -14298,6 +14554,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -14459,6 +14717,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -14500,6 +14760,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -14620,6 +14882,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -14665,6 +14929,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -14793,6 +15059,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -14836,6 +15104,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -14962,6 +15232,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -15009,6 +15281,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -15135,6 +15409,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -15182,6 +15458,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -15306,6 +15584,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -15353,6 +15633,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -15482,6 +15764,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -15654,6 +15938,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -15697,6 +15983,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -15825,6 +16113,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -15872,6 +16162,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -16000,6 +16292,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -16047,6 +16341,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -16173,6 +16469,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -16220,6 +16518,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -16346,6 +16646,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -16393,6 +16695,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -16517,6 +16821,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -16564,6 +16870,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -16690,6 +16998,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -16737,6 +17047,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -16863,6 +17175,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -16910,6 +17224,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -16976,6 +17292,8 @@ config FREETZ_AVM_HAS_TR064
 	def_bool y
 config FREETZ_AVM_HAS_TR069
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
 config FREETZ_AVM_HAS_SHOWDSLDSTAT
@@ -17036,6 +17354,8 @@ config FREETZ_AVM_SERIAL_CONSOLE_DEVICE
 config FREETZ_AVM_HAS_PHONE
 	def_bool y
 config FREETZ_AVM_HAS_TR069
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -17111,6 +17431,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -17207,6 +17529,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -17299,6 +17623,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
@@ -17416,6 +17742,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -17587,6 +17915,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -17761,6 +18091,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -17929,6 +18261,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -18100,6 +18434,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -18274,6 +18610,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -18439,6 +18777,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -18584,6 +18924,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -18619,6 +18961,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -18733,6 +19077,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -18772,6 +19118,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -18886,6 +19234,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -18925,6 +19275,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -19055,6 +19407,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -19232,6 +19586,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -19275,6 +19631,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -19408,6 +19766,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -19455,6 +19815,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -19588,6 +19950,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -19635,6 +19999,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -19763,6 +20129,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -19810,6 +20178,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -19942,6 +20312,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -19989,6 +20361,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -20119,6 +20493,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -20166,6 +20542,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -20294,6 +20672,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -20341,6 +20721,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -20469,6 +20851,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -20516,6 +20900,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -20644,6 +21030,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -20689,6 +21077,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -20817,6 +21207,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -20866,6 +21258,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -20996,6 +21390,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -21045,6 +21441,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -21175,6 +21573,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -21224,6 +21624,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -21352,6 +21754,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -21399,6 +21803,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -21531,6 +21937,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -21578,6 +21986,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -21683,6 +22093,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -21801,6 +22213,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -21913,6 +22327,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -22029,6 +22445,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -22135,6 +22553,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -22257,6 +22677,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -22367,6 +22789,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
@@ -22488,6 +22912,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -22631,6 +23057,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -22786,6 +23214,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -22950,6 +23380,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -23107,6 +23539,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -23259,6 +23693,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -23420,6 +23856,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -23586,6 +24024,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -23749,6 +24189,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -23790,6 +24232,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -23907,6 +24351,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -24060,6 +24506,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -24221,6 +24669,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -24387,6 +24837,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -24550,6 +25002,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -24591,6 +25045,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -24712,6 +25168,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -24873,6 +25331,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -25044,6 +25504,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -25220,6 +25682,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -25267,6 +25731,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -25399,6 +25865,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -25448,6 +25916,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -25580,6 +26050,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -25629,6 +26101,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -25754,6 +26228,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -25921,6 +26397,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -26091,6 +26569,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -26138,6 +26618,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -26264,6 +26746,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -26313,6 +26797,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -26437,6 +26923,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -26487,6 +26975,8 @@ config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
 	def_bool y
+config FREETZ_AVM_HAS_MOVED
+	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
 config FREETZ_AVM_HAS_MEDIASRV
@@ -26520,6 +27010,183 @@ config FREETZ_AVM_PROP_SEPARATE_FILESYSTEM_IMAGE
 config FREETZ_AVM_HAS_FWLAYOUT_4
 	def_bool y
 config FREETZ_AVM_PROP_KERNEL_5_15_179
+	def_bool y
+config FREETZ_AVM_PROP_ARCH_LE
+	def_bool y
+config FREETZ_AVM_PROP_ARCH_X86
+	def_bool y
+config FREETZ_AVM_PROP_GCC_9_4
+	def_bool y
+config FREETZ_AVM_PROP_LIBC_GLIBC
+	def_bool y
+config FREETZ_AVM_PROP_UCLIBC_SEPARATE
+	def_bool y
+endif
+if FREETZ_TYPE_6660 && FREETZ_AVM_VERSION_08_5X
+config FREETZ_AVM_PROP_NAME
+	string
+	default "FRITZ!Box 6660 Cable"
+config FREETZ_AVM_PROP_MAJOR
+	string
+	default "252"
+config FREETZ_AVM_PROP_HWREV
+	string
+	default "252"
+config FREETZ_AVM_PROP_PRODUKT
+	string
+	default "Fritz_Box_HW252x"
+config FREETZ_AVM_HAS_BRANDING_avm
+	def_bool y
+config FREETZ_AVM_HAS_MULTIPLE_LANGUAGES
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_de
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_en
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_es
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_fr
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_it
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_nl
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_pl
+	def_bool y
+config FREETZ_AVM_HAS_SIGNATURE
+	def_bool y
+config FREETZ_AVM_SERIAL_CONSOLE_DEVICE
+	string
+	default "/dev/ttyS0"
+config FREETZ_AVM_HAS_IP_BINARY
+	def_bool y
+config FREETZ_AVM_HAS_NOEXEC
+	def_bool y
+config FREETZ_AVM_HAS_AHA
+	def_bool y
+config FREETZ_AVM_HAS_DECT
+	def_bool y
+config FREETZ_AVM_HAS_MYFRITZ
+	def_bool y
+config FREETZ_AVM_HAS_NAS
+	def_bool y
+config FREETZ_AVM_HAS_AURA_USB
+	def_bool y
+config FREETZ_AVM_HAS_WEBDAV
+	def_bool y
+config FREETZ_AVM_HAS_WLAN
+	def_bool y
+config FREETZ_AVM_HAS_CHRONYD
+	def_bool y
+config FREETZ_AVM_HAS_INETD
+	def_bool y
+config FREETZ_AVM_HAS_USB_HOST
+	def_bool y
+config FREETZ_AVM_HAS_TAM
+	def_bool y
+config FREETZ_AVM_HAS_PHONE
+	def_bool y
+config FREETZ_AVM_HAS_TR064
+	def_bool y
+config FREETZ_AVM_HAS_TR069
+	def_bool y
+config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_KMOD
+	def_bool y
+config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
+config FREETZ_AVM_HAS_UMTS
+	def_bool y
+config FREETZ_AVM_HAS_FAX
+	def_bool y
+config FREETZ_AVM_HAS_BASH_FILE
+	def_bool y
+config FREETZ_AVM_HAS_DMESG_FILE
+	def_bool y
+config FREETZ_AVM_HAS_UDEV
+	def_bool y
+config FREETZ_AVM_HAS_HD_IDLE
+	def_bool y
+config FREETZ_AVM_HAS_TC
+	def_bool y
+config FREETZ_AVM_HAS_SAMBA_NQCS
+	def_bool y
+config FREETZ_AVM_HAS_CTLMGR_CTL
+	def_bool y
+config FREETZ_AVM_HAS_SHOWDSLDSTAT
+	def_bool y
+config FREETZ_AVM_HAS_DSLD
+	def_bool y
+config FREETZ_AVM_HAS_MULTID
+	def_bool y
+config FREETZ_AVM_HAS_ASSETSD
+	def_bool y
+config FREETZ_AVM_HAS_VPN
+	def_bool y
+config FREETZ_AVM_HAS_WIREGUARD
+	def_bool y
+config FREETZ_AVM_HAS_AVMCOUNTERD
+	def_bool y
+config FREETZ_AVM_HAS_RRDTOOL
+	def_bool y
+config FREETZ_AVM_HAS_HOSTAPD
+	def_bool y
+config FREETZ_AVM_HAS_HOSTAPD_VERSION_2_10
+	def_bool y
+config FREETZ_AVM_HAS_RUN_CLOCK
+	def_bool y
+config FREETZ_AVM_HAS_DTRACE
+	def_bool y
+config FREETZ_AVM_HAS_PRINTSERV
+	def_bool y
+config FREETZ_AVM_HAS_NEXUS
+	def_bool y
+config FREETZ_AVM_HAS_MESHD
+	def_bool y
+config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
+	def_bool y
+config FREETZ_AVM_HAS_PLCD
+	def_bool y
+config FREETZ_AVM_HAS_MEDIASRV
+	def_bool y
+config FREETZ_AVM_HAS_RPCBIND
+	def_bool y
+config FREETZ_AVM_HAS_ETCSERVICES
+	def_bool y
+config FREETZ_AVM_HAS_NSSWITCH
+	def_bool y
+config FREETZ_AVM_HAS_LIBFUSE
+	def_bool y
+config FREETZ_AVM_HAS_OPENSSL
+	def_bool y
+config FREETZ_AVM_HAS_OPENSSL_VERSION_30
+	def_bool y
+config FREETZ_AVM_HAS_KIDS
+	def_bool y
+config FREETZ_AVM_HAS_E2FSPROGS
+	def_bool y
+config FREETZ_AVM_HAS_NLS_MODULE
+	def_bool y
+config FREETZ_AVM_PROP_SQUASHFS_VERSION_4
+	def_bool y
+config FREETZ_AVM_PROP_SQUASHFS_COMPRESSION_XZ
+	def_bool y
+config FREETZ_AVM_PROP_SQUASHFS_ENDIANN_LE
+	def_bool y
+config FREETZ_AVM_PROP_SEPARATE_FILESYSTEM_IMAGE
+	def_bool y
+config FREETZ_AVM_HAS_FWLAYOUT_4
+	def_bool y
+config FREETZ_AVM_PROP_KERNEL_5_15_215
 	def_bool y
 config FREETZ_AVM_PROP_ARCH_LE
 	def_bool y
@@ -26608,6 +27275,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -26655,6 +27324,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -26777,6 +27448,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -26826,6 +27499,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -26950,6 +27625,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -26999,6 +27676,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -27123,6 +27802,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -27172,6 +27853,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -27299,6 +27982,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -27471,6 +28156,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -27518,6 +28205,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -27646,6 +28335,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -27695,6 +28386,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -27821,6 +28514,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -27870,6 +28565,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -27996,6 +28693,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -28045,6 +28744,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -28171,6 +28872,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -28221,6 +28924,8 @@ config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
 	def_bool y
+config FREETZ_AVM_HAS_MOVED
+	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
@@ -28256,6 +28961,185 @@ config FREETZ_AVM_PROP_SEPARATE_FILESYSTEM_IMAGE
 config FREETZ_AVM_HAS_FWLAYOUT_4
 	def_bool y
 config FREETZ_AVM_PROP_KERNEL_5_15_179
+	def_bool y
+config FREETZ_AVM_PROP_ARCH_LE
+	def_bool y
+config FREETZ_AVM_PROP_ARCH_X86
+	def_bool y
+config FREETZ_AVM_PROP_GCC_9_4
+	def_bool y
+config FREETZ_AVM_PROP_LIBC_GLIBC
+	def_bool y
+config FREETZ_AVM_PROP_UCLIBC_SEPARATE
+	def_bool y
+endif
+if FREETZ_TYPE_6690_PRO && FREETZ_AVM_VERSION_08_5X
+config FREETZ_AVM_PROP_NAME
+	string
+	default "FRITZ!Box 6690 Pro"
+config FREETZ_AVM_PROP_MAJOR
+	string
+	default "308"
+config FREETZ_AVM_PROP_HWREV
+	string
+	default "308"
+config FREETZ_AVM_PROP_PRODUKT
+	string
+	default "Fritz_Box_HW308x"
+config FREETZ_AVM_HAS_BRANDING_avm
+	def_bool y
+config FREETZ_AVM_HAS_MULTIPLE_LANGUAGES
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_de
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_en
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_es
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_fr
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_it
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_nl
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_pl
+	def_bool y
+config FREETZ_AVM_HAS_LANGUAGE_sl
+	def_bool y
+config FREETZ_AVM_HAS_SIGNATURE
+	def_bool y
+config FREETZ_AVM_SERIAL_CONSOLE_DEVICE
+	string
+	default "/dev/ttyS0"
+config FREETZ_AVM_HAS_IP_BINARY
+	def_bool y
+config FREETZ_AVM_HAS_NOEXEC
+	def_bool y
+config FREETZ_AVM_HAS_AHA
+	def_bool y
+config FREETZ_AVM_HAS_DECT
+	def_bool y
+config FREETZ_AVM_HAS_MYFRITZ
+	def_bool y
+config FREETZ_AVM_HAS_NAS
+	def_bool y
+config FREETZ_AVM_HAS_WEBDAV
+	def_bool y
+config FREETZ_AVM_HAS_WLAN
+	def_bool y
+config FREETZ_AVM_HAS_CHRONYD
+	def_bool y
+config FREETZ_AVM_HAS_INETD
+	def_bool y
+config FREETZ_AVM_HAS_USB_HOST
+	def_bool y
+config FREETZ_AVM_HAS_TAM
+	def_bool y
+config FREETZ_AVM_HAS_PHONE
+	def_bool y
+config FREETZ_AVM_HAS_TR064
+	def_bool y
+config FREETZ_AVM_HAS_TR069
+	def_bool y
+config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_LEDPAGE
+	def_bool y
+config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_KMOD
+	def_bool y
+config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
+config FREETZ_AVM_HAS_UMTS
+	def_bool y
+config FREETZ_AVM_HAS_FAX
+	def_bool y
+config FREETZ_AVM_HAS_BASH_FILE
+	def_bool y
+config FREETZ_AVM_HAS_DMESG_FILE
+	def_bool y
+config FREETZ_AVM_HAS_UDEV
+	def_bool y
+config FREETZ_AVM_HAS_HD_IDLE
+	def_bool y
+config FREETZ_AVM_HAS_TC
+	def_bool y
+config FREETZ_AVM_HAS_SAMBA_NQCS
+	def_bool y
+config FREETZ_AVM_HAS_CTLMGR_CTL
+	def_bool y
+config FREETZ_AVM_HAS_SHOWDSLDSTAT
+	def_bool y
+config FREETZ_AVM_HAS_DSLD
+	def_bool y
+config FREETZ_AVM_HAS_MULTID
+	def_bool y
+config FREETZ_AVM_HAS_ASSETSD
+	def_bool y
+config FREETZ_AVM_HAS_VPN
+	def_bool y
+config FREETZ_AVM_HAS_WIREGUARD
+	def_bool y
+config FREETZ_AVM_HAS_AVMCOUNTERD
+	def_bool y
+config FREETZ_AVM_HAS_RRDTOOL
+	def_bool y
+config FREETZ_AVM_HAS_HOSTAPD
+	def_bool y
+config FREETZ_AVM_HAS_HOSTAPD_VERSION_2_11
+	def_bool y
+config FREETZ_AVM_HAS_RUN_CLOCK
+	def_bool y
+config FREETZ_AVM_HAS_DTRACE
+	def_bool y
+config FREETZ_AVM_HAS_PRINTSERV
+	def_bool y
+config FREETZ_AVM_HAS_NEXUS
+	def_bool y
+config FREETZ_AVM_HAS_MESHD
+	def_bool y
+config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
+	def_bool y
+config FREETZ_AVM_HAS_UNTRUSTEDD
+	def_bool y
+config FREETZ_AVM_HAS_PLCD
+	def_bool y
+config FREETZ_AVM_HAS_MEDIASRV
+	def_bool y
+config FREETZ_AVM_HAS_RPCBIND
+	def_bool y
+config FREETZ_AVM_HAS_ETCSERVICES
+	def_bool y
+config FREETZ_AVM_HAS_NSSWITCH
+	def_bool y
+config FREETZ_AVM_HAS_LIBFUSE
+	def_bool y
+config FREETZ_AVM_HAS_OPENSSL
+	def_bool y
+config FREETZ_AVM_HAS_OPENSSL_VERSION_30
+	def_bool y
+config FREETZ_AVM_HAS_KIDS
+	def_bool y
+config FREETZ_AVM_HAS_E2FSPROGS
+	def_bool y
+config FREETZ_AVM_HAS_NLS_MODULE
+	def_bool y
+config FREETZ_AVM_PROP_SQUASHFS_VERSION_4
+	def_bool y
+config FREETZ_AVM_PROP_SQUASHFS_COMPRESSION_XZ
+	def_bool y
+config FREETZ_AVM_PROP_SQUASHFS_ENDIANN_LE
+	def_bool y
+config FREETZ_AVM_PROP_SEPARATE_FILESYSTEM_IMAGE
+	def_bool y
+config FREETZ_AVM_HAS_FWLAYOUT_4
+	def_bool y
+config FREETZ_AVM_PROP_KERNEL_5_15_215
 	def_bool y
 config FREETZ_AVM_PROP_ARCH_LE
 	def_bool y
@@ -28336,6 +29220,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -28371,6 +29257,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -28450,6 +29338,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -28569,6 +29459,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -28693,6 +29585,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -28811,6 +29705,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -28947,6 +29843,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -29082,6 +29980,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -29212,6 +30112,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -29348,6 +30250,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -29479,6 +30383,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -29512,6 +30418,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -29613,6 +30521,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -29747,6 +30657,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -29780,6 +30692,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -29880,6 +30794,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -29913,6 +30829,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -30023,6 +30941,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -30060,6 +30980,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -30164,6 +31086,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_BASH_LINK
@@ -30203,6 +31127,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -30306,6 +31232,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -30449,6 +31377,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -30596,6 +31526,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -30748,6 +31680,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -30896,6 +31830,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -31050,6 +31986,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -31192,6 +32130,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -31351,6 +32291,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -31523,6 +32465,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -31566,6 +32510,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -31694,6 +32640,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -31741,6 +32689,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -31869,6 +32819,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -31916,6 +32868,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -32042,6 +32996,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -32089,6 +33045,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -32220,6 +33178,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -32392,6 +33352,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -32435,6 +33397,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -32563,6 +33527,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -32610,6 +33576,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -32738,6 +33706,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -32785,6 +33755,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -32913,6 +33885,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -32960,6 +33934,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -33078,6 +34054,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -33119,6 +34097,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -33231,6 +34211,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -33272,6 +34254,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -33384,6 +34368,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -33425,6 +34411,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -33546,6 +34534,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -33713,6 +34703,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -33890,6 +34882,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -34074,6 +35068,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -34253,6 +35249,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -34300,6 +35298,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -34376,6 +35376,8 @@ config FREETZ_AVM_HAS_PHONE
 	def_bool y
 config FREETZ_AVM_HAS_TR069
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -34448,6 +35450,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -34532,6 +35536,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -34615,6 +35621,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -34695,6 +35703,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_MINID
 	def_bool y
@@ -34795,6 +35805,8 @@ config FREETZ_AVM_HAS_PHONE
 	def_bool y
 config FREETZ_AVM_HAS_TR069
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -34881,6 +35893,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -34982,6 +35996,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -35090,6 +36106,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_MINID
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
@@ -35197,6 +36215,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -35291,6 +36311,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -35401,6 +36423,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_MINID
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
@@ -35506,6 +36530,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -35608,6 +36634,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -35731,6 +36759,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -35862,6 +36892,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -36000,6 +37032,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_MINID
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
@@ -36118,6 +37152,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -36249,6 +37285,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -36382,6 +37420,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -36519,6 +37559,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -36659,6 +37701,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
@@ -36787,6 +37831,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -36920,6 +37966,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -37055,6 +38103,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -37192,6 +38242,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -37332,6 +38384,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
@@ -37466,6 +38520,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -37614,6 +38670,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -37758,6 +38816,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -37911,6 +38971,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -38067,6 +39129,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -38220,6 +39284,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -38351,6 +39417,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -38459,6 +39527,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -38580,6 +39650,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -38722,6 +39794,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -38860,6 +39934,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -39002,6 +40078,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -39140,6 +40218,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -39286,6 +40366,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -39424,6 +40506,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -39570,6 +40654,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
@@ -39708,6 +40794,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -39856,6 +40944,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -39990,6 +41080,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -40138,6 +41230,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -40270,6 +41364,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -40411,6 +41507,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -40554,6 +41652,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -40708,6 +41808,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -40858,6 +41960,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -41014,6 +42118,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -41158,6 +42264,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -41305,6 +42413,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -41458,6 +42568,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -41613,6 +42725,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -41774,6 +42888,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -41940,6 +43056,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -42076,6 +43194,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -42219,6 +43339,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -42366,6 +43488,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -42516,6 +43640,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -42663,6 +43789,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -42797,6 +43925,8 @@ config FREETZ_AVM_HAS_TR064
 config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -42942,6 +44072,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
@@ -43091,6 +44223,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -43245,6 +44379,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -43396,6 +44532,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -43519,6 +44657,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
@@ -43637,6 +44777,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -43758,6 +44900,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_FAX
 	def_bool y
@@ -43914,6 +45058,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -44065,6 +45211,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
@@ -44207,6 +45355,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -44356,6 +45506,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -44507,6 +45659,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -44666,6 +45820,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -44834,6 +45990,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
@@ -44988,6 +46146,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -45149,6 +46309,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -45312,6 +46474,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -45483,6 +46647,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -45669,6 +46835,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -45846,6 +47014,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -45887,6 +47057,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -46000,6 +47172,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -46147,6 +47321,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -46301,6 +47477,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -46453,6 +47631,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -46610,6 +47790,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -46769,6 +47951,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -46933,6 +48117,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -47087,6 +48273,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -47248,6 +48436,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -47411,6 +48601,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -47578,6 +48770,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -47764,6 +48958,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -47941,6 +49137,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -47986,6 +49184,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -48118,6 +49318,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -48167,6 +49369,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -48299,6 +49503,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -48348,6 +49554,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -48478,6 +49686,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -48527,6 +49737,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -48660,6 +49872,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -48838,6 +50052,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -48883,6 +50099,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -49015,6 +50233,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -49064,6 +50284,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -49196,6 +50418,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -49245,6 +50469,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -49358,6 +50584,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -49538,6 +50766,8 @@ config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -49713,6 +50943,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -49756,6 +50988,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -49888,6 +51122,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -49935,6 +51171,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -50067,6 +51305,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -50114,6 +51354,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -50249,6 +51491,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -50427,6 +51671,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -50472,6 +51718,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -50604,6 +51852,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -50653,6 +51903,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -50785,6 +52037,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -50834,6 +52088,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -50947,6 +52203,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -51102,6 +52360,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -51270,6 +52530,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -51434,6 +52696,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -51613,6 +52877,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -51797,6 +53063,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -51840,6 +53108,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -51980,6 +53250,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -52027,6 +53299,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -52167,6 +53441,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -52216,6 +53492,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -52356,6 +53634,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -52405,6 +53685,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -52543,6 +53825,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -52592,6 +53876,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -52725,6 +54011,8 @@ config FREETZ_AVM_HAS_DDNSD
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -52881,6 +54169,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -53030,6 +54320,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -53178,6 +54470,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -53331,6 +54625,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -53490,6 +54786,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -53658,6 +54956,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -53816,6 +55116,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -53984,6 +55286,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -54131,6 +55435,8 @@ config FREETZ_AVM_HAS_TR069
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
@@ -54265,6 +55571,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -54415,6 +55723,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -54563,6 +55873,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -54716,6 +56028,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -54875,6 +56189,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -55053,6 +56369,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -55230,6 +56548,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -55402,6 +56722,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -55581,6 +56903,8 @@ config FREETZ_AVM_HAS_DDNSD
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -55763,6 +57087,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -55810,6 +57136,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -55946,6 +57274,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -55995,6 +57325,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -56129,6 +57461,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -56178,6 +57512,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -56293,6 +57629,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -56464,6 +57802,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -56650,6 +57990,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -56831,6 +58173,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -56878,6 +58222,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -57014,6 +58360,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -57063,6 +58411,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -57197,6 +58547,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -57246,6 +58598,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -57385,6 +58739,8 @@ config FREETZ_AVM_HAS_DDNSD
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -57567,6 +58923,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -57614,6 +58972,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -57750,6 +59110,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -57799,6 +59161,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -57933,6 +59297,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -57982,6 +59348,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -58116,6 +59484,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -58165,6 +59535,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -58278,6 +59650,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -58427,6 +59801,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -58580,6 +59956,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -58739,6 +60117,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 config FREETZ_AVM_HAS_LEDPAGE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -58909,6 +60289,8 @@ config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -59069,6 +60451,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -59238,6 +60622,8 @@ config FREETZ_AVM_HAS_TR069
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
 config FREETZ_AVM_HAS_DDNSD
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
@@ -59424,6 +60810,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -59605,6 +60993,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -59652,6 +61042,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -59788,6 +61180,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -59837,6 +61231,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -59971,6 +61367,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -60020,6 +61418,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -60154,6 +61554,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -60203,6 +61605,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_PLCD
 	def_bool y
@@ -60337,6 +61741,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -60386,6 +61792,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -60516,6 +61924,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -60565,6 +61975,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -60695,6 +62107,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -60744,6 +62158,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -60874,6 +62290,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -60923,6 +62341,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -61053,6 +62473,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -61102,6 +62524,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -61232,6 +62656,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -61281,6 +62707,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -61409,6 +62837,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -61458,6 +62888,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -61588,6 +63020,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -61637,6 +63071,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -61767,6 +63203,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -61816,6 +63254,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -61944,6 +63384,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -61989,6 +63431,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -62117,6 +63561,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -62166,6 +63612,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -62296,6 +63744,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -62345,6 +63795,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -62475,6 +63927,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -62524,6 +63978,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -62654,6 +64110,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_UMTS
 	def_bool y
 config FREETZ_AVM_HAS_FAX
@@ -62703,6 +64161,8 @@ config FREETZ_AVM_HAS_NEXUS
 config FREETZ_AVM_HAS_MESHD
 	def_bool y
 config FREETZ_AVM_HAS_PCPD
+	def_bool y
+config FREETZ_AVM_HAS_MOVED
 	def_bool y
 config FREETZ_AVM_HAS_UNTRUSTEDD
 	def_bool y
@@ -62775,6 +64235,8 @@ config FREETZ_AVM_HAS_PHONE
 	def_bool y
 config FREETZ_AVM_HAS_TR069
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -62840,6 +64302,8 @@ config FREETZ_AVM_HAS_TR064
 	def_bool y
 config FREETZ_AVM_HAS_TR069
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
 config FREETZ_AVM_HAS_SHOWDSLDSTAT
@@ -62900,6 +64364,8 @@ config FREETZ_AVM_HAS_PHONE
 config FREETZ_AVM_HAS_TR064
 	def_bool y
 config FREETZ_AVM_HAS_TR069
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
@@ -63005,6 +64471,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -63127,6 +64595,8 @@ config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
 config FREETZ_AVM_HAS_UDEV
@@ -63245,6 +64715,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -63368,6 +64840,8 @@ config FREETZ_AVM_HAS_LEDPAGE
 config FREETZ_AVM_HAS_KMOD
 	def_bool y
 config FREETZ_AVM_HAS_SVCTL
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_FILE
 	def_bool y
@@ -63517,6 +64991,8 @@ config FREETZ_AVM_HAS_PHONE
 	def_bool y
 config FREETZ_AVM_HAS_TR069
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -63584,6 +65060,8 @@ config FREETZ_AVM_HAS_TR064
 	def_bool y
 config FREETZ_AVM_HAS_TR069
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
 config FREETZ_AVM_HAS_SHOWDSLDSTAT
@@ -63646,6 +65124,8 @@ config FREETZ_AVM_HAS_PHONE
 config FREETZ_AVM_HAS_TR064
 	def_bool y
 config FREETZ_AVM_HAS_TR069
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
 	def_bool y
@@ -63716,6 +65196,8 @@ config FREETZ_AVM_HAS_TR064
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
 	def_bool y
+config FREETZ_AVM_HAS_UPNP
+	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y
 config FREETZ_AVM_HAS_DMESG_LINK
@@ -63778,6 +65260,8 @@ config FREETZ_AVM_HAS_WLAN
 config FREETZ_AVM_HAS_TR064
 	def_bool y
 config FREETZ_AVM_HAS_TR069_FWUPDATE
+	def_bool y
+config FREETZ_AVM_HAS_UPNP
 	def_bool y
 config FREETZ_AVM_HAS_TELNETD
 	def_bool y

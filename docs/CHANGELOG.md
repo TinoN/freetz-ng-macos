@@ -64,6 +64,9 @@ Latest changes
 
 ### devel
 
+  - FritzOS
+    * Version 08.50+
+
   - Build system:
     * ccache 4.14.3
 
@@ -94,6 +97,7 @@ Latest changes
     * New tagging: custom & modded
     * New Patch: Remove ASSETSD (assets downloader)
     * New Patch: Remove DSL_DAEMON (dsl_control successor)
+    * New Patch: Remove MOVED (settings migration)
     * Various Fritzos 8.25 related fixes
     * Various Fritzos 8.50 related fixes
 
@@ -108,7 +112,7 @@ Latest changes
     * Empty 0.6.23d
     * endlessh 1.1
     * FFmpeg 5.1.10/7.1.5
-    * Git 2.26.2/2.56.0
+    * Git 2.26.2/2.56.1
     * GnuTLS 3.7.11/3.8.13
     * htpdate 2.1.0
     * ImageMagick 7.1.0-62/7.1.2-35
@@ -133,7 +137,7 @@ Latest changes
     * Subversion 1.9.12/1.15.0
     * tcpdump 4.99.7
     * tmux 3.8
-    * Tor 0.4.8.25/0.4.9.16
+    * Tor 0.4.8.25/0.4.9.17
     * Transmission 3.00/4.1.4
     * Unbound 1.26.2
     * Vim 9.2.1169
@@ -147,6 +151,7 @@ Latest changes
     * GLib2 2.32.4/2.90.1
     * harfbuzz 15.1.0
     * libconfuse 3.4
+    * libffi 3.8.1
     * libgcrypt 1.12.4
     * libgpg-error 1.61
     * libpcap 1.11.0
@@ -162,6 +167,9 @@ Latest changes
     * Please see [FIRMWARES](FIRMWARES.md) for the list of currently supported devices and firmwares.
 
 ### ng26090
+
+  - FritzOS
+    * Version 08.25+
 
   - Build system:
     * ccache 4.14
@@ -320,6 +328,9 @@ Latest changes
     * Please see [FIRMWARES](https://github.com/Freetz-NG/freetz-ng/blob/ng26090/docs/FIRMWARES.md) for the list of supported devices and firmwares.
 
 ### ng26020
+
+  - FritzOS
+    * Version 08.20+
 
   - Build system:
     * binutils (kernel) 2.18/2.22/2.23.2/2.24/2.25.1/2.26.1/2.31.1/2.36.1/2.42/2.45.1
