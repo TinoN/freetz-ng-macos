@@ -7,6 +7,8 @@ config FREETZ_PACKAGE_ADDHOLE
 	select FREETZ_BUSYBOX_DOS2UNIX
 	select FREETZ_BUSYBOX_FEATURE_FANCY_HEAD
 	select FREETZ_BUSYBOX_LOGGER
+	select FREETZ_BUSYBOX_MKTEMP
+	select FREETZ_BUSYBOX_READLINK
 	select FREETZ_PACKAGE_WGET
 	select FREETZ_PACKAGE_WGET_WITH_SSL
 	select FREETZ_PACKAGE_WGET_CA_BUNDLE
@@ -30,5 +32,9 @@ config FREETZ_PACKAGE_ADDHOLE
 		header states is skipped and logged. The lists of
 		all complete downloads replace the previous list,
 		which stays only if no download is complete or the
-		new list has more than 500000 domains.
+		new list has more than 500000 domains. The own
+		domains (Other) are always blocked in addition.
+		Addhole ignores a link or anything but a regular
+		file at the place of its list file, clearing
+		replaces it with an empty file.
 

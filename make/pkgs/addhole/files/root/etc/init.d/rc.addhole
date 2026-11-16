@@ -11,10 +11,14 @@ HOSTS=/tmp/.dnsmasq.addhole
 # never blocked: the box, its updates and time servers, and the source of the HaGeZi lists
 NEVER='avm.de fritz.com fritz.box fritz.nas myfritz.box myfritz.net cdn.jsdelivr.net pool.ntp.org ptb.de time.apple.com time.cloudflare.com time.google.com time.windows.com'
 # limits against a broken or hostile list: bytes per download and blocked domains,
-# dnsmasq needs about 5 MB of RAM per 100000 domains
+# dnsmasq needs about 5 MB of RAM per 100000 domains; lines that are sorted at once,
+# sort needs about 4 MB of RAM per 100000 lines
 MAX_BYTES=20000000
 MAX_DOMAINS=500000
-
+MAX_LINES=$((MAX_DOMAINS * 2))
+# one run at a time, see begin()
+LOCK=/tmp/.addhole.lock
+W=
 
 # dnsmasq reads the conf-file only on start, a SIGHUP does not reload it
 reload() {
@@ -26,14 +30,39 @@ reload() {
 domains() {
 	dos2unix | sed 's/#.*//g;s/[ \t]//g;s/^\*\.//' \
 	  | awk -F. '/^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$/ && length($0) <= 253 { for (i = 1; i <= NF; i++) if (length($i) > 63) next; print tolower($0) }' \
-	  | sort -u
+	  | head -n $MAX_LINES | sort -u
+}
+
+# the list file is used only as a regular file, never through a link, because everyone
+# with access to the NAS storage can put a link or anything else at its place
+listok() {
+	[ -f "$ADDHOLE_FILE" ] && [ ! -L "$ADDHOLE_FILE" ]
+}
+
+# writes stdin to the list file as a new regular file, the list file must not exist
+newfile() {
+	( set -C; cat > "$ADDHOLE_FILE" ) && listok
 }
 
 # writes the names of the list file to stdout, for domains(), also of the hosts file
 # and the conf-file that earlier versions stored there, of which only blocked names count
 stored() {
-	head -c $MAX_BYTES "$ADDHOLE_FILE" 2>/dev/null \
-	  | sed 's,^address=/\([^/]*\)/.*,\1,;/^[A-Za-z-]*=/d;s/^[^ \t#]*[ \t][ \t]*//'
+	if listok; then
+		head -c $MAX_BYTES "$ADDHOLE_FILE" 2>/dev/null \
+		  | sed 's,^address=/\([^/]*\)/.*,\1,;/^[A-Za-z-]*=/d;s/^[^ \t#]*[ \t][ \t]*//'
+	elif [ -e "$ADDHOLE_FILE" -o -L "$ADDHOLE_FILE" ]; then
+		note "$ADDHOLE_FILE is a link or no regular file and is ignored, clearing replaces it." >&2
+	fi
+}
+
+# writes the valid own domains to stdout
+own() {
+	cat "$DAEMON_CFGFILE" 2>/dev/null | domains
+}
+
+# writes the names of the sorted file $2 that are not in the sorted file $1 to stdout
+minus() {
+	awk -v f="$1" 'BEGIN { more = (getline a < f) > 0 } { while (more && (a "") < ($0 "")) more = (getline a < f) > 0; if (!more || (a "") != ($0 "")) print }' "$2"
 }
 
 # writes the count of blocked domains in $HOSTS, every domain has one line per sink
@@ -54,20 +83,27 @@ generate() {
 	[ -z "$SINKS" ] || [ "$ADDHOLE_SINK" == "0.0.0.0" -a "$ADDHOLE_SINK6" == "::" ] && SINKS="address=/&/#"
 
 	{
-		# the list file it was generated from, see config()
-		echo "# $ADDHOLE_FILE"
+		# the list file it was generated from, see config(), or that it could not be read
+		listok && echo "# $ADDHOLE_FILE" || echo "# $ADDHOLE_FILE unread"
 		# an exception also drops every listed domain below it
 		{ echo "$ALLOW" | sed 's/^/!/'; grep -v 'localhost'; } \
 		  | awk '/^!/ { allow[substr($0, 2)] = 1; next } { d = $0; while (!(d in allow)) if (!sub(/^[^.]*\./, "", d)) { print; next } }' \
-		  | head -n $MAX_DOMAINS | sed "s,.*,$SINKS,g"
+		  | sed "s,.*,$SINKS,g"
 		# an exception below a listed domain keeps the rest of that domain blocked
 		echo "$ALLOW" | sed -n 's,..*,server=/&/#,p'
-	} > "$HOSTS.new" && mv -f "$HOSTS.new" "$HOSTS"
+	} > "$W/hosts"
+	# dnsmasq does not start with a list it rejects, the previous list then stays in effect
+	if ! dnsmasq --test -C "$W/hosts" >/dev/null 2>&1; then
+		note "Dnsmasq rejects the new list, the previous list stays."
+		return 1
+	fi
+	mv -f "$W/hosts" "$HOSTS"
 }
 
-# generates $HOSTS from the list file and the own domains
+# generates $HOSTS from the list file and the own domains,
+# the cap applies to the list file only, so its names never push out own domains
 rebuild() {
-	{ stored; cat "$DAEMON_CFGFILE" 2>/dev/null; } | domains | generate
+	{ stored | domains | head -n $MAX_DOMAINS; own; } | sort -u | generate
 }
 
 # writes a message to stdout and to the system log, also when run by cron
@@ -77,77 +113,91 @@ note() {
 }
 
 download() {
-	local STF OTH NEW KEPT ERR ENTRIES LINES TMP="$HOSTS.tmp"
+	local STF OTH NEW CHANGED ERR ENTRIES LINES DOMS TMP="$W/list"
 	[ "$1" == "quiet" ] && STF="$1"
 	[ "$1" == "other" ] && OTH="$1"
 	[ -z "$STF" ] && echo -e "\n"
 	[ -z "$STF" ] && echo -n "Old count of blocked domains: " && status
 
-	if [ -z "$OTH" ]; then
+	if [ -n "$OTH" ]; then
+		rebuild && CHANGED=y
+	else
 		: > "$TMP"
-		# only complete lists are used, an incomplete one is skipped for this run
+		# only complete lists are used, an incomplete one is skipped for this run;
+		# no more than $MAX_LINES lines are sorted at once
 		echo "$ADDHOLE_URLS" | sed 's/^ *//g;s/ *$//g' | grep -vE "^#|^$" | while read -r line; do
+			[ -e "$W/big" ] && continue
 			[ -z "$STF" ] && echo "Downloading $line"
-			rm -f "$TMP.err"
+			ERR=
+			rm -f "$W/err"
 			# a list larger than $MAX_BYTES stops wget, which then fails
-			{ wget -q "$line" -O - || : > "$TMP.err"; } | head -c $MAX_BYTES > "$TMP.url"
-			grep -vE "^[ \t]*#|^[ \t]*$" "$TMP.url" | sed 's/#.*//g;s/.*[ \t]//g' | domains > "$TMP.dom"
-			# HaGeZi's lists state their count of entries in the header
-			ENTRIES="$(sed -n 's/^#[ \t]*Number of entries:[ \t]*\([0-9][0-9]*\)[ \t\r]*$/\1/p' "$TMP.url" | head -n 1)"
-			LINES="$(grep -cvE "^[ \t\r]*#|^[ \t\r]*$" "$TMP.url")"
-			if [ -e "$TMP.err" ]; then
+			{ wget -q "$line" -O - || : > "$W/err"; } | head -c $MAX_BYTES > "$W/url"
+			if [ -e "$W/err" ]; then
 				ERR="download failed or larger than $MAX_BYTES bytes"
-			elif [ ! -s "$TMP.dom" ]; then
-				ERR="no valid domain"
-			elif [ -n "$ENTRIES" -a "$ENTRIES" != "$LINES" ]; then
-				ERR="$ENTRIES entries stated but $LINES lines"
 			else
-				ERR=
-				cat "$TMP.dom" >> "$TMP"
+				# HaGeZi's lists state their count of entries in the header
+				ENTRIES="$(sed -n 's/^#[ \t]*Number of entries:[ \t]*\([0-9][0-9]*\)[ \t\r]*$/\1/p' "$W/url" | head -n 1)"
+				LINES="$(grep -cvE "^[ \t\r]*#|^[ \t\r]*$" "$W/url")"
+				if [ "$LINES" -gt $MAX_LINES ]; then
+					: > "$W/big"
+					ERR="more than $MAX_LINES lines"
+				elif [ -n "$ENTRIES" -a "$ENTRIES" != "$LINES" ]; then
+					ERR="$ENTRIES entries stated but $LINES lines"
+				else
+					grep -vE "^[ \t]*#|^[ \t]*$" "$W/url" | sed 's/#.*//g;s/.*[ \t]//g' | domains > "$W/dom"
+					DOMS="$(grep -c '' "$W/dom")"
+					if [ "$DOMS" -eq 0 ]; then
+						ERR="no valid domain"
+					elif [ "$DOMS" -gt $MAX_DOMAINS ]; then
+						: > "$W/big"
+						ERR="more than $MAX_DOMAINS domains"
+					else
+						sort -u "$W/dom" "$TMP" > "$W/sum" && mv -f "$W/sum" "$TMP"
+						[ "$(grep -c '' "$TMP")" -gt $MAX_DOMAINS ] && : > "$W/big"
+					fi
+				fi
 			fi
 			[ -n "$ERR" ] && note "Skipped $line: $ERR."
 		done
-		rm -f "$TMP.url" "$TMP.dom" "$TMP.err"
+		rm -f "$W/url" "$W/dom" "$W/err"
 
-		KEPT=y
-		if [ ! -s "$TMP" ]; then
+		NEW="$(grep -c '' "$TMP")"
+		if [ -e "$W/big" ]; then
+			note "Download has more than $MAX_DOMAINS domains, the previous list stays."
+		elif [ "$NEW" -eq 0 ]; then
 			note "No complete list downloaded, the previous list stays."
 		else
-			[ "$ADDHOLE_KEEP" == "yes" ] && stored | domains >> "$TMP"
-			NEW="$(sort -u "$TMP" | tee "$TMP.new" | grep -c '')"
-			if [ "$NEW" -gt "$MAX_DOMAINS" ]; then
-				note "Download has $NEW domains, more than $MAX_DOMAINS, the previous list stays."
-			elif ! { rm -f "$ADDHOLE_FILE.tmp" && cat "$TMP.new" > "$ADDHOLE_FILE.tmp" && mv -f "$ADDHOLE_FILE.tmp" "$ADDHOLE_FILE"; } 2>/dev/null; then
-				rm -f "$ADDHOLE_FILE.tmp"
-				note "Could not write $ADDHOLE_FILE, the previous list stays."
+			# only the download counts against the cap, names of the previous list fill it up
+			if [ "$ADDHOLE_KEEP" == "yes" ]; then
+				stored | domains | head -n $MAX_DOMAINS > "$W/old"
+				{ minus "$TMP" "$W/old" | head -n $((MAX_DOMAINS - NEW)); cat "$TMP"; } | sort -u > "$W/sum" && mv -f "$W/sum" "$TMP"
+				rm -f "$W/old"
+			fi
+			if [ -e "$ADDHOLE_FILE" -o -L "$ADDHOLE_FILE" ] && ! listok; then
+				note "$ADDHOLE_FILE is a link or no regular file, the previous list stays, clearing replaces it."
+			elif ! { rm -f -- "$ADDHOLE_FILE" && newfile < "$TMP"; } 2>/dev/null; then
+				rm -f -- "$ADDHOLE_FILE"
+				note "Could not write $ADDHOLE_FILE, the previous list stays until the next restart."
 			else
-				KEPT=
+				# a new list is checked already, so only the own domains need checking
+				{ cat "$TMP"; own; } | sort -u | generate && CHANGED=y
 			fi
 		fi
 		rm -f "$TMP"
 	fi
 
-	# the previous list is still in effect, dnsmasq does not need a restart;
-	# a new list is checked already, so only the own domains need checking
-	if [ -n "$KEPT" ]; then
-		:
-	elif [ -s "$TMP.new" ]; then
-		{ cat "$TMP.new"; cat "$DAEMON_CFGFILE" 2>/dev/null | domains; } | sort -u | generate
-	else
-		rebuild
-	fi
-	rm -f "$TMP.new"
+	# without a new list dnsmasq does not need a restart
 	[ -z "$STF" ] && echo
 	[ -z "$STF" ] && echo -n "New count of blocked domains: " && status
 	[ -z "$STF" ] && echo
 
-	[ -z "$KEPT" ] && reload
+	[ -n "$CHANGED" ] && reload
 }
 
+# replaces the list file with a new empty regular file, also a link or anything else there
 clear_hosts() {
-	{ : > "$ADDHOLE_FILE"; } 2>/dev/null
-	rebuild
-	reload
+	{ rm -f -- "$ADDHOLE_FILE" && newfile < /dev/null; } 2>/dev/null || note "Could not clear $ADDHOLE_FILE."
+	rebuild && reload
 }
 
 config() {
@@ -161,11 +211,43 @@ config() {
 		/mod/etc/init.d/rc.crond reload >/dev/null
 	fi
 
-	# on boot and when the list file was changed in the settings
+	# on boot, when the list file was changed in the settings and when it could not be read
 	if [ -L "$HOSTS" -o "$(head -n 1 "$HOSTS" 2>/dev/null)" != "# $ADDHOLE_FILE" ]; then
-		rebuild
-		reload
+		rebuild && reload
 	fi
+}
+
+# the NAS storage may be mounted only after the start, the list file is then read
+# as soon as it is there, within 10 minutes
+wait_list() {
+	local i=0
+	trap - EXIT HUP INT TERM
+	while [ ! -e "$ADDHOLE_FILE" ]; do
+		[ $((i += 1)) -gt 60 ] && return
+		sleep 10
+	done
+	exec /mod/etc/init.d/rc.addhole config
+}
+
+# one run at a time, cron, the buttons and the settings must not mix their lists;
+# a lock of a run that no longer exists is taken over
+begin() {
+	local PID i=0
+	until ln -s "$$" "$LOCK" 2>/dev/null; do
+		PID="$(readlink "$LOCK")"
+		if [ -n "$PID" ] && ! kill -0 "$PID" 2>/dev/null && rm -f "$LOCK"; then
+			continue
+		fi
+		if [ $((i += 1)) -gt 900 ]; then
+			note "$DAEMON_LONG_NAME is busy for too long, nothing done."
+			exit 1
+		fi
+		sleep 1
+	done
+	trap 'rm -rf "$W"; rm -f "$LOCK"' EXIT
+	trap 'exit 1' HUP INT TERM
+	# temporary files only root can read, never next to the list file
+	W="$(mktemp -d /tmp/.addhole.XXXXXX)" || exit 1
 }
 
 status() {
@@ -186,7 +268,9 @@ case $1 in
 		modreg daemon --hide $DAEMON
 
 		echo -n "Setting up $DAEMON_LONG_NAME ... "
+		begin
 		config
+		[ -e "$ADDHOLE_FILE" ] || wait_list </dev/null >/dev/null 2>&1 &
 		echo "done."
 		;;
 	unload)
@@ -200,6 +284,7 @@ case $1 in
 			/mod/etc/init.d/rc.crond reload >/dev/null
 		fi
 
+		begin
 		rm -f "$HOSTS"
 		echo '#' > "$HOSTS"
 		reload
@@ -211,16 +296,19 @@ case $1 in
 		;;
 	download)
 		echo -n "Updating $DAEMON_LONG_NAME ... "
+		begin
 		download $2
 		echo "done."
 		;;
 	clear)
 		echo -n "Clearing $DAEMON_LONG_NAME ... "
+		begin
 		clear_hosts
 		echo "done."
 		;;
 	config)
 		echo -n "Configuring $DAEMON_LONG_NAME ... "
+		begin
 		config
 		echo "done."
 		;;

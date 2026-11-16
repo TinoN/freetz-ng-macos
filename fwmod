@@ -1531,7 +1531,7 @@ if [ "$DO_MOD" -gt 0 ]; then
 	if [ "$FREETZ_PACKAGE_DNSMASQ_PRESET_ADFILTER" == "y" ]; then
 		echo0 "presetting ad filter"
 		modcfgdefault dnsmasq DNSMASQ_ENABLED 'yes'
-		modcfgdefault dnsmasq DNSMASQ_OPTIONS '--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/'
+		modcfgdefault dnsmasq DNSMASQ_OPTIONS '--local-service --rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/'
 		modcfgdefault dnsmasq DNSMASQ_BOGUSPRIV 'no'
 		modcfgdefault dnsmasq DNSMASQ_AVM_DNS 'no'
 		modcfgdefault dnsmasq DNSMASQ_UPSTREAM '127.0.0.1#50053'
