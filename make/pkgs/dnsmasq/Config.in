@@ -68,8 +68,9 @@ if FREETZ_PACKAGE_DNSMASQ
 		help
 			Presets the default settings of Dnsmasq, Addhole and crond
 			for the ad filter of the 7530 guide in docs/prerequisites:
-			Dnsmasq starts automatically in front of multid and passes
-			unblocked queries to multid (127.0.0.1#50053), DHCP stays
+			Dnsmasq starts automatically in front of multid, answers
+			only networks the box is attached to (--local-service),
+			passes unblocked queries to multid (127.0.0.1#50053), DHCP stays
 			with multid, crond starts automatically and Addhole updates
 			its lists every Sunday at 4:00 from HaGeZi Multi PRO and
 			replaces the previous list instead of keeping its domains.

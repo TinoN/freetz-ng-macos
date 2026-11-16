@@ -544,6 +544,7 @@ So gelten AVMs DNS-Einstellungen (DNS-Server des Anbieters oder eigene, DNS over
 Die geladenen Domains speichert Addhole im internen Speicher der Box, damit sie einen Neustart überstehen, und lädt sie einmal pro Woche neu.
 Dnsmasq liest diese Datei nie selbst, denn den internen Speicher kann jeder mit Zugriff auf den Speicher (NAS) der Box beschreiben.
 Addhole prüft jede Zeile und erzeugt daraus die Liste für Dnsmasq im Arbeitsspeicher, sodass dort nur gültige Domains ankommen und keine Einstellungen von Dnsmasq.
+Ist der interne Speicher beim Start der Box noch nicht bereit, liest Addhole die Datei, sobald sie da ist, bis zu 10 Minuten lang.
 Wer auf dem Speicher (NAS) der Box schreiben darf, kann aber weitere Domains in diese Datei eintragen, sie sind ab dem nächsten Neustart oder Neuaufbau der Liste für das ganze Heimnetz gesperrt.
 Umleiten lassen sich Namen so nicht, und die Domains, die Addhole nie sperrt (siehe unten), halten Updates von AVM und die Box selbst erreichbar.
 
@@ -565,11 +566,12 @@ Das Dateisystem des Images wird damit 35,6 MB groß, 44 MB sind möglich.
 Mit "Preset ad filter (7530 guide)" ist alles in diesem Abschnitt schon eingestellt, dann weiter bei "Neu starten und Listen laden".
 Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen (Benutzer `admin` mit dem eigenen Passwort aus "Sofort beide Passwörter ändern") und im Menü rechts "Dnsmasq" wählen.
 Bei "Starttyp" "Automatisch" wählen und "vor multid starten" eingeschaltet lassen.
-Unter "Allgemeine Optionen" bei "Optionen" `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/` eintragen.
+Unter "Allgemeine Optionen" bei "Optionen" `--local-service --rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/` eintragen.
 Unter "DNS Server" "Reverse DNS-Anfragen für private IP-Adressen (RFC1918) nicht an andere DNS-Server (z.B. im VPN) weiterleiten." ausschalten.
 Dort auch "Durch AVM/Provider zugewiesene Upstream Nameserver nutzen." ausschalten und bei "zusätzlich diese Upstream Nameserver nutzen" `127.0.0.1#50053` eintragen.
 Den "DHCP Server" auf "Deaktiviert" lassen und unten "Übernehmen" klicken.
 `127.0.0.1#50053` ist der DNS-Server von `multid` auf der Box, so laufen alle nicht gesperrten Anfragen weiter über AVM.
+`--local-service` lässt Dnsmasq nur Anfragen aus Netzen beantworten, in denen die Box selbst eine Adresse hat, also nicht aus dem Internet.
 Dnsmasq lehnt Antworten mit Adressen aus dem Heimnetz ab (Schutz vor DNS-Rebinding), die Option nimmt davon die Namen aus, unter denen die Box sich selbst und die Geräte im Heimnetz meldet.
 Namen, die in der Oberfläche von AVM unter "Heimnetz" > "Netzwerk" > "Netzwerkeinstellungen" als Ausnahmen vom DNS-Rebind-Schutz eingetragen sind, ebenfalls in dieser Option ergänzen, denn Dnsmasq prüft die Antworten zusätzlich selbst.
 Ist "Reverse DNS-Anfragen ..." eingeschaltet, beantwortet Dnsmasq die Frage nach dem Namen zu einer Adresse im Heimnetz selbst ohne Ergebnis, statt `multid` zu fragen, und Programme zeigen statt `laptop.fritz.box` nur noch die Adresse.
@@ -613,6 +615,9 @@ Ganz: im Menü "Dnsmasq" den "Starttyp" auf "Manuell" stellen, "Übernehmen" kli
 Dnsmasq nicht mit "stop" oben auf seiner Seite oder unter "Status" > "Dienste" anhalten: `multid` bleibt dann auf Port 50053 und bis zum Start von Dnsmasq oder zum nächsten Neustart kann kein Gerät, auch die Box selbst nicht, Namen auflösen.
 Lösen Geräte keine Namen mehr auf, die Oberfläche von Freetz über die Adresse `http://192.168.178.1:81` öffnen und Dnsmasq mit "start" starten oder wie oben ganz ausschalten.
 Zurück zum originalen FRITZ!OS geht es wie unter "Wenn etwas schiefgeht" beschrieben.
+Vorsicht beim Wechsel zu einem Freetz-Image ohne "Preset ad filter (7530 guide)": die Box speichert nur Einstellungen, die von den Voreinstellungen des Images abweichen, die des Presets gehen also verloren und Dnsmasq startet nicht mehr automatisch.
+Ist in dem Image "Disable multid's DNS" eingeschaltet, bleibt `multid` aber auf Port 50053 und kein Gerät im Heimnetz, auch die Box selbst nicht, kann noch Namen auflösen.
+Ein solches Image daher ohne "Disable multid's DNS" bauen, oder gleich nach der Installation die Oberfläche von Freetz über die Adresse `http://192.168.178.1:81` öffnen, Dnsmasq wie unter "Dnsmasq einstellen" einstellen und die Box neu starten.
 
   - Eine Sperrliste wie HaGeZi hinzufügen:<br>
 Addhole lädt Listen im Hosts-Format (`0.0.0.0 werbung.de`) und Listen mit einer Domain pro Zeile, z.B. die Listen von [HaGeZi](https://github.com/hagezi/dns-blocklists) im Format "Wildcard Domains".
@@ -623,6 +628,7 @@ Mit "Preset ad filter (7530 guide)" ist das schon so eingestellt: HaGeZi Multi P
 Im selben Menü "Beim Updaten die vorherigen Hosts behalten." ausschalten, wie es das Preset tut, sonst wächst die Liste mit jeder Aktualisierung und Domains, die HaGeZi wieder freigibt, bleiben gesperrt.
 Unten "Übernehmen" klicken, dann "Hosts-Datei leeren" und danach "Hosts jetzt herunterladen", jeweils mit "OK" bestätigen.
 Ist "Beim Updaten die vorherigen Hosts behalten." eingeschaltet (Voreinstellung von Addhole), bleiben ohne "Hosts-Datei leeren" die Domains der bisherigen Listen zusätzlich gesperrt, das gilt bei jedem Wechsel der Listen.
+Sie füllen die Liste nur bis 500000 Domains auf, die neu geladenen Domains gehen vor.
 Mit "Preset ad filter (7530 guide)" ist es ausgeschaltet.
 Mit HaGeZi Multi PRO allein zeigt das Fenster am Ende etwa 211000 gesperrte Domains, die Liste ändert sich täglich.
 Eine kleinere Liste derselben Sammlung ist `https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.mini-onlydomains.txt`.
@@ -631,11 +637,14 @@ Eine kleinere Liste derselben Sammlung ist `https://cdn.jsdelivr.net/gh/hagezi/d
 Mit "Preset ad filter (7530 guide)" ersetzt jede Aktualisierung die bisherige Liste, Domains, die HaGeZi wieder freigibt, sind danach auch auf der Box frei.
 Addhole verwendet nur vollständig geladene Listen: schlägt das Laden fehl, ist die Liste größer als 20 MB, enthält sie keine gültige Domain oder weicht die Zahl ihrer Einträge von der Angabe im Kopf der Liste ab ("# Number of entries:" bei HaGeZi), lässt Addhole sie bei dieser Aktualisierung aus und schreibt das ins Systemprotokoll der Box.
 Die vollständigen Listen ersetzen die bisherige, auch wenn sie weniger Domains haben, nur wenn keine Liste vollständig ist oder alle zusammen mehr als 500000 Domains haben, behält Addhole die bisherige Liste.
+Eine Liste mit mehr als 1000000 Zeilen zählt ebenfalls als zu groß.
+Die Domains unter "Eigene" sperrt Addhole immer, sie zählen nicht zu diesen 500000.
 Einige Domains sperrt Addhole nie, auch wenn sie in einer Liste stehen: die der Box und von AVM (`avm.de`, `fritz.com`, `fritz.box`, `fritz.nas`, `myfritz.box`, `myfritz.net`), Zeitserver (`pool.ntp.org`, `ptb.de`, `time.apple.com`, `time.cloudflare.com`, `time.google.com`, `time.windows.com`) und `cdn.jsdelivr.net`, von wo die Listen von HaGeZi kommen.
 Der Filter vertraut der Liste: HaGeZi pflegt sie auf GitHub, jsDelivr liefert sie von dort aus.
 Wer eins von beiden übernimmt, könnte beliebige Domains für das ganze Heimnetz sperren, aber keine Namen umleiten und keine Einstellungen von Dnsmasq ändern.
 Dasselbe gilt für jeden mit Schreibzugriff auf den Speicher (NAS) der Box, denn dort liegt die gespeicherte Liste.
 Dagegen hilft, den Schreibzugriff auf den Speicher (NAS) einzuschränken, oder im Menü "Addhole" "Hosts-Datei leeren" zu klicken, um fremde Einträge zu entfernen.
+Liegt an der Stelle der Datei ein Link oder etwas anderes als eine normale Datei, ignoriert Addhole sie und schreibt das ins Systemprotokoll, "Hosts-Datei leeren" ersetzt sie dann durch eine leere Datei.
 Wer dem nicht traut, trägt eine andere Liste ein.
 
   - Was sich ändert:<br>
@@ -646,10 +655,14 @@ Dazu kommt die Liste, die Addhole für Dnsmasq im Arbeitsspeicher erzeugt, etwa 
 Beim Laden der Listen braucht die Box kurz etwa 16 MB zusätzlich.
 Nach jedem Laden der Listen und jeder Änderung unter "Ausnahmen" oder "Eigene" startet Addhole Dnsmasq neu, einige Sekunden lang lösen die Geräte dann keine Namen auf.
 Antworten mit Adressen aus dem Heimnetz oder anderen privaten Netzen lehnt Dnsmasq außer für die bei "Optionen" eingetragenen Namen ab, auch für die Box selbst.
-Verwendet der Anbieter für die Telefonie einen Server mit einer solchen Adresse und meldet sich die Telefonie nicht mehr an, dessen Namen bei "Optionen" ergänzen, z.B. `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/sip.example.de/`.
-Dnsmasq lauscht auf allen Anschlüssen der Box.
-Hängt die Box als IP-Client hinter einem anderen Router ("Internetzugang über LAN 1"), beantwortet Dnsmasq möglicherweise auch DNS-Anfragen aus dem Netz dieses Routers, das wurde nicht geprüft.
-Das ist unkritisch, solange dort nur eigene Geräte hängen und der andere Router den Port 53 nicht aus dem Internet zur Box weiterleitet, sonst die Box so ohne den Werbefilter betreiben.
+Verwendet der Anbieter für die Telefonie einen Server mit einer solchen Adresse und meldet sich die Telefonie nicht mehr an, dessen Namen bei "Optionen" ergänzen, z.B. `--local-service --rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/sip.example.de/`.
+Dnsmasq lauscht auf allen Anschlüssen der Box, beantwortet mit `--local-service` aber nur Anfragen aus Netzen, in denen die Box selbst eine Adresse hat.
+Geräte in gerouteten Netzen, etwa über ein LAN-LAN-VPN mit einem anderen Netz oder über statische Routen zu weiteren Netzen, bekommen so vom DNS-Server der Box keine Antwort und brauchen einen anderen DNS-Server, oder `--local-service` bei "Optionen" entfernen.
+Hängt die Box mit "Internetzugang über LAN 1" hinter einem anderen Router, ob als Router oder als IP-Client, gehört das Netz dieses Routers dazu, das wurde nicht geprüft.
+Geräte dort können dann über Dnsmasq Namen auflösen, auch die der Geräte im Heimnetz wie `laptop.fritz.box`, und rückwärts von der Adresse zum Namen.
+Das ist unkritisch, solange dort nur eigene Geräte hängen, sonst die Box so ohne den Werbefilter betreiben.
+`multid` sieht alle Anfragen, die Dnsmasq weitergibt, als Anfragen der Box selbst (`127.0.0.1`), nicht der einzelnen Geräte.
+Regeln von AVM für DNS, die nur für das Gastnetz oder für Geräte mit einem bestimmten Zugangsprofil (Kindersicherung) gelten, greifen daher möglicherweise nicht mehr, das wurde nicht geprüft.
 
   - Werbefilter: nicht an einer echten Box getestet:<br>
 Die Simulation lief mit AVMs eigenen Programmen aus FRITZ!OS 8.25 unter qemu, aber ohne DSL, WLAN und Telefonie.
