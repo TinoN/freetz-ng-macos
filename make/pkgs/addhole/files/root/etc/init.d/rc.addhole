@@ -4,7 +4,16 @@ DAEMON=addhole
 DAEMON_LONG_NAME=Addhole
 . /etc/init.d/modlibrc
 
+# dnsmasq reads only this conf-file, which Addhole generates in RAM and which is never a link:
+# the list file $ADDHOLE_FILE may be on the NAS storage, where everyone with NAS access can
+# write it, so it holds plain domains only and each of them is checked again before use
 HOSTS=/tmp/.dnsmasq.addhole
+# never blocked: the box, its updates and time servers, and the source of the HaGeZi lists
+NEVER='avm.de fritz.com fritz.box fritz.nas myfritz.box myfritz.net cdn.jsdelivr.net pool.ntp.org ptb.de time.apple.com time.cloudflare.com time.google.com time.windows.com'
+# limits against a broken or hostile list: bytes per download and blocked domains,
+# dnsmasq needs about 5 MB of RAM per 100000 domains
+MAX_BYTES=20000000
+MAX_DOMAINS=500000
 
 
 # dnsmasq reads the conf-file only on start, a SIGHUP does not reload it
@@ -20,11 +29,23 @@ domains() {
 	  | sort -u
 }
 
-# reads domains from stdin and writes them as dnsmasq conf-file to $HOSTS:
+# writes the names of the list file to stdout, for domains(), also of the hosts file
+# and the conf-file that earlier versions stored there, of which only blocked names count
+stored() {
+	head -c $MAX_BYTES "$ADDHOLE_FILE" 2>/dev/null \
+	  | sed 's,^address=/\([^/]*\)/.*,\1,;/^[A-Za-z-]*=/d;s/^[^ \t#]*[ \t][ \t]*//'
+}
+
+# writes the count of blocked domains in $HOSTS, every domain has one line per sink
+count() {
+	grep '^address=/' "$HOSTS" 2>/dev/null | cut -d/ -f2 | uniq | grep -c ''
+}
+
+# reads valid domains from stdin and writes them as dnsmasq conf-file to $HOSTS:
 # every domain is blocked including its subdomains, every exception is resolved
 # by the normal servers including its subdomains
 generate() {
-	local S SINKS ALLOW="$(cat "${DAEMON_CFGFILE%/*}/allow.txt" 2>/dev/null | domains)"
+	local S SINKS ALLOW="$({ cat "${DAEMON_CFGFILE%/*}/allow.txt" 2>/dev/null; echo "$NEVER" | tr ' ' '\n'; } | domains)"
 	# dnsmasq does not start with an invalid address
 	for S in "$ADDHOLE_SINK" "$ADDHOLE_SINK6"; do
 		[ -n "$S" ] && dnsmasq --test -C /dev/null --address="/x/$S" >/dev/null 2>&1 && SINKS="$SINKS${SINKS:+\n}address=/&/$S"
@@ -32,42 +53,100 @@ generate() {
 	# '#' answers 0.0.0.0 and :: with a single entry, which halves memory and start time
 	[ -z "$SINKS" ] || [ "$ADDHOLE_SINK" == "0.0.0.0" -a "$ADDHOLE_SINK6" == "::" ] && SINKS="address=/&/#"
 
-	# an exception also drops every listed domain below it
-	{ echo "$ALLOW" | sed 's/^/!/'; domains | grep -v 'localhost'; } \
-	  | awk '/^!/ { allow[substr($0, 2)] = 1; next } { d = $0; while (!(d in allow)) if (!sub(/^[^.]*\./, "", d)) { print; next } }' \
-	  | sed "s,.*,$SINKS,g" > "$HOSTS"
-	# an exception below a listed domain keeps the rest of that domain blocked
-	echo "$ALLOW" | sed -n 's,..*,server=/&/#,p' >> "$HOSTS"
-	[ -s "$ADDHOLE_FILE" ] || echo '#' > "$HOSTS"
+	{
+		# the list file it was generated from, see config()
+		echo "# $ADDHOLE_FILE"
+		# an exception also drops every listed domain below it
+		{ echo "$ALLOW" | sed 's/^/!/'; grep -v 'localhost'; } \
+		  | awk '/^!/ { allow[substr($0, 2)] = 1; next } { d = $0; while (!(d in allow)) if (!sub(/^[^.]*\./, "", d)) { print; next } }' \
+		  | head -n $MAX_DOMAINS | sed "s,.*,$SINKS,g"
+		# an exception below a listed domain keeps the rest of that domain blocked
+		echo "$ALLOW" | sed -n 's,..*,server=/&/#,p'
+	} > "$HOSTS.new" && mv -f "$HOSTS.new" "$HOSTS"
+}
+
+# generates $HOSTS from the list file and the own domains
+rebuild() {
+	{ stored; cat "$DAEMON_CFGFILE" 2>/dev/null; } | domains | generate
+}
+
+# writes a message to stdout and to the system log, also when run by cron
+note() {
+	echo "$1"
+	logger -t addhole "$1"
 }
 
 download() {
-	local STF OTH TMP="$HOSTS.tmp"
+	local STF OTH NEW KEPT ERR ENTRIES LINES TMP="$HOSTS.tmp"
 	[ "$1" == "quiet" ] && STF="$1"
 	[ "$1" == "other" ] && OTH="$1"
 	[ -z "$STF" ] && echo -e "\n"
-
-	echo '#' > $TMP
-	[ "$ADDHOLE_KEEP" == "yes" ] && sed -n 's,^address=/\([^/]*\)/.*,\1,p' "$HOSTS" >> $TMP
-	cat "$DAEMON_CFGFILE" >> $TMP 2>/dev/null
-
-	[ -z "$OTH" ] && echo "$ADDHOLE_URLS" | sed 's/^ *//g;s/ *$//g' | grep -vE "^#|^$" | while read -r line; do
-		[ -z "$STF" ] && echo "Downloading $line"
-		wget -q "$line" -O - | grep -vE "^[ \t]*#|^[ \t]*$" | sed 's/#.*//g;s/.*[ \t]//g' >> $TMP
-	done
-
-	[ -z "$STF" ] && echo
 	[ -z "$STF" ] && echo -n "Old count of blocked domains: " && status
-	generate < $TMP
+
+	if [ -z "$OTH" ]; then
+		: > "$TMP"
+		# only complete lists are used, an incomplete one is skipped for this run
+		echo "$ADDHOLE_URLS" | sed 's/^ *//g;s/ *$//g' | grep -vE "^#|^$" | while read -r line; do
+			[ -z "$STF" ] && echo "Downloading $line"
+			rm -f "$TMP.err"
+			# a list larger than $MAX_BYTES stops wget, which then fails
+			{ wget -q "$line" -O - || : > "$TMP.err"; } | head -c $MAX_BYTES > "$TMP.url"
+			grep -vE "^[ \t]*#|^[ \t]*$" "$TMP.url" | sed 's/#.*//g;s/.*[ \t]//g' | domains > "$TMP.dom"
+			# HaGeZi's lists state their count of entries in the header
+			ENTRIES="$(sed -n 's/^#[ \t]*Number of entries:[ \t]*\([0-9][0-9]*\)[ \t\r]*$/\1/p' "$TMP.url" | head -n 1)"
+			LINES="$(grep -cvE "^[ \t\r]*#|^[ \t\r]*$" "$TMP.url")"
+			if [ -e "$TMP.err" ]; then
+				ERR="download failed or larger than $MAX_BYTES bytes"
+			elif [ ! -s "$TMP.dom" ]; then
+				ERR="no valid domain"
+			elif [ -n "$ENTRIES" -a "$ENTRIES" != "$LINES" ]; then
+				ERR="$ENTRIES entries stated but $LINES lines"
+			else
+				ERR=
+				cat "$TMP.dom" >> "$TMP"
+			fi
+			[ -n "$ERR" ] && note "Skipped $line: $ERR."
+		done
+		rm -f "$TMP.url" "$TMP.dom" "$TMP.err"
+
+		KEPT=y
+		if [ ! -s "$TMP" ]; then
+			note "No complete list downloaded, the previous list stays."
+		else
+			[ "$ADDHOLE_KEEP" == "yes" ] && stored | domains >> "$TMP"
+			NEW="$(sort -u "$TMP" | tee "$TMP.new" | grep -c '')"
+			if [ "$NEW" -gt "$MAX_DOMAINS" ]; then
+				note "Download has $NEW domains, more than $MAX_DOMAINS, the previous list stays."
+			elif ! { rm -f "$ADDHOLE_FILE.tmp" && cat "$TMP.new" > "$ADDHOLE_FILE.tmp" && mv -f "$ADDHOLE_FILE.tmp" "$ADDHOLE_FILE"; } 2>/dev/null; then
+				rm -f "$ADDHOLE_FILE.tmp"
+				note "Could not write $ADDHOLE_FILE, the previous list stays."
+			else
+				KEPT=
+			fi
+		fi
+		rm -f "$TMP"
+	fi
+
+	# the previous list is still in effect, dnsmasq does not need a restart;
+	# a new list is checked already, so only the own domains need checking
+	if [ -n "$KEPT" ]; then
+		:
+	elif [ -s "$TMP.new" ]; then
+		{ cat "$TMP.new"; cat "$DAEMON_CFGFILE" 2>/dev/null | domains; } | sort -u | generate
+	else
+		rebuild
+	fi
+	rm -f "$TMP.new"
+	[ -z "$STF" ] && echo
 	[ -z "$STF" ] && echo -n "New count of blocked domains: " && status
 	[ -z "$STF" ] && echo
-	rm $TMP
 
-	reload
+	[ -z "$KEPT" ] && reload
 }
 
 clear_hosts() {
-	cat "$DAEMON_CFGFILE" 2>/dev/null | generate
+	{ : > "$ADDHOLE_FILE"; } 2>/dev/null
+	rebuild
 	reload
 }
 
@@ -82,25 +161,16 @@ config() {
 		/mod/etc/init.d/rc.crond reload >/dev/null
 	fi
 
-	if [ "$(readlink -n $HOSTS 2>/dev/null)" != "$ADDHOLE_FILE" ]; then
-		rm -f "$HOSTS"
-		ln -s "$ADDHOLE_FILE" "$HOSTS"
-		[ ! -e "$HOSTS" ] && echo '#' > "$HOSTS"
-		# convert a hosts file of earlier versions
-		if grep -qvE '^(#|address=|server=)' "$HOSTS" 2>/dev/null; then
-			sed -n 's/^[^#][^ \t]*[ \t][ \t]*//p' "$HOSTS" > "$HOSTS.tmp"
-			generate < "$HOSTS.tmp"
-			rm -f "$HOSTS.tmp"
-		fi
+	# on boot and when the list file was changed in the settings
+	if [ -L "$HOSTS" -o "$(head -n 1 "$HOSTS" 2>/dev/null)" != "# $ADDHOLE_FILE" ]; then
+		rebuild
 		reload
 	fi
 }
 
 status() {
-	local bytes="$(du -sh $(realpath $HOSTS) | sed 's/[ \t].*//')"
-	# every domain has one line per sink
-	local count="$(sed -n 's,^address=/\([^/]*\)/.*,\1,p' $HOSTS | uniq | grep -c '')"
-	echo "$count (Bytes: $bytes)"
+	local bytes="$(du -sh "$HOSTS" 2>/dev/null | sed 's/[ \t].*//')"
+	echo "$(count) (Bytes: $bytes)"
 }
 
 case $1 in
@@ -109,7 +179,7 @@ case $1 in
 
 		modreg file $DAEMON addhole_allow "$(lang de:"Ausnahmen" en:"Exceptions")" 1 addhole_allow
 		modreg file $DAEMON addhole_other "$(lang de:"Eigene" en:"Other")" 1 addhole_other
-		modreg file $DAEMON addhole_hosts "$(lang de:"Hosts" en:"Hosts")" 2 addhole_hosts
+		modreg file $DAEMON addhole_hosts "$(lang de:"Hosts" en:"Hosts")" 0 addhole_hosts
 		modreg cgi $DAEMON $DAEMON_LONG_NAME
 		modreg extra $DAEMON "" 2 download
 		modreg extra $DAEMON "" 2 clear

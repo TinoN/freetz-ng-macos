@@ -436,6 +436,9 @@ export PATH="$(tools/macos-path):$PATH"
   - Geschwindigkeit:<br>
 macOS prüft jedes neu erzeugte Programm, was die vielen Testprogramme von `configure` stark ausbremst.
 Ist das Terminal unter "Systemeinstellungen > Datenschutz & Sicherheit > Entwicklertools" freigegeben, entfällt diese Prüfung.
+Die Freigabe schaltet aber für alles, was aus dem Terminal gestartet wird, die Prüfungen von Gatekeeper und den Schutz vor Schadsoftware ab, nicht nur für den Build, und sie bleibt, bis sie wieder ausgeschaltet wird.
+Sie lohnt sich deshalb nur für lange Builds, vor allem den ersten.
+Danach an derselben Stelle den Schalter beim Terminal wieder ausschalten und das Terminal neu starten.
 
   - Einschränkungen:<br>
 `fakeroot` funktioniert nicht mit den von SIP geschützten Programmen des Systems (`/bin`, `/usr/bin`, auch nicht als `#! /usr/bin/env` von Skripten).
@@ -462,6 +465,7 @@ Was sich nur an einer echten Box zeigen kann, steht unter "Nicht an einer echten
 In `make menuconfig` unter "Hardware type" die "7530" und unter "Firmware version" "FRITZ!OS 08.25+" wählen, danach unter "Packages" die gewünschten Funktionen.
 Die Option "Sign image" ist voreingestellt und muss eingeschaltet bleiben, ohne sie nimmt die Oberfläche von AVM später keine Updates an.
 Sie und das Passwort des Signaturschlüssels (voreingestellt `freetz`) stehen unter "Firmware packaging (fwmod) options", sichtbar ab "Level of user competence" "Expert".
+Dort vor dem ersten Build ein eigenes Passwort statt `freetz` eintragen, denn wer den Schlüssel und sein Passwort hat, kann Images bauen, die die Box über die Oberfläche von AVM annimmt.
 
   - Bauen:
 ```
@@ -470,6 +474,7 @@ make
 Das Image liegt danach in `images/`, `images/latest.image` zeigt auf das neueste.
 Beim ersten Build mit "Sign image" legt Freetz-NG ein Schlüsselpaar in `~/.freetz-signature/` an und legt den öffentlichen Schlüssel als `/etc/avm_firmware_public_key8` ins Image.
 Dieses Verzeichnis und das Passwort aufheben, die Box nimmt später über die Oberfläche von AVM nur Images mit demselben Schlüssel an.
+`~/.freetz-signature/` niemandem geben und die Sicherung davon nicht in geteilte oder mit einer Cloud abgeglichene Ordner (z.B. iCloud Drive, Dropbox) legen, sondern z.B. auf einen eigenen USB-Stick.
 
   - Erstinstallation über den Bootloader:<br>
 FRITZ!OS 8.25 nimmt über die Oberfläche von AVM nur von AVM signierte Images an, die erste Installation geht deshalb über den Bootloader (EVA).
@@ -489,6 +494,20 @@ Nach `Proceed? (y/[n])` mit `y` wartet das Skript, bis die Box aus ist: den Netz
 Sobald der Bootloader antwortet, prüft `push_firmware`, dass es die EVA einer 7530 ist (HWRevision 236), lädt das Image hoch und stellt die andere der beiden Firmware-Partitionen als aktiv ein.
 Die Box startet das Image aus dem Arbeitsspeicher, schreibt es in den Flash und startet neu, dabei den Strom nicht trennen.
 Danach ist die Oberfläche von Freetz auf Port 81 der Box erreichbar, z.B. unter `http://fritz.box:81`.
+
+  - Sofort beide Passwörter ändern:<br>
+Die Oberfläche von Freetz nimmt nach der Installation den Benutzer `admin` mit dem Passwort `freetz` an, die Shell der Box (Konsole und SSH) den Benutzer `root` mit dem Passwort `freetz`.
+Beide stehen öffentlich in den Quellen von Freetz.
+Jedes Gerät im Heimnetz könnte sich damit anmelden und über die Shell in der Oberfläche die ganze Box steuern.
+Deshalb vor allen anderen Schritten beide ändern, alle weiteren Schritte dieser Anleitung laufen dann mit den eigenen Passwörtern.
+Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen, mit `admin` und `freetz` anmelden, im Menü "Freetz" > "Weboberfläche" bei "Passwort" auf "ändern" klicken und ein eigenes Passwort setzen.
+Dann im Menü "System" > "Rudi-Shell" diese Befehle eintragen, mit einem zweiten eigenen Passwort statt `NeuesPasswort`, und "Skript ausführen" klicken:
+```
+(echo 'NeuesPasswort'; sleep 1; echo 'NeuesPasswort') | passwd
+modusers save
+modsave flash
+```
+Das setzt das Passwort von `root` und speichert es im Flash der Box, sodass es auch nach einem Neustart gilt.
 
   - Spätere Updates:<br>
 Über die Oberfläche von AVM unter "System > Update > FRITZ!OS-Datei", sie nimmt jedes Freetz-Image an, das mit dem Schlüssel aus `~/.freetz-signature/` signiert ist.
@@ -522,7 +541,11 @@ DHCP bleibt bei `multid`, die Geräte fragen also weiter die Box und damit Dnsma
 Steht ein Name in den Sperrlisten, antwortet Dnsmasq selbst, auch für alle Namen darunter: ein Eintrag `werbung.de` sperrt auch `ads.werbung.de`.
 Alle anderen Anfragen gibt Dnsmasq an `multid` weiter.
 So gelten AVMs DNS-Einstellungen (DNS-Server des Anbieters oder eigene, DNS over TLS) weiter und Namen im Heimnetz wie `fritz.box`, `fritzbox.home.arpa` oder `laptop.fritz.box` funktionieren mit den Einstellungen unten wie bisher, auch rückwärts von der Adresse zum Namen.
-Die Sperrlisten liegen im internen Speicher der Box und bleiben bei einem Neustart erhalten, Addhole lädt sie einmal pro Woche neu.
+Die geladenen Domains speichert Addhole im internen Speicher der Box, damit sie einen Neustart überstehen, und lädt sie einmal pro Woche neu.
+Dnsmasq liest diese Datei nie selbst, denn den internen Speicher kann jeder mit Zugriff auf den Speicher (NAS) der Box beschreiben.
+Addhole prüft jede Zeile und erzeugt daraus die Liste für Dnsmasq im Arbeitsspeicher, sodass dort nur gültige Domains ankommen und keine Einstellungen von Dnsmasq.
+Wer auf dem Speicher (NAS) der Box schreiben darf, kann aber weitere Domains in diese Datei eintragen, sie sind ab dem nächsten Neustart oder Neuaufbau der Liste für das ganze Heimnetz gesperrt.
+Umleiten lassen sich Namen so nicht, und die Domains, die Addhole nie sperrt (siehe unten), halten Updates von AVM und die Box selbst erreichbar.
 
   - Funktionen auswählen:<br>
 In `make menuconfig` wie oben "7530" und "FRITZ!OS 08.25+" wählen und unter "Packages" > "D" "Dnsmasq 2.80/2.93" einschalten.
@@ -540,7 +563,7 @@ Das Dateisystem des Images wird damit 35,6 MB groß, 44 MB sind möglich.
 
   - Dnsmasq einstellen:<br>
 Mit "Preset ad filter (7530 guide)" ist alles in diesem Abschnitt schon eingestellt, dann weiter bei "Neu starten und Listen laden".
-Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen (Benutzer `admin`, Passwort `freetz`, solange es nicht geändert wurde) und im Menü rechts "Dnsmasq" wählen.
+Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen (Benutzer `admin` mit dem eigenen Passwort aus "Sofort beide Passwörter ändern") und im Menü rechts "Dnsmasq" wählen.
 Bei "Starttyp" "Automatisch" wählen und "vor multid starten" eingeschaltet lassen.
 Unter "Allgemeine Optionen" bei "Optionen" `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/` eintragen.
 Unter "DNS Server" "Reverse DNS-Anfragen für private IP-Adressen (RFC1918) nicht an andere DNS-Server (z.B. im VPN) weiterleiten." ausschalten.
@@ -579,6 +602,7 @@ Eine Ausnahme gibt die Domain samt allen Namen darunter frei, z.B. `googlesyndic
 Sie kann auch nur einen Teil einer gesperrten Domain freigeben, z.B. bleibt mit der Ausnahme `ib.adnxs.com` die Domain `adnxs.com` mit ihren übrigen Namen gesperrt.
 Ob ein Name gesperrt ist, zeigt `nslookup` (Antwort `0.0.0.0`).
 Die Liste im Menü "Addhole" > "Hosts" enthält eine Zeile `address=/domain/#` je gesperrter Domain, ein Name ist auch gesperrt, wenn dort nur eine Domain darüber steht.
+Sie ist nur zum Ansehen, Addhole erzeugt sie bei jeder Änderung neu.
 Die Ausnahmen bleiben gespeichert und gelten auch für die wöchentlichen Aktualisierungen.
 Zusätzliche Domains lassen sich im Menü "Addhole" > "Eigene" sperren, auch sie samt allen Namen darunter.
 
@@ -596,19 +620,36 @@ Jede Domain einer Liste sperrt auch alle Namen darunter, so wie es diese Listen 
 Für HaGeZi Multi PRO im Menü "Addhole" unter "Von diesen URLs herunterladen" eine Zeile `https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt` ergänzen.
 Soll nur diese Liste gelten, vor die übrigen Zeilen ein `#` setzen, solche Zeilen lädt Addhole nicht.
 Mit "Preset ad filter (7530 guide)" ist das schon so eingestellt: HaGeZi Multi PRO steht in der ersten Zeile, die bisherigen Listen von Addhole mit `#` darunter.
+Im selben Menü "Beim Updaten die vorherigen Hosts behalten." ausschalten, wie es das Preset tut, sonst wächst die Liste mit jeder Aktualisierung und Domains, die HaGeZi wieder freigibt, bleiben gesperrt.
 Unten "Übernehmen" klicken, dann "Hosts-Datei leeren" und danach "Hosts jetzt herunterladen", jeweils mit "OK" bestätigen.
-Ohne "Hosts-Datei leeren" bleiben die Domains der bisherigen Listen zusätzlich gesperrt, denn "Beim Updaten die vorherigen Hosts behalten." ist eingeschaltet, das gilt bei jedem Wechsel der Listen.
+Ist "Beim Updaten die vorherigen Hosts behalten." eingeschaltet (Voreinstellung von Addhole), bleiben ohne "Hosts-Datei leeren" die Domains der bisherigen Listen zusätzlich gesperrt, das gilt bei jedem Wechsel der Listen.
+Mit "Preset ad filter (7530 guide)" ist es ausgeschaltet.
 Mit HaGeZi Multi PRO allein zeigt das Fenster am Ende etwa 211000 gesperrte Domains, die Liste ändert sich täglich.
 Eine kleinere Liste derselben Sammlung ist `https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.mini-onlydomains.txt`.
+
+  - Aktualisierung und Vertrauen in die Liste:<br>
+Mit "Preset ad filter (7530 guide)" ersetzt jede Aktualisierung die bisherige Liste, Domains, die HaGeZi wieder freigibt, sind danach auch auf der Box frei.
+Addhole verwendet nur vollständig geladene Listen: schlägt das Laden fehl, ist die Liste größer als 20 MB, enthält sie keine gültige Domain oder weicht die Zahl ihrer Einträge von der Angabe im Kopf der Liste ab ("# Number of entries:" bei HaGeZi), lässt Addhole sie bei dieser Aktualisierung aus und schreibt das ins Systemprotokoll der Box.
+Die vollständigen Listen ersetzen die bisherige, auch wenn sie weniger Domains haben, nur wenn keine Liste vollständig ist oder alle zusammen mehr als 500000 Domains haben, behält Addhole die bisherige Liste.
+Einige Domains sperrt Addhole nie, auch wenn sie in einer Liste stehen: die der Box und von AVM (`avm.de`, `fritz.com`, `fritz.box`, `fritz.nas`, `myfritz.box`, `myfritz.net`), Zeitserver (`pool.ntp.org`, `ptb.de`, `time.apple.com`, `time.cloudflare.com`, `time.google.com`, `time.windows.com`) und `cdn.jsdelivr.net`, von wo die Listen von HaGeZi kommen.
+Der Filter vertraut der Liste: HaGeZi pflegt sie auf GitHub, jsDelivr liefert sie von dort aus.
+Wer eins von beiden übernimmt, könnte beliebige Domains für das ganze Heimnetz sperren, aber keine Namen umleiten und keine Einstellungen von Dnsmasq ändern.
+Dasselbe gilt für jeden mit Schreibzugriff auf den Speicher (NAS) der Box, denn dort liegt die gespeicherte Liste.
+Dagegen hilft, den Schreibzugriff auf den Speicher (NAS) einzuschränken, oder im Menü "Addhole" "Hosts-Datei leeren" zu klicken, um fremde Einträge zu entfernen.
+Wer dem nicht traut, trägt eine andere Liste ein.
 
   - Was sich ändert:<br>
 Die Box beantwortet keine LLMNR- und mDNS-Anfragen (Namen ohne DNS, z.B. unter Windows) mehr, Freetz verschiebt diese Ports von `multid` zusammen mit dem DNS-Port.
 Dnsmasq braucht mit HaGeZi Multi PRO (etwa 211000 Domains) in der Simulation etwa 10 MB mehr Arbeitsspeicher, die 7530 hat 256 MB.
 Der Bedarf wächst etwa mit der Zahl der Domains, um rund 5 MB je 100000 Domains, mit den Listen von Addhole (etwa 18000 Domains) sind es also unter 2 MB.
+Dazu kommt die Liste, die Addhole für Dnsmasq im Arbeitsspeicher erzeugt, etwa 3 MB je 100000 Domains.
 Beim Laden der Listen braucht die Box kurz etwa 16 MB zusätzlich.
 Nach jedem Laden der Listen und jeder Änderung unter "Ausnahmen" oder "Eigene" startet Addhole Dnsmasq neu, einige Sekunden lang lösen die Geräte dann keine Namen auf.
 Antworten mit Adressen aus dem Heimnetz oder anderen privaten Netzen lehnt Dnsmasq außer für die bei "Optionen" eingetragenen Namen ab, auch für die Box selbst.
 Verwendet der Anbieter für die Telefonie einen Server mit einer solchen Adresse und meldet sich die Telefonie nicht mehr an, dessen Namen bei "Optionen" ergänzen, z.B. `--rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/sip.example.de/`.
+Dnsmasq lauscht auf allen Anschlüssen der Box.
+Hängt die Box als IP-Client hinter einem anderen Router ("Internetzugang über LAN 1"), beantwortet Dnsmasq möglicherweise auch DNS-Anfragen aus dem Netz dieses Routers, das wurde nicht geprüft.
+Das ist unkritisch, solange dort nur eigene Geräte hängen und der andere Router den Port 53 nicht aus dem Internet zur Box weiterleitet, sonst die Box so ohne den Werbefilter betreiben.
 
   - Werbefilter: nicht an einer echten Box getestet:<br>
 Die Simulation lief mit AVMs eigenen Programmen aus FRITZ!OS 8.25 unter qemu, aber ohne DSL, WLAN und Telefonie.

@@ -1541,6 +1541,7 @@ if [ "$DO_MOD" -gt 0 ]; then
 		modcfgdefault addhole ADDHOLE_CRON_WEEKD '0'
 		modcfgdefault addhole ADDHOLE_CRON_TIMEH '4'
 		modcfgdefault addhole ADDHOLE_CRON_TIMEM '0'
+		modcfgdefault addhole ADDHOLE_KEEP 'no'
 		modcfgdefault addhole ADDHOLE_URLS 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt
 #https://pgl.yoyo.org/adservers/serverlist.php?hostformat=nohtml;showintro=0
 #https://winhelp2002.mvps.org/hosts.txt
