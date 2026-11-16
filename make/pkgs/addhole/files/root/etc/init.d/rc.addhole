@@ -41,9 +41,18 @@ listok() {
 
 # moves the file $1 to the list file: /tmp and the NAS storage are different file systems,
 # so busybox mv unlinks the list file and creates it with O_CREAT|O_EXCL (FEATURE_NON_POSIX_CP),
-# which never follows a link put there after the unlink, and -T refuses a link to a directory
+# which never follows a link put there after the unlink, and -T refuses a link to a directory;
+# a list file that is not a regular file afterwards is removed
 install_list() {
-	mv -fT -- "$1" "$ADDHOLE_FILE" && listok
+	if : > "$W/t" && mv -T -- "$W/t" "$W/T" 2>/dev/null; then
+		mv -fT -- "$1" "$ADDHOLE_FILE" || return 1
+	else
+		# older busybox like 1.27 has no mv -T, there a link to a device or FIFO put at the list file
+		# between rm and the open of the noclobber write is still opened for writing
+		rm -f -- "$ADDHOLE_FILE" || return 1
+		( set -C; cat > "$ADDHOLE_FILE" ) < "$1" || { rm -f -- "$ADDHOLE_FILE"; return 1; }
+	fi
+	listok || { rm -f -- "$ADDHOLE_FILE"; return 1; }
 }
 
 # writes the names of the list file to stdout, for domains(), also of the hosts file
@@ -178,7 +187,6 @@ download() {
 			if [ -e "$ADDHOLE_FILE" -o -L "$ADDHOLE_FILE" ] && ! listok; then
 				note "$ADDHOLE_FILE is a link or no regular file, the previous list stays, clearing replaces it."
 			elif ! { cp -- "$TMP" "$W/new" && install_list "$W/new"; } 2>/dev/null; then
-				rm -f -- "$ADDHOLE_FILE"
 				note "Could not write $ADDHOLE_FILE, the previous list stays until the next restart."
 			else
 				# a new list is checked already, so only the own domains need checking
