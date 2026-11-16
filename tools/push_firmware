@@ -706,17 +706,19 @@ if [ "$oa" == "unknown" ]; then
 		fi
 	elif [ "$(uname -s)" == "Darwin" ]; then
 		echo -ne "\n * Warning: It seems your network is not able to reach\n   $ip directly."
-		# interfaces with an IPv4 address and its last number, there is no /sys/class/net
-		IFNUMS="$(ifconfig -a -u inet | awk '/^[^[:space:]]/ { x = $1; sub(/:$/, "", x) } /^[[:space:]]+inet / && x != "lo0" { n = $2; sub(/.*\./, "", n); print x, n }')"
-		case $(echo "$IFNUMS" | grep -c .) in
+		# the bootloader is only reached by cable, so only Ethernet interfaces (there is no /sys/class/net),
+		# and a fixed free address, the last number of the Mac's address could be the one of the bootloader
+		IFETH="$(ifconfig -v -a | awk '/^[^[:space:]]/ { x = $1; sub(/:$/, "", x) } /^[[:space:]]+type: Ethernet$/ { print x }')"
+		IPFREE="${ip%.*}.$([ "${ip##*.}" == "2" ] && echo 3 || echo 2)"
+		case $(echo "$IFETH" | grep -c .) in
 			0)	echo ;;
 			1)	echo " This command could help to fix:" ;;
 			*)	echo " One(!) of these commands could help to fix:" ;;
 		esac
-		echo "$IFNUMS" | while read x IPNUM; do
-			[ -n "$x" ] && echo -e  "   $ \033[4msudo ifconfig $x alias ${ip%.*}.$IPNUM netmask 255.255.255.0\033[0m"
+		for x in $IFETH; do
+			echo -e  "   $ \033[4msudo ifconfig $x alias $IPFREE netmask 255.255.255.0\033[0m"
 		done
-		echo     "   Or set a manual IPv4 address of ${ip%.*}.0/24 in the network settings of macOS."
+		echo     "   Or set the Ethernet port to a manual IPv4 address of $IPFREE with subnet mask 255.255.255.0 in the network settings of macOS."
 	else
 		echo -ne "\n * Warning: It seems your network is not able to reach\n   $ip directly."
 		case $(ls /sys/class/net/ | grep -v "^lo$" | wc -w) in
