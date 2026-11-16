@@ -121,8 +121,12 @@ download() {
 			note "Could not write $ADDHOLE_FILE, the previous list stays."
 		else
 			KEPT=
-			[ "$N" -ge 3 ] && [ -s "$FAILED" -o "$((NEW * 2))" -lt "$OLD" ] && note "Download refused $((N - 1)) times in a row, taking the $NEW domains of the URLs that delivered a list."
-			rm -f "$REFUSED"
+			if [ "$N" -ge 3 ] && [ -s "$FAILED" -o "$((NEW * 2))" -lt "$OLD" ]; then
+				note "No full list for $N downloads in a row, taking the $NEW domains of the URLs that delivered a list, failed: $(sort -u "$FAILED" 2>/dev/null | tr '\n' ' ')"
+				{ rm -f "$REFUSED"; echo "$N" > "$REFUSED"; } 2>/dev/null
+			else
+				rm -f "$REFUSED"
+			fi
 		fi
 		rm -f "$FAILED"
 	fi

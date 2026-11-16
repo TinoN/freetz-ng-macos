@@ -27,5 +27,7 @@ config FREETZ_PACKAGE_ADDHOLE
 		cdn.jsdelivr.net), and it keeps the previous list if
 		a download fails, is larger than 20 MB, has more
 		than 500000 domains or less than half as many as
-		before.
+		before, except for the hard limits from the third
+		refusal in a row on, when it takes the lists of the
+		URLs that still deliver one until all of them do.
 
