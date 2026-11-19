@@ -4,7 +4,7 @@
 
 DAEMON=webcfg
 DAEMON_BIN=httpd-$DAEMON
-DAEMON_ENV="PATH=$PATH WEBIF=mww"
+DAEMON_ENV="PATH=$PATH WEBIF=mww _CGI_CSRF_SCOPE=$DAEMON"
 
 
 if [ ! -r "/mod/etc/conf/mod.cfg" ]; then
@@ -12,6 +12,10 @@ if [ ! -r "/mod/etc/conf/mod.cfg" ]; then
 	exit 1
 fi
 . /mod/etc/conf/mod.cfg
+
+## reduced entropy on boot!
+#. /usr/lib/mod/cgi/csrf.sh
+#csrf_init || exit 1
 
 homedir=/usr/mww/
 

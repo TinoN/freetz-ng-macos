@@ -73,6 +73,7 @@ Latest changes
   - Host tools:
     * ca-bundle 2026-11-05
     * cmake 4.4.5
+    * gawk 5.4.2
     * kconfig 7.3
     * openssl 3.5.9
     * patchelf 0.14.5/0.19.3
@@ -102,7 +103,9 @@ Latest changes
     * Various Fritzos 8.50 related fixes
 
   - Packages:
+    * ACME.sh 3.1.7
     * Apache2 2.4.71
+    * AutoFS 5.0.5/5.2.0
     * axTLS wrapper 2.1.5
     * BIND 9.11.37/9.20.30
     * Bftpd 6.7
@@ -112,20 +115,26 @@ Latest changes
     * Empty 0.6.23d
     * endlessh 1.1
     * FFmpeg 5.1.10/7.1.5
+    * Fontconfig 2.17.1/2.18.4
     * Git 2.26.2/2.56.1
     * GnuTLS 3.7.11/3.8.13
+    * HAProxy 2.6.35
     * htpdate 2.1.0
-    * ImageMagick 7.1.0-62/7.1.2-35
+    * ImageMagick 7.1.0-62/7.1.2-36
     * iPerf3 3.3/3.22
     * lsof 4.99.7
     * Lua 5.1.5/5.5.1
+    * Mosquitto 2.0.23/2.1.4
     * Nano 9.2/9.3
     * Nmap 4.76/5.51/7.993
     * OpenSSH 9.3p2/10.6p2
     * OpenSSL 0.9.8zh/1.0.2u/1.1.1w/3.0.22/3.5.9
     * OpenVPN 2.4.12/2.5.11/2.6.23/2.7.9
     * Patchelf 0.19.3
-    * PHP 5.6.40/8.2.35/8.3.36/8.4.27/8.5.12
+    * PCP/NAT-PMP client 1.0.0
+    * PCSC-lite 1.9.5/2.5.3
+    * PHP 5.6.40/8.2.36/8.3.37/8.4.28/8.5.13/8.6.0
+    * Privoxy 4.2.0
     * procps-ng 4.0.7
     * Python3 3.14.8
     * rpcbind 1.3.1
@@ -140,7 +149,8 @@ Latest changes
     * Tor 0.4.8.25/0.4.9.17
     * Transmission 3.00/4.1.4
     * Unbound 1.26.2
-    * Vim 9.2.1169
+    * UnRAR 6.1.7/7.3.2
+    * Vim 9.2.1302
     * vnStat 1.18/2.14
 
   - Libraries:
@@ -159,6 +169,7 @@ Latest changes
     * libtasn1 4.21.0
     * libzip 1.12.1
     * lz4 1.11.1
+    * MbedTLS 2.7.19/2.28.10/3.6.8
     * pcre2 10.49
     * utf8proc 2.12.0
     * zlib 1.4

@@ -1,11 +1,14 @@
 # glibc locale emulation for macOS
 
-uClibc-ng has no pregenerated locale data any more.
-Its build runs host programs (`extra/locale/gen_locale`, `gen_wctype`, `gen_wc8bit`) which read the locale database of the build host's C library and bake it into the target libc.
+uClibc-ng itself has no pregenerated locale data any more.
+Without Freetz's patches its build runs host programs (`extra/locale/gen_locale`, `gen_wctype`, `gen_wc8bit`) which read the locale database of the build host's C library and bake it into the target libc.
 On a Linux host this is glibc.
 macOS has no glibc locales, and its own locale data differs from glibc's (date formats, yes/no expressions, codesets, wide character classes).
 
-On macOS the patch `../patches/separate/macos/100-glibc_locale_shim.patch` therefore builds the generators against this emulation:
+With the patches `../patches/separate/701-reproducible-hook.patch` and `../patches/separate/702-reproducible-data.patch`, the separate uClibc build copies the pregenerated tables `c8tables.h`, `wctables.h` and `locale_tables.h` instead and does not run these generators.
+The emulation below is kept for uClibc builds without 701, where the generators run on macOS.
+
+In such builds on macOS, the patch `../patches/separate/macos/100-glibc_locale_shim.patch` builds the generators against this emulation:
 
 - `glibc_locale.py` compiles glibc's locale sources in `localedata/` like glibc's `localedef` does, for the locales the uClibc config selects.
   It is a port of the parts of glibc 2.41 `locale/programs` that determine the values the generators query.
