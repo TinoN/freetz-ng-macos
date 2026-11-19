@@ -447,12 +447,11 @@ Dafür wird die `bash` von Homebrew benötigt, `tools/prerequisites` prüft, ob 
 Die Alternative `pseudo` wird unter macOS nicht unterstützt.
 Die Anpassung von gcc an die libc++ von clang gibt es nur für gcc 8.3, 8.4, 9.3 und 9.4.
 Außer gcc 8.4 und 13.4 ist keine gcc-Version unter macOS getestet.
-Die Locale-Daten aus der glibc erzeugt Freetz-NG nur für die separate uClibc-ng, nicht für die älteren uClibc-Versionen.
 Auf Apple Silicon wird Homebrew unter `/opt/homebrew` gefunden, der Build selbst ist dort aber ungetestet und ältere gcc-Versionen kennen macOS auf arm64 nicht als Host.
 
   - Locales:<br>
-Die uClibc übernimmt beim Bauen die Locale-Daten des Systems, unter Linux die der glibc.
-Damit ein unter macOS gebautes Image die gleichen Daten enthält, erzeugt Freetz-NG sie dort aus den mitgelieferten Locale-Quellen der glibc, siehe `make/toolchain/target/uclibc/glibc-locale/README.md`.
+Die separate uClibc-ng übernimmt beim Bauen nicht die Locale-Daten des Systems, sondern kopiert mitgelieferte, vorab erzeugte Tabellen.
+Ein unter macOS gebautes Image enthält deshalb die gleichen Locale-Daten wie eines von einem Linux-Host, siehe `make/toolchain/target/uclibc/glibc-locale/README.md`.
 
 #### FRITZ!Box 7530 mit FRITZ!OS 8.25 vom Mac aus
 Schritt für Schritt vom Auswählen der Funktionen bis zur installierten Firmware auf einer FRITZ!Box 7530 (nicht der 7530 AX) mit FRITZ!OS 8.25.
