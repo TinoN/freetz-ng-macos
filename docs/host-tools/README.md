@@ -130,6 +130,10 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **[python3-setuptools 84.0.0](python3-setuptools-host.md)<a id='python3-setuptools-host'></a>**<br>
 
+### R
+
+  * **[rpcsvc-proto 1.4.4](rpcsvc-proto-host.md)<a id='rpcsvc-proto-host'></a>**<br>
+
 ### S
 
   * **[scons 2.5.1](scons-host.md)<a id='scons-host'></a>**<br>

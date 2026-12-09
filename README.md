@@ -20,8 +20,9 @@ Please read these before flashing anything.
 
   * **Nothing here has been tested on a real FRITZ!Box yet.**
     Installing the image and the ad filter were verified against a simulation of the 7530 (its bootloader and AVM's own FRITZ!OS 8.25 services), not on a real box.
+    The 7530 target is now FRITZ!OS 8.26, which has not been tested on macOS yet.
     The macOS guide lists exactly what has not been tested on real hardware.
-  * The only tested setup is an Intel (x86_64) Mac with macOS 26 and Homebrew in `/usr/local`, building for a FRITZ!Box 7530 (not the 7530 AX) with FRITZ!OS 8.25.
+  * The only tested setup is an Intel (x86_64) Mac with macOS 26 and Homebrew in `/usr/local`, building for a FRITZ!Box 7530 (not the 7530 AX) with the earlier FRITZ!OS 8.25.
   * Other FRITZ!Box models and FRITZ!OS versions are untested on macOS.
   * Apple Silicon Macs are untested; older gcc versions do not support macOS on arm64 as a host.
   * Only certain toolchain versions are tested on macOS; the [macOS guide](docs/prerequisites/README.md#macos) lists them.
@@ -54,7 +55,7 @@ The steps in short:
    make
    ```
    The image lands in `images/`, and `images/latest.image` points to the newest one.
-   For FRITZ!OS 8.25 keep "Sign image" enabled and keep `~/.freetz-signature/` and its password, otherwise AVM's web interface will not accept later updates.
+   For FRITZ!OS 8.26 keep "Sign image" enabled and keep `~/.freetz-signature/` and its password, otherwise AVM's web interface will not accept later updates.
    Before the first build, replace the default signing password `freetz` with your own under "Firmware packaging (fwmod) options" (visible at "Level of user competence" "Expert"), since anyone with the key and its password can build images the box accepts.
    Keep `~/.freetz-signature/` private and back it up outside shared or cloud-synced folders.
 5. Install it on the box.
@@ -63,11 +64,12 @@ The steps in short:
    make tools-push_firmware
    tools/push_firmware images/latest.image
    ```
-   See [FRITZ!Box 7530 with FRITZ!OS 8.25 from the Mac](docs/prerequisites/README.md#fritzbox-7530-mit-fritzos-825-vom-mac-aus) (German) for the network settings, the power cycle and what to do if something goes wrong.
+   See [FRITZ!Box 7530 with FRITZ!OS 8.26 from the Mac](docs/prerequisites/README.md#fritzbox-7530-mit-fritzos-826-vom-mac-aus) (German) for the network settings, the power cycle and what to do if something goes wrong.
 6. Change both default passwords now, before anything else.
-   The Freetz web interface at [port 81](http://fritz.box:81/) of the box accepts `admin`/`freetz`, and the shell (console and SSH) accepts `root`/`freetz`.
-   Both are public, and any device in the home network could use them to take over the box through the shell in the web interface.
-   In the web interface, change the `admin` password under "Freetz" > "Weboberfläche" > "Passwort".
+   The Freetz web interface at [port 81](http://fritz.box:81/) of the box asks only for a password, without a user name.
+   Its default is the AVM device password printed on the label of the 7530; on boxes without a device password it is `freetz`, and the web interface then asks for a new password right after login.
+   The shell (console and SSH) accepts `root`/`freetz`, which is public, so any device in the home network could use it to take over the box.
+   Log in to the web interface with the device password and change it under "Freetz" > "Weboberfläche" > "Passwort".
    Then enter this under "System" > "Rudi-Shell", with a second password of your own instead of `NewPassword`, and click "Skript ausführen":
    ```
    (echo 'NewPassword'; sleep 1; echo 'NewPassword') | passwd
