@@ -259,11 +259,12 @@ Unter Arch wurde das Metapackage [freetz-ng-tools](https://aur.archlinux.org/pac
 
 ### macOS
 Freetz-NG lässt sich auch nativ unter macOS bauen, ohne VM oder Container.
-Getestet wurde bisher nur macOS 26 auf Intel (x86_64) mit Homebrew unter `/usr/local`.
-Gebaut wurde dabei ein Image für die FRITZ!Box 7530 mit dem früheren FRITZ!OS 8.25.
-Freetz-NG baut für die 7530 inzwischen FRITZ!OS 8.26, damit ist ein unter macOS gebautes Image noch nicht geprüft.
+Getestet wurde macOS 27 auf Apple Silicon (arm64, ohne Rosetta) mit Homebrew unter `/opt/homebrew`.
+Dort wurden die Host-Tools, beide Toolchains und ein Image für die FRITZ!Box 7530 mit FRITZ!OS 8.26 nativ gebaut.
+Das Image wurde in einer Simulation der 7530 geprüft (Werbefilter, neue Anmeldung, CSRF-Schutz), die Installation mit `push_firmware` aber noch nicht.
+Früher getestet wurde macOS 26 auf Intel (x86_64) mit Homebrew unter `/usr/local`, mit einem Image für die 7530 mit FRITZ!OS 8.25.
 Die getesteten Toolchains sind gcc 8.4 mit binutils 2.31.1 für den Kernel und gcc 13.4 mit binutils 2.43.1 und uClibc-ng 1.0.59 für das Ziel.
-Andere FRITZ!Boxen, andere Toolchains und Macs mit Apple Silicon sind ungetestet, die bekannten Lücken stehen unter "Einschränkungen".
+Andere FRITZ!Boxen und andere Toolchains sind ungetestet, die bekannten Lücken stehen unter "Einschränkungen".
 Da die vorkompilierten Toolchains und Host-Tools Linux-Programme sind, werden diese unter macOS immer selbst gebaut.
 Der erste Build dauert deshalb deutlich länger als unter Linux.
 
@@ -325,7 +326,8 @@ Dafür wird die `bash` von Homebrew benötigt, `tools/prerequisites` prüft, ob 
 Die Alternative `pseudo` wird unter macOS nicht unterstützt.
 Die Anpassung von gcc an die libc++ von clang gibt es nur für gcc 8.3, 8.4, 9.3 und 9.4.
 Außer gcc 8.4 und 13.4 ist keine gcc-Version unter macOS getestet.
-Auf Apple Silicon wird Homebrew unter `/opt/homebrew` gefunden, der Build selbst ist dort aber ungetestet und ältere gcc-Versionen kennen macOS auf arm64 nicht als Host.
+Auf Apple Silicon wird Homebrew unter `/opt/homebrew` gefunden.
+gcc vor Version 13 kennt macOS auf arm64 nicht als Host, für gcc 8.4 ist diese Unterstützung zurückportiert.
 
   - Locales:<br>
 Die separate uClibc-ng übernimmt beim Bauen nicht die Locale-Daten des Systems, sondern kopiert mitgelieferte, vorab erzeugte Tabellen.
@@ -336,7 +338,8 @@ Schritt für Schritt vom Auswählen der Funktionen bis zur installierten Firmwar
 Geprüft wurde dies mit dem früheren FRITZ!OS 8.25 auf einem Intel-Mac mit macOS 26, aber ohne echte FRITZ!Box.
 `push_firmware` lief gegen eine Simulation des Bootloaders und schickte dabei die gleichen Befehle und Daten wie unter Linux.
 Die Signaturen wurden mit dem Prüfcode von FRITZ!OS 8.25 selbst geprüft.
-Mit FRITZ!OS 8.26 ist das noch nicht geprüft.
+Mit FRITZ!OS 8.26 wurde das Image auf einem Mac mit Apple Silicon (macOS 27) gebaut, signiert und in einer Simulation der 7530 geprüft (Werbefilter, neue Anmeldung, CSRF-Schutz).
+`push_firmware` und die Signaturprüfung von FRITZ!OS 8.26 selbst sind damit noch nicht geprüft.
 Was sich nur an einer echten Box zeigen kann, steht unter "Nicht an einer echten Box getestet".
 
   - Funktionen auswählen:<br>
