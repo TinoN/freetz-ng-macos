@@ -1453,7 +1453,9 @@ if [ "$DO_MOD" -gt 0 ]; then
 			  "$MODULES_DIR/modules.builtin" \
 			  "$MODULES_DIR/modules.builtin.modinfo" \
 			  "$MODULES_DIR/modules.order"
-			LANG=C depmod -e -b "$FILESYSTEM_MOD_DIR" \
+			LANG=C depmod -e \
+			  -C /dev/null \
+			  -b "$FILESYSTEM_MOD_DIR" \
 			  -F "${KERNEL_REP_DIR}/System-${KERNEL_ID}.map" \
 			  $FREETZ_KERNEL_VERSION \
 			  2>&1 | tee "$DEPMOD_TEMP" | sed "s@ ${ABS_BASE_DIR}/@ @g"
@@ -1474,7 +1476,9 @@ if [ "$DO_MOD" -gt 0 ]; then
 		# symvers
 		if [ "$FREETZ_REPLACE_KERNEL" == "y" ] && [ "$FREETZ_AVM_HAS_MODVERSIONS_BUILTIN" == "y" ]; then
 			DEPMOD_SYMVERS="${BASE_DIR}/${SOURCE_SUBDIR}/kernel/ref-${KERNEL_ID}/linux-${FREETZ_KERNEL_VERSION_MAJOR}/Module.symvers"
-			LANG=C depmod -e -b "$FILESYSTEM_MOD_DIR" \
+			LANG=C depmod -e \
+			  -C /dev/null \
+			  -b "$FILESYSTEM_MOD_DIR" \
 			  -E "${DEPMOD_SYMVERS}" \
 			  $FREETZ_KERNEL_VERSION \
 			  2>&1 | tee "$DEPMOD_TEMP" | sed "s@ ${ABS_BASE_DIR}/@ @g"
@@ -1584,15 +1588,17 @@ if [ "$DO_MOD" -gt 0 ]; then
 		sed -i -e "s/sec_level=1/sec_level=$FREETZ_SECURITY_LEVEL/g" ${FILESYSTEM_MOD_DIR}/usr/lib/libmodcgi.sh
 
 		# external
-		[ ! "$EXTERNAL_ENABLED" != "y" ] && echo1 "integrated external"
+		[ "$EXTERNAL_ENABLED" == "y" ] && echo1 "integrated external"
 		# FREETZMOUNT
-		[ ! "$FREETZ_PATCH_FREETZMOUNT" != "y" ] && echo1 "integrated FREETZMOUNT"
-		# Box-Info
-		[ "$FREETZ_REMOVE_BOX_INFO" != "y" ] && echo1 "integrated Box-Info"
+		[ "$FREETZ_PATCH_FREETZMOUNT" == "y" ] && echo1 "integrated FREETZMOUNT"
+		# AVM-Info
+		[ "$FREETZ_ADD_AVM_INFO" == "y" ] && echo1 "integrated AVM-Info"
+		# Mod-Info
+		[ "$FREETZ_ADD_MOD_INFO" == "y" ] && echo1 "integrated Mod-Info"
 		# Flash-Info
-		[ "$FREETZ_REMOVE_FLASH_INFO" != "y" ] && echo1 "integrated Flash-Info"
-		# FREETZ-Info
-		[ "$FREETZ_REMOVE_FREETZ_INFO" != "y" ] && echo1 "integrated FREETZ-Info"
+		[ "$FREETZ_ADD_FLASH_INFO" == "y" ] && echo1 "integrated Flash-Info"
+		# Rudi-Shell
+		[ "$FREETZ_ADD_RUDI" == "y" ] && echo1 "integrated Rudi-Shell"
 
 		# .config
 		if [ "$FREETZ_DOT_CONFIG_DONOTADD" == "y" ]; then
@@ -2282,7 +2288,7 @@ if [ "$DO_PACK" -gt 0 ]; then
 			echo1 "fitimg file size: $(byte_to_mb $FITIMAGE_SIZE)"
 		else
 			FITIMAGE_LIMIT="$(( $FREETZ_AVM_HAS_FIT_IMG_SIZE *1024*1024 ))"
-			[ "$FITIMAGE_LIMIT" -eq 0 ] && error 1 "maximum fit size is invalid"
+			[ "$FITIMAGE_LIMIT" -eq 0 ] && FITIMAGE_LIMIT="$(( 999 *1024*1024 ))" && warn "maximum fit size is invalid"
 			let FITIMAGE_DIFF="FITIMAGE_SIZE-FITIMAGE_LIMIT"
 			echo1 "fitimg file size: $(byte_to_mb $FITIMAGE_SIZE), max $(byte_to_mb $FITIMAGE_LIMIT), free $(byte_to_mb $((-FITIMAGE_DIFF))) ($((-FITIMAGE_DIFF)) bytes)"
 			if [ "$FITIMAGE_SIZE" -gt "$FITIMAGE_LIMIT" ]; then
@@ -2332,7 +2338,7 @@ if [ "$DO_PACK" -gt 0 ]; then
 	# unmodified fit for fiber cpu
 	if [ -n "$FREETZ_AVM_HAS_AR7_LITE" ]; then
 		fit_src="${img_name%.*}.fit"
-		fit_dst="${AVM_FW_VERSION}-${AVM_FW_REVISION}.fit"
+		fit_dst="${AVM_FW_VERSION//./-}-${AVM_FW_REVISION}.fit"
 		ln -f "$FIRMWARE_DIR/var/tmp/fit-image" "$fit_src" 2>/dev/null || cp -p "$FIRMWARE_DIR/var/tmp/fit-image" "$fit_src"
 		hint "The fiber module needs an unmodified fit-image."
 		hint "Put '$fit_src'"
@@ -2340,6 +2346,15 @@ if [ "$DO_PACK" -gt 0 ]; then
 		hint "directory 'fit-image' with file name '$fit_dst'."
 		hint "Full path: '/var/media/ftp/fit-image/$fit_dst'"
 		hint "This should be done befor flashing this image!"
+	fi
+
+	#compat 2026/11 may be removed after publishing new release tag
+	if [ "$FREETZ_MENUCONFIG_NEWS261129" != "y" ]; then
+		hint "With new-login, the default password is 'freetz' on older devices."
+		hint "On newer devices with webgui_pass, use the AVM device password from the label."
+		hint ""
+		hint "If the Freetz web password was changed and forgotten, reset it using the instructions below."
+		hint "See https://freetz-ng.github.io/freetz-ng/make/mod/#passwort-zurucksetzen"
 	fi
 
 	# create the link images/latest.image to the just created .image

@@ -149,6 +149,11 @@ endif
 TARGET_CONFIGURE_PRE_CMDS:=
 TARGET_CONFIGURE_PRE_CMDS += $(RM) -r config.{cache,status} CMakeCache.txt builddir/;
 
+# Apple Silicon: config.sub of older packages does not know aarch64-apple-darwin, use the current ones of config-host
+ifeq ($(HOST_MACOS_ARM64),y)
+TARGET_CONFIGURE_PRE_CMDS += for d in $$$$(find . -name config.sub -exec dirname {} \;); do $(call PKG_UPDATE_CONFIGS__INT,$$$$d) done;
+endif
+
 # setup environment for configure
 TARGET_CONFIGURE_ENV:=
 TARGET_CONFIGURE_ENV += PATH=$(TARGET_PATH)

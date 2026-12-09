@@ -1,23 +1,26 @@
-$(call TOOLS_INIT, 34.2)
+$(call TOOLS_INIT, 34.3)
 $(PKG)_SOURCE:=$(pkg_short)-$($(PKG)_VERSION).tar.xz
-$(PKG)_HASH:=5a5d5073070cc7e0c7a7a3c6ec2a0e1780850c8b47b3e3892226b93ffcb9cb54
+$(PKG)_HASH:=985554de49c21a58abd68c6cda2251384e1e5bb08b3b14c7f02b51f4c90c2958
 $(PKG)_SITE:=@KERNEL/linux/utils/kernel/kmod
-### WEBSITE:=https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git/about/
-### MANPAGE:=https://man.archlinux.org/man/depmod.8
+### WEBSITE:=https://github.com/kmod-project/kmod
+### MANPAGE:=https://kmod-project.github.io/kmod/man/depmod.8.html
 ### CHANGES:=https://github.com/kmod-project/kmod/blob/master/NEWS
-### CVSREPO:=https://github.com/kmod-project/kmod
-### STEWARD:=X
+### CVSREPO:=https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git
+### STEWARD:=fda77
 
-# depmod is used from the host, this is only needed on macOS
 $(PKG)_BINARY:=$($(PKG)_DIR)/tools/kmod
 $(PKG)_TARGET_BINARY:=$(TOOLS_DIR)/depmod
 
 $(PKG)_CONFIGURE_ENV += $(if $(HOST_MACOS_INCLUDE_DIR),CPPFLAGS="-I$(HOST_MACOS_INCLUDE_DIR)")
 
+$(PKG)_CONFIGURE_DEFOPTS := n
+$(PKG)_CONFIGURE_OPTIONS += --disable-maintainer-mode
 $(PKG)_CONFIGURE_OPTIONS += --disable-manpages
+$(PKG)_CONFIGURE_OPTIONS += --disable-gtk-doc
+$(PKG)_CONFIGURE_OPTIONS += --with-module-directory=/lib/modules
+$(PKG)_CONFIGURE_OPTIONS += --without-zlib
 $(PKG)_CONFIGURE_OPTIONS += --without-xz
 $(PKG)_CONFIGURE_OPTIONS += --without-zstd
-$(PKG)_CONFIGURE_OPTIONS += --without-zlib
 $(PKG)_CONFIGURE_OPTIONS += --without-openssl
 
 
@@ -25,7 +28,6 @@ $(TOOLS_SOURCE_DOWNLOAD)
 $(TOOLS_UNPACKED)
 $(TOOLS_CONFIGURED_CONFIGURE)
 
-# only the multicall binary, the shared libkmod uses a linker script for GNU ld
 $($(PKG)_BINARY): $($(PKG)_DIR)/.configured
 	$(TOOLS_SUBMAKE) -C $(KMOD_HOST_DIR) tools/kmod
 

@@ -56,6 +56,11 @@ aarch64
 sudo dnf -y update && sudo systemctl daemon-reload
 ```
 
+  - Fedora 45 64-Bit:
+```
+sudo dnf -y install %%Fedora-45%%
+```
+
   - Fedora 42/43/44 64-Bit:
 ```
 sudo dnf -y install %%Fedora-42%%
@@ -254,10 +259,12 @@ Unter Arch wurde das Metapackage [freetz-ng-tools](https://aur.archlinux.org/pac
 
 ### macOS
 Freetz-NG lässt sich auch nativ unter macOS bauen, ohne VM oder Container.
-Getestet wurde bisher nur macOS 26 auf Intel (x86_64) mit Homebrew unter `/usr/local`.
-Gebaut wurde dabei ein Image für die FRITZ!Box 7530 mit FRITZ!OS 8.25.
+Getestet wurde macOS 27 auf Apple Silicon (arm64, ohne Rosetta) mit Homebrew unter `/opt/homebrew`.
+Dort wurden die Host-Tools, beide Toolchains und ein Image für die FRITZ!Box 7530 mit FRITZ!OS 8.26 nativ gebaut.
+Das Image wurde in einer Simulation der 7530 geprüft (Werbefilter, neue Anmeldung, CSRF-Schutz), die Installation mit `push_firmware` aber noch nicht.
+Früher getestet wurde macOS 26 auf Intel (x86_64) mit Homebrew unter `/usr/local`, mit einem Image für die 7530 mit FRITZ!OS 8.25.
 Die getesteten Toolchains sind gcc 8.4 mit binutils 2.31.1 für den Kernel und gcc 13.4 mit binutils 2.43.1 und uClibc-ng 1.0.59 für das Ziel.
-Andere FRITZ!Boxen, andere Toolchains und Macs mit Apple Silicon sind ungetestet, die bekannten Lücken stehen unter "Einschränkungen".
+Andere FRITZ!Boxen und andere Toolchains sind ungetestet, die bekannten Lücken stehen unter "Einschränkungen".
 Da die vorkompilierten Toolchains und Host-Tools Linux-Programme sind, werden diese unter macOS immer selbst gebaut.
 Der erste Build dauert deshalb deutlich länger als unter Linux.
 
@@ -319,17 +326,20 @@ Dafür wird die `bash` von Homebrew benötigt, `tools/prerequisites` prüft, ob 
 Die Alternative `pseudo` wird unter macOS nicht unterstützt.
 Die Anpassung von gcc an die libc++ von clang gibt es nur für gcc 8.3, 8.4, 9.3 und 9.4.
 Außer gcc 8.4 und 13.4 ist keine gcc-Version unter macOS getestet.
-Auf Apple Silicon wird Homebrew unter `/opt/homebrew` gefunden, der Build selbst ist dort aber ungetestet und ältere gcc-Versionen kennen macOS auf arm64 nicht als Host.
+Auf Apple Silicon wird Homebrew unter `/opt/homebrew` gefunden.
+gcc vor Version 13 kennt macOS auf arm64 nicht als Host, für gcc 8.4 ist diese Unterstützung zurückportiert.
 
   - Locales:<br>
 Die separate uClibc-ng übernimmt beim Bauen nicht die Locale-Daten des Systems, sondern kopiert mitgelieferte, vorab erzeugte Tabellen.
 Ein unter macOS gebautes Image enthält deshalb die gleichen Locale-Daten wie eines von einem Linux-Host, siehe `make/toolchain/target/uclibc/glibc-locale/README.md`.
 
-#### FRITZ!Box 7530 mit FRITZ!OS 8.25 vom Mac aus
-Schritt für Schritt vom Auswählen der Funktionen bis zur installierten Firmware auf einer FRITZ!Box 7530 (nicht der 7530 AX) mit FRITZ!OS 8.25.
-Geprüft wurde dies auf einem Intel-Mac mit macOS 26, aber ohne echte FRITZ!Box.
+#### FRITZ!Box 7530 mit FRITZ!OS 8.26 vom Mac aus
+Schritt für Schritt vom Auswählen der Funktionen bis zur installierten Firmware auf einer FRITZ!Box 7530 (nicht der 7530 AX) mit FRITZ!OS 8.26.
+Geprüft wurde dies mit dem früheren FRITZ!OS 8.25 auf einem Intel-Mac mit macOS 26, aber ohne echte FRITZ!Box.
 `push_firmware` lief gegen eine Simulation des Bootloaders und schickte dabei die gleichen Befehle und Daten wie unter Linux.
 Die Signaturen wurden mit dem Prüfcode von FRITZ!OS 8.25 selbst geprüft.
+Mit FRITZ!OS 8.26 wurde das Image auf einem Mac mit Apple Silicon (macOS 27) gebaut, signiert und in einer Simulation der 7530 geprüft (Werbefilter, neue Anmeldung, CSRF-Schutz).
+`push_firmware` und die Signaturprüfung von FRITZ!OS 8.26 selbst sind damit noch nicht geprüft.
 Was sich nur an einer echten Box zeigen kann, steht unter "Nicht an einer echten Box getestet".
 
   - Funktionen auswählen:<br>
@@ -348,7 +358,7 @@ Dieses Verzeichnis und das Passwort aufheben, die Box nimmt später über die Ob
 `~/.freetz-signature/` niemandem geben und die Sicherung davon nicht in geteilte oder mit einer Cloud abgeglichene Ordner (z.B. iCloud Drive, Dropbox) legen, sondern z.B. auf einen eigenen USB-Stick.
 
   - Erstinstallation über den Bootloader:<br>
-FRITZ!OS 8.25 nimmt über die Oberfläche von AVM nur von AVM signierte Images an, die erste Installation geht deshalb über den Bootloader (EVA).
+FRITZ!OS 8.26 nimmt über die Oberfläche von AVM nur von AVM signierte Images an, die erste Installation geht deshalb über den Bootloader (EVA).
 Für die 7530 lädt `push_firmware` das Image in den Arbeitsspeicher ("ram-boot"), die Box startet es von dort und schreibt es selbst in den Flash.
 Die Programme dafür (ftp, dos2unix, tichksum) baut Freetz-NG als Host-Tools:
 ```
@@ -367,11 +377,13 @@ Die Box startet das Image aus dem Arbeitsspeicher, schreibt es in den Flash und 
 Danach ist die Oberfläche von Freetz auf Port 81 der Box erreichbar, z.B. unter `http://fritz.box:81`.
 
   - Sofort beide Passwörter ändern:<br>
-Die Oberfläche von Freetz nimmt nach der Installation den Benutzer `admin` mit dem Passwort `freetz` an, die Shell der Box (Konsole und SSH) den Benutzer `root` mit dem Passwort `freetz`.
-Beide stehen öffentlich in den Quellen von Freetz.
-Jedes Gerät im Heimnetz könnte sich damit anmelden und über die Shell in der Oberfläche die ganze Box steuern.
+Die Oberfläche von Freetz fragt bei der Anmeldung nur nach einem Passwort, einen Benutzernamen gibt es dort nicht.
+Voreingestellt ist das AVM-Gerätekennwort vom Typenschild der 7530.
+Auf Boxen ohne Gerätekennwort ist es `freetz`, dann verlangt die Oberfläche gleich nach der Anmeldung ein neues Passwort.
+Die Shell der Box (Konsole und SSH) nimmt den Benutzer `root` mit dem Passwort `freetz` an, das öffentlich in den Quellen von Freetz steht.
+Das Gerätekennwort kann jeder ablesen, der die Box in der Hand hat, und mit `root` und `freetz` könnte sich jedes Gerät im Heimnetz an der Shell anmelden und die ganze Box steuern.
 Deshalb vor allen anderen Schritten beide ändern, alle weiteren Schritte dieser Anleitung laufen dann mit den eigenen Passwörtern.
-Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen, mit `admin` und `freetz` anmelden, im Menü "Freetz" > "Weboberfläche" bei "Passwort" auf "ändern" klicken und ein eigenes Passwort setzen.
+Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen, mit dem Gerätekennwort anmelden, im Menü "Freetz" > "Weboberfläche" bei "Passwort" auf "ändern" klicken und ein eigenes Passwort setzen.
 Dann im Menü "System" > "Rudi-Shell" diese Befehle eintragen, mit einem zweiten eigenen Passwort statt `NeuesPasswort`, und "Skript ausführen" klicken:
 ```
 (echo 'NeuesPasswort'; sleep 1; echo 'NeuesPasswort') | passwd
@@ -384,12 +396,16 @@ Das setzt das Passwort von `root` und speichert es im Flash der Box, sodass es a
 Über die Oberfläche von AVM unter "System > Update > FRITZ!OS-Datei", sie nimmt jedes Freetz-Image an, das mit dem Schlüssel aus `~/.freetz-signature/` signiert ist.
 Oder über die Oberfläche von Freetz unter "System > Firmware-Update", sie prüft keine Signatur.
 Oder wieder mit `tools/push_firmware` wie bei der Erstinstallation.
+Nach dem Update von einem älteren Freetz-Image (vor dieser Version) fragt die Oberfläche von Freetz nur noch nach einem Passwort, ohne Benutzernamen.
+Das bisherige Passwort des Benutzers `admin` gilt dann nicht mehr, die Anmeldung geht mit dem AVM-Gerätekennwort vom Typenschild der 7530.
+Danach im Menü "Freetz" > "Weboberfläche" bei "Passwort" auf "ändern" klicken und wieder ein eigenes Passwort setzen.
+Oder auf derselben Seite im Abschnitt "Authentifizierung" bei "Anmeldeverfahren" "Alter Login: HTTP Basic Auth" wählen und "Übernehmen" klicken, dann gilt wieder der bisherige Benutzer mit seinem Passwort.
 
   - Wenn etwas schiefgeht:<br>
 Das Recovery-Programm von AVM für die 7530 stellt das originale FRITZ!OS wieder her, es läuft nur unter Windows.
 Vom Mac aus lässt sich das originale Image von AVM ebenfalls mit `push_firmware` installieren, es ist wie das von Freetz ein ram-boot-Image:
 ```
-tools/push_firmware dl/fw/FRITZ.Box_7530-08.25.image
+tools/push_firmware dl/fw/FRITZ.Box_7530-08.26.image
 ```
 `tools/recover-eva` (`make recover`) ist nur für alte Boxen mit NOR-Flash und lehnt die 7530 ab.
 
@@ -399,10 +415,11 @@ Dass die Box das Image aus dem Arbeitsspeicher startet und in den Flash schreibt
 Die Uploads über die Oberflächen von AVM und Freetz und das Recovery-Programm von AVM.
 
 #### Werbefilter für das ganze Heimnetz auf der 7530
-Damit filtert die FRITZ!Box 7530 mit FRITZ!OS 8.25 selbst Werbung und Tracking für alle Geräte im Heimnetz, auf den Geräten muss nichts eingerichtet werden.
+Damit filtert die FRITZ!Box 7530 mit FRITZ!OS 8.26 selbst Werbung und Tracking für alle Geräte im Heimnetz, auf den Geräten muss nichts eingerichtet werden.
 Den DNS-Filter aus dem FRITZ!Lab von AVM gibt es für die 7530 nicht, Freetz-NG bringt dafür die Pakete Dnsmasq (DNS-Server) und Addhole (lädt Sperrlisten für Dnsmasq) mit.
 Fragt ein Gerät nach dem Namen eines Werbe- oder Tracking-Servers, antwortet die Box mit `0.0.0.0` (IPv6: `::`) und die Werbung wird nicht geladen.
-Geprüft wurde dies mit einem auf dem Mac gebauten Image in einer Simulation der 7530, in der AVMs eigene Dienste `multid` und `avmipcd` aus FRITZ!OS 8.25 liefen, aber nicht an einer echten Box.
+Geprüft wurde dies mit einem auf dem Mac gebauten Image in einer Simulation der 7530, in der AVMs eigene Dienste `multid` und `avmipcd` aus dem früheren FRITZ!OS 8.25 liefen, aber nicht an einer echten Box.
+Mit FRITZ!OS 8.26 ist der Filter noch nicht geprüft.
 Was sich nur an einer echten Box zeigen kann, steht unter "Werbefilter: nicht an einer echten Box getestet".
 
   - So arbeitet der Filter:<br>
@@ -435,7 +452,7 @@ Das Dateisystem des Images wird damit 35,6 MB groß, 44 MB sind möglich.
 
   - Dnsmasq einstellen:<br>
 Mit "Preset ad filter (7530 guide)" ist alles in diesem Abschnitt schon eingestellt, dann weiter bei "Neu starten und Listen laden".
-Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen (Benutzer `admin` mit dem eigenen Passwort aus "Sofort beide Passwörter ändern") und im Menü rechts "Dnsmasq" wählen.
+Die Oberfläche von Freetz unter `http://192.168.178.1:81` öffnen (mit dem eigenen Passwort aus "Sofort beide Passwörter ändern") und im Menü rechts "Dnsmasq" wählen.
 Bei "Starttyp" "Automatisch" wählen und "vor multid starten" eingeschaltet lassen.
 Unter "Allgemeine Optionen" bei "Optionen" `--local-service --rebind-domain-ok=/fritz.box/fritz.nas/myfritz.box/fritzbox.internal/fritzbox.home.arpa/wpad.box/` eintragen.
 Unter "DNS Server" "Reverse DNS-Anfragen für private IP-Adressen (RFC1918) nicht an andere DNS-Server (z.B. im VPN) weiterleiten." ausschalten.
@@ -536,7 +553,7 @@ Das ist unkritisch, solange dort nur eigene Geräte hängen, sonst die Box so oh
 Regeln von AVM für DNS, die nur für das Gastnetz oder für Geräte mit einem bestimmten Zugangsprofil (Kindersicherung) gelten, greifen daher möglicherweise nicht mehr, das wurde nicht geprüft.
 
   - Werbefilter: nicht an einer echten Box getestet:<br>
-Die Simulation lief mit AVMs eigenen Programmen aus FRITZ!OS 8.25 unter qemu, aber ohne DSL, WLAN und Telefonie.
+Die Simulation lief mit AVMs eigenen Programmen aus dem früheren FRITZ!OS 8.25 unter qemu, aber ohne DSL, WLAN und Telefonie.
 `multid` bekam seine DNS-Server dort aus "Andere DNSv4-Server verwenden" (Quad9), nicht vom Anbieter, DNS over TLS wurde nicht geprüft.
 Nicht geprüft sind das Gastnetz, die Anmeldung der Telefonie, die Reihenfolge, in der AVMs Supervisor auf der echten Box startet, und der Speicherverbrauch auf der Box selbst.
 

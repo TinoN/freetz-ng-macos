@@ -33,6 +33,7 @@ apply_changes() {
 			start_stop $startORstop websrv "$OLDSTATUS_websrv"
 			;;
 		mod)
+			start_stop $startORstop rudi "$OLDSTATUS_rudi"
 			start_stop $startORstop swap "$OLDSTATUS_swap"
 			# external
 			if [ -x /mod/etc/init.d/rc.external ]; then
@@ -108,7 +109,7 @@ echo -n "<pre class='log.small'>"
 exec 2>&1
 
 back="mod status"
-unset OLDSTATUS_telnetd OLDSTATUS_multid OLDSTATUS_rextd OLDSTATUS_websrv OLDSTATUS_swap OLDSTATUS_external RELOAD_external OLDSTATUS_webcfg
+unset OLDSTATUS_telnetd OLDSTATUS_multid OLDSTATUS_rextd OLDSTATUS_websrv OLDSTATUS_swap OLDSTATUS_external RELOAD_external OLDSTATUS_webcfg OLDSTATUS_rudi
 
 if $default; then
 	hook=def
@@ -117,6 +118,7 @@ else
 fi
 
 # default functions for $package.save
+pkg_modcgi() { modcgi "$@"; }
 #apply
 pkg_pre_save() { :; }
 pkg_apply_save() { :; }
@@ -149,6 +151,7 @@ if [ -r "/mod/etc/default.$package/$package.cfg" ]; then
 			OLDSTATUS_swap=$(rc_status swap)
 			OLDSTATUS_external=$(rc_status external)
 			OLDSTATUS_webcfg=$(rc_status webcfg)
+			OLDSTATUS_rudi=$(rc_status rudi)
 			;;
 		*)
 			back="cgi $package"
@@ -163,7 +166,7 @@ if [ -r "/mod/etc/default.$package/$package.cfg" ]; then
 			vars="${vars:+$vars:}${var#$prefix}"
 		done
 
-		settings=$(modcgi "$vars" "$package")
+		settings=$(pkg_modcgi "$vars" "$package")
 	fi
 fi
 
@@ -174,10 +177,15 @@ if [ -r "/mod/etc/default.$package/$package.cfg" ]; then
 	echo
 	if ! $default; then
 		echo -n 'Saving settings ... '
+		if [ "$package" == "mod" ]; then
+			timeout_setting="$(echo "$settings" | sed -n '/^MOD_HTTPD_TIMEOUT=/p')"
+			[ -n "$timeout_setting" ] && [ "$timeout_setting" != "MOD_HTTPD_TIMEOUT='$MOD_HTTPD_TIMEOUT'" ] && mod-sessions clean # dont extend expired sessions
+		fi
 		echo "$settings" | modconf set "$package" -
 		echo 'done.'
 		echo -n "Saving $package.cfg ... "
 		modconf save "$package"
+		[ "$package" == "mod" ] && [ "$MOD_HTTPD_TIMEOUT" != "$(modconf value MOD_HTTPD_TIMEOUT mod)" ] && mod-sessions clean # apply shorter timeout to sessions
 		echo 'done.'
 	else
 		echo -n 'Restoring defaults ... '
