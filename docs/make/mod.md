@@ -13,9 +13,12 @@ external und das Freetz-Webinterface konfiguriert werden.<br>
 Um auf das Freetz-Webinterface via HTTPS zugreifen ist ein zusätzliches Package nötig, zB [Stunnel](stunnel).<br>
 In der Standardkonfiguration von Stunnel kann Freetz auf Port :4433 erreicht werden
 und dafür wird das Zertifikat von FritzOS mitgenutzt.<br>
+Für die Sitzungsverwaltung von `new-login` sollte für Stunnel im menuconfig die Option `always send X-Forwarded-For header` aktiviert bleiben (default)
+damit die Sitzungsverwaltung die Client-IP erhält und nicht die IP des Stunnel-Proxys (127.0.0.1).<br>
 
 ##### Passwort zurücksetzen
-Falls das Passwort vergessen wurde, kann es so über Telnet/SSH wieder auf 'freetz' zurückgesetzt werden:<br>
+Falls das Passwort vergessen wurde, kann es so über Telnet/SSH wieder auf 'freetz' zurückgesetzt werden.<br>
+Bei neueren Geräten mit `webgui_pass` nutzt `new-login` das AVM-Gerätepasswort (welches sich auf dem Label am Boden des Gerätes befindet) als Standardpasswort.<br>
 
   - old-login: Basic-Auth<br>
     `modconf set mod MOD_HTTPD_PASSWD="$(mkpasswd -m md5 "freetz" freetzng)"`<br>
@@ -28,6 +31,23 @@ Falls das Passwort vergessen wurde, kann es so über Telnet/SSH wieder auf 'free
     `echo -n "freetz" | md5sum | sed 's/ .*//' > /tmp/flash/mod/webmd5`<br>
     `echo '465d0ff27bb239292778dc3a0c2f28d9' > /tmp/flash/mod/webmd5`<br>
     `modsave flash` (optional)<br>
+
+##### Standardloginverfahren ändern
+Falls man keinen Zugriff auf das Webif hat kann man es so dauerhaft via Telnet/SSH ändern.
+
+  - Um von new-login nach old-login zu wechseln:<br>
+    `modconf set mod MOD_HTTPD_NEWLOGIN=no`<br>
+    `modsave`<br>
+    `rc.webcfg restart`<br>
+
+  - Um von old-login nach new-login zu wechseln:<br>
+    `modconf set mod MOD_HTTPD_NEWLOGIN=yes`<br>
+    `modsave`<br>
+    `rc.webcfg restart`<br>
+
+##### Session an Anmelde-IP binden
+Wenn die Client IPv6 mit Privacy Extension verwendet kann es zu unerwünschem Ausloggen kommen. Dies kann durch Deaktivieren dieser Option oder der Privacy Extension verhindert werden.<br>
+Falls ein (HTTPS-)Proxy verwendet wird sollte dieser unter "IP von vertrauenswürdigem Proxy" eingetragen werden wodurch von diesem `X-Forwarded-For header` ausgewertet wird.<br>
 
 ### swap
 
@@ -77,14 +97,10 @@ Das Skript *get_ip* ermittelt die öffentliche IP, was an verschiedenen
 Stellen in Freetz und dessen Packages benötigt wird.
 
 Hier kann das standardmäßige Verhalten von *get_ip* an die lokalen
-Gegebenheiten angepasst werden. So funktioniert bei einer FritzBox, die
-das Internet "mitbenutzt" (IP-Client) oder UMTS verwendet, nur die
-`--extquery` Methode, da die Box keine öffentliche IP erhält (NAT). Die
-Standardeinstellung `--all` deckt diesen Fall jedoch ab, weil sie
+Gegebenheiten angepasst werden.
+Die Standardeinstellung `--all` deckt alle Fälle ab, weil sie
 nacheinander mehrere Methoden durchprobiert, bis die externe IP
-ermittelt wurde. Wer ca. 0,4 s pro Abfrage (also 90%) sparen möchte,
-kann hier in diesem Fall aber die Methode von `-all` auf `--extquery`
-ändern.
+ermittelt wurde.
 
 ### Konfigurationsdateien
 

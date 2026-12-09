@@ -165,12 +165,12 @@ Currently supported devices and firmwares
     - 272.08.25 rev133860 {ALL} [Smart24 P2 NL1]
     - 272.08.51 rev138199 {ALL} [MyFRITZOS P1]
 
-  * __Fritz!Box 5630 (UNTESTED)__
+  * __Fritz!Box 5630__
     - 302.08.50 rev137059 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 5630 XGS (UNTESTED)__
     - 309.08.40 rev135925 {ALL} [MyFRITZOS P1] (Inhaus)
 
-  * __Fritz!Box 5690 (UNTESTED)__
+  * __Fritz!Box 5690__
     - 298.08.04 rev119423 {ALL} [Smart24 P1 FCS]
     - 298.08.25 rev134002 {ALL} [Smart24 P2 NL1]
     - 298.08.51 rev138198 {ALL} [MyFRITZOS P1]
@@ -216,7 +216,7 @@ Currently supported devices and firmwares
     - 161.07.29 rev92035 {GER} [PSQ19P2NL4]
     - 161.07.57 rev107841 {GER} [MOVE21NL1]
     - 161.08.03 rev118553 {GER} [Smart24 P1 NL1]
-    - 161.08.25 rev130623 {GER} [Smart24 P2 NL1]
+    - 161.08.26 rev138562 {GER} [Smart24 P2 NL1 WU25]
   * __Fritz!Box 6660 Cable__
     - 252.07.15 rev78740 {GER} [6660 FCS]
     - 252.07.29 rev92037 {GER} [PSQ19P2NL4]
@@ -262,6 +262,7 @@ Currently supported devices and firmwares
 
   * __Fritz!Box 6825 4G (UNTESTED)__
     - 306.08.25 rev134130 {ALL} [Smart24 P2 NL1]
+    - 306.08.51 rev138803 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 6835 5G (UNTESTED)__
     - 313.08.40 rev136299 {ALL} [MyFRITZOS P1] (Inhaus)
 
@@ -280,22 +281,28 @@ Currently supported devices and firmwares
     - 262.07.59 rev114651 {ALL} [MOVE21NL2]
     - 262.08.03 rev119186 {ALL} [Smart24 P1 NL1]
     - 262.08.25 rev134128 {ALL} [Smart24 P2 NL1]
+    - 262.08.51 rev138800 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 6850 4G (UNTESTED)__
     - 297.08.25 rev134129 {ALL} [Smart24 P2 NL1]
+    - 297.08.51 rev138802 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 6850 5G__
     - 258.07.30 rev94600 {ALL} [PSQ19P2NL4]
     - 258.07.59 rev114650 {ALL} [MOVE21NL2]
     - 258.08.03 rev119185 {ALL} [Smart24 P1 NL1]
     - 258.08.25 rev134451 {ALL} [Smart24 P2 NL1]
+    - 258.08.51 rev138799 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 6850 5G v2 (UNTESTED)__
     - 312.08.25 rev134687 {ALL} [Smart24 P2 NL1]
+    - 312.08.51 rev138804 {ALL} [MyFRITZOS P1]
 
   * __Fritz!Box 6860 5G (UNTESTED)__
     - 277.08.03 rev119187 {ALL} [Smart24 P1 FCS]
     - 277.08.25 rev134337 {ALL} [Smart24 P2 NL1]
+    - 277.08.51 rev138801 {ALL} [MyFRITZOS P1]
 
   * __Fritz!Box 6860 5G v2 (UNTESTED)__
     - 314.08.25 rev134683 {ALL} [Smart24 P2 NL1]
+    - 314.08.51 rev138805 {ALL} [MyFRITZOS P1]
 
   * __Fritz!Box 6890 LTE__
     - 162.06.87 rev59283 {ALL}
@@ -463,8 +470,7 @@ Currently supported devices and firmwares
     - 113.07.01 rev61484 {INT}
     - 113.07.12 rev70401 {INT} [MESH18 NL2]
     - 113.07.29 rev92201 {ALL} [PSQ19P2NL4]
-    - 113.07.62 rev127819 {ALL} [MOVE21 NL3 WU25]
-    - 113.07.62 rev138281 {ALL} [MOVE21 NL3 WU25] (Inhaus)
+    - 113.07.63 rev138844 {ALL} [MOVE21 NL3 WU25]
 
 ### Fritz!Box Fon WLAN (75xx)
 
@@ -483,13 +489,13 @@ Currently supported devices and firmwares
     - 175.07.29 rev92061 {ALL} [PSQ19P2NL4]
     - 175.07.59 rev113612 {ALL} [MOVE21NL2]
     - 175.08.02 rev118102 {ALL} [Smart24 P1 NL1]
-    - 175.08.25 rev132372 {ALL} [Smart24 P2 NL1]
+    - 175.08.26 rev139060 {ALL} [Smart24 P2 NL1 WU25]
     - Alien 7530 {GER}
   * __Fritz!Box Fon WLAN 7520 B (UNTESTED)__
     - 276.07.31 rev98652 {ALL} [PSQ19P2NL4]
     - 276.07.59 rev113613 {ALL} [MOVE21NL2]
     - 276.08.02 rev118103 {ALL} [Smart24 P1 NL1]
-    - 276.08.25 rev132374 {ALL} [Smart24 P2 NL1]
+    - 276.08.26 rev139061 {ALL} [Smart24 P2 NL1 WU25]
   * __Fritz!Box Fon WLAN 7530__
     - 164.07.02 rev62311 {GER}
     - 164.07.14 rev73183 {GER} [MESH18 NL4]
@@ -498,7 +504,7 @@ Currently supported devices and firmwares
     - 164.07.29 rev92062 {ALL} [PSQ19P2NL4]
     - 164.07.59 rev113249 {ALL} [MOVE21NL2]
     - 164.08.02 rev117978 {ALL} [Smart24 P1 NL1]
-    - 164.08.25 rev131719 {ALL} [Smart24 P2 NL1]
+    - 164.08.26 rev138690 {ALL} [Smart24 P2 NL1 WU25]
   * __Fritz!Box Fon WLAN 7530 AX__
     - 256.07.31 rev94779 {ALL} [PSQ19P2NL4]
     - 256.07.57 rev109901 {ALL} [MOVE21NL1]
@@ -565,6 +571,7 @@ Currently supported devices and firmwares
 
   * __Fritz!Box 7620 (UNTESTED)__
     - 310.08.26 rev134699 {ALL} [Smart24 P2 NL1]
+    - 310.08.51 rev138984 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 7630 (UNTESTED)__
     - 304.08.25 rev134148 {ALL} [Smart24 P2 NL1]
     - 304.08.51 rev137939 {ALL} [MyFRITZOS P1]
@@ -583,7 +590,7 @@ Currently supported devices and firmwares
     - 285.08.25 rev134025 {ALL} [Smart24 P2 NL1]
     - 285.08.51 rev138145 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 7695 <DSL/Fiber 7-90>__
-    - 316.08.51 rev137968 {ALL} [MyFRITZOS P1]
+    - 316.08.51 rev138754 {ALL} [MyFRITZOS P1]
 
 ### Fritz!Powerline
 
@@ -607,16 +614,19 @@ Currently supported devices and firmwares
   * __Fritz!Powerline 1240 AX__
     - 275.07.58 rev114298 {ALL} [MOVE21NL1]
     - 275.08.25 rev133713 {ALL} [Smart24 P2 NL1]
+    - 275.08.51 rev138721 {ALL} [MyFRITZOS P1]
   * __Fritz!Powerline 1260E__
     - 157.07.01 rev63181 {ALL}
     - 157.07.12 rev70670 {ALL} [MESH18 NL2]
     - 157.07.29 rev93269 {ALL} [PSQ19P2NL4]
     - 157.07.58 rev113255 {ALL} [MOVE21NL1]
     - 157.08.25 rev133711 {ALL} [Smart24 P2 NL1]
+    - 157.08.51 rev138811 {ALL} [MyFRITZOS P1]
   * __Fritz!Powerline 1260 v2 (UNTESTED)__
     - 249.07.29 rev93271 {ALL} [PSQ19P2NL4]
     - 249.07.58 rev113256 {ALL} [MOVE21NL1]
     - 249.08.25 rev133712 {ALL} [Smart24 P2 NL1]
+    - 249.08.51 rev138812 {ALL} [MyFRITZOS P1]
 
 ### Fritz!Repeater
 
@@ -652,9 +662,11 @@ Currently supported devices and firmwares
   * __FRITZ!Repeater 600 v1 (DEVELOPER)__
     - 168.07.58 rev111613 {ALL} [MOVE21NL1]
     - 168.08.25 rev130615 {ALL} [Smart24 P2 NL1]
+    - 168.08.51 rev138710 {ALL} [MyFRITZOS P1]
   * __FRITZ!Repeater 600 v2 (DEVELOPER)__
     - 263.07.58 rev111614 {ALL} [MOVE21NL1]
     - 263.08.25 rev130616 {ALL} [Smart24 P2 NL1]
+    - 263.08.51 rev138712 {ALL} [MyFRITZOS P1]
   * __Fritz!Repeater 1200__
     - 172.07.14 rev73941 {ALL} [MESH18 NL4]
     - 172.07.29 rev93267 {ALL} [PSQ19P2NL4]
@@ -712,7 +724,7 @@ Currently supported devices and firmwares
     - 265.07.63 rev116265 {ALL} [MOVE21NL1]
     - 265.08.02 rev119969 {ALL} [Smart24 P1 NL1]
     - 265.08.26 rev131168 {ALL} [Smart24 P2 NL1]
-    - 265.08.50 rev136031 {ALL} [MyFRITZOS P1]
+    - 265.08.55 rev138569 {ALL} [MyFRITZOS P1 NL1]
 
 ### T-Com derivatives
 
