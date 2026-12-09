@@ -393,6 +393,10 @@ Das setzt das Passwort von `root` und speichert es im Flash der Box, sodass es a
 Über die Oberfläche von AVM unter "System > Update > FRITZ!OS-Datei", sie nimmt jedes Freetz-Image an, das mit dem Schlüssel aus `~/.freetz-signature/` signiert ist.
 Oder über die Oberfläche von Freetz unter "System > Firmware-Update", sie prüft keine Signatur.
 Oder wieder mit `tools/push_firmware` wie bei der Erstinstallation.
+Nach dem Update von einem älteren Freetz-Image (vor dieser Version) fragt die Oberfläche von Freetz nur noch nach einem Passwort, ohne Benutzernamen.
+Das bisherige Passwort des Benutzers `admin` gilt dann nicht mehr, die Anmeldung geht mit dem AVM-Gerätekennwort vom Typenschild der 7530.
+Danach im Menü "Freetz" > "Weboberfläche" bei "Passwort" auf "ändern" klicken und wieder ein eigenes Passwort setzen.
+Oder auf derselben Seite im Abschnitt "Authentifizierung" bei "Anmeldeverfahren" "Alter Login: HTTP Basic Auth" wählen und "Übernehmen" klicken, dann gilt wieder der bisherige Benutzer mit seinem Passwort.
 
   - Wenn etwas schiefgeht:<br>
 Das Recovery-Programm von AVM für die 7530 stellt das originale FRITZ!OS wieder her, es läuft nur unter Windows.

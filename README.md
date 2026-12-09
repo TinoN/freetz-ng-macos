@@ -84,6 +84,9 @@ For the ad filter, follow [ad filter for the whole home network on the 7530](doc
 
   * To get the latest changes of this repository, run `git pull` and build again with `make`.
   * To update the box, upload the new image in AVM's web interface under "System > Update > FRITZ!OS-Datei" (it must be signed with the same key), in the Freetz web interface under "System > Firmware-Update", or run `tools/push_firmware` again.
+  * After updating a box from an older Freetz build, the Freetz web interface asks only for a password, without a user name.
+    The old `admin` password no longer works; log in with the AVM device password from the label of the 7530 and set your own password again under "Freetz" > "Weboberfläche" > "Passwort".
+    Alternatively, on the same page under "Authentifizierung" > "Anmeldeverfahren", choose "Alter Login: HTTP Basic Auth" to keep the old user and password.
 
 ## Upstream documentation
 
