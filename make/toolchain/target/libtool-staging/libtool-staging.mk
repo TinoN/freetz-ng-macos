@@ -36,7 +36,7 @@ $(LIBTOOL_STAGING_DIR)/.unpacked: $(DL_DIR)/$(LIBTOOL_STAGING_SOURCE) | $(TARGET
 libtool-staging-configured: $(LIBTOOL_STAGING_DIR)/.configured
 $(LIBTOOL_STAGING_DIR)/.configured: $(LIBTOOL_STAGING_DIR)/.unpacked | $(TARGET_CXX_CROSS_COMPILER_SYMLINK_TIMESTAMP)
 	@$(call _ECHO,configuring,$(LIBTOOL_STAGING_ECHO_TYPE),$(LIBTOOL_STAGING_ECHO_MAKE))
-	(cd $(LIBTOOL_STAGING_DIR); $(RM) config.cache; \
+	(cd $(LIBTOOL_STAGING_DIR); $(if $(HOST_MACOS_ARM64),for d in $$(find . -name config.sub -exec dirname {} \;); do $(call PKG_UPDATE_CONFIGS__INT,$$d) done;)$(RM) config.cache; \
 		CC=$(TARGET_CC) \
 		CXX=$(TARGET_CXX) \
 		CFLAGS="$(TARGET_CFLAGS)" \

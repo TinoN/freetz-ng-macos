@@ -27,6 +27,7 @@ HOST_ARCH:=$(shell $(HOSTCC) -dumpmachine | sed -e s'/-.*//' \
 ifeq ($(HOST_OS),Darwin)
 # Apple Silicon: clang names the CPU arm64, older config.sub scripts know only the GNU name aarch64
 GNU_HOST_NAME:=$(shell $(HOSTCC) -dumpmachine | sed 's/^arm64-/aarch64-/')
+HOST_MACOS_ARM64:=$(if $(filter aarch64-%,$(GNU_HOST_NAME)),y)
 else
 GNU_HOST_NAME:=$(HOST_ARCH)-pc-linux-gnu
 endif
