@@ -3,6 +3,8 @@ HOST_OS:=$(shell uname -s)
 ifeq ($(HOST_OS),Darwin)
 # replacements for headers of glibc like <elf.h>, used by host-tools and the kernel
 HOST_MACOS_INCLUDE_DIR:=$(FREETZ_BASE_DIR)/include/macos
+# Homebrew, its include and lib dirs are searched by default only with the prefix /usr/local of Intel Macs
+HOST_MACOS_BREW_DIR:=$(shell brew --prefix 2>/dev/null)
 # strip of Xcode has no options for ELF sections
 HOST_STRIP:=strip
 else

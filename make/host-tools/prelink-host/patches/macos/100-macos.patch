@@ -1,6 +1,6 @@
 --- macos/compat.h
 +++ macos/compat.h
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,16 @@
 +#ifndef _COMPAT_H
 +#define _COMPAT_H
 +/* macOS: force-included replacement for the used glibc extensions */
@@ -11,6 +11,11 @@
 +     (char *) memcpy(alloca(__n), __s, __n); })
 +/* libelf: use the types of <elf.h> instead of its own */
 +#define __LIBELF_HEADER_ELF_H <elf.h>
++/* stat is always 64-bit, the stat64 names of the SDK exist only for x86_64 */
++#include <sys/stat.h>
++#define stat64 stat
++#define fstat64 fstat
++#define lstat64 lstat
 +#endif
 --- macos/sys/xattr.h
 +++ macos/sys/xattr.h

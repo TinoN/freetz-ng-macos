@@ -18,8 +18,9 @@ $(PKG)_CONFIGURE_ENV += ac_cv_lib_selinux_is_selinux_enabled=no
 # macOS: prelink itself is linux-only, but execstack works with replacements for glibc and <elf.h>
 ifeq ($(HOST_OS),Darwin)
 $(PKG)_CONDITIONAL_PATCHES += macos
-$(PKG)_CONFIGURE_ENV += CPPFLAGS="-I$(PRELINK_HOST_DIR)/macos -I$(HOST_MACOS_INCLUDE_DIR) -include $(PRELINK_HOST_DIR)/macos/compat.h"
+$(PKG)_CONFIGURE_ENV += CPPFLAGS="-I$(PRELINK_HOST_DIR)/macos -I$(HOST_MACOS_INCLUDE_DIR) -include $(PRELINK_HOST_DIR)/macos/compat.h -I$(HOST_MACOS_BREW_DIR)/include -I$(HOST_MACOS_BREW_DIR)/include/libelf"
 $(PKG)_CONFIGURE_ENV += CFLAGS="$(TOOLS_CFLAGS) -std=gnu17"
+$(PKG)_CONFIGURE_ENV += LDFLAGS="-L$(HOST_MACOS_BREW_DIR)/lib"
 $(PKG)_CONFIGURE_ENV += LIBS="-largp"
 $(PKG)_BUILD_DIR:=$(PRELINK_HOST_DIR)/src
 $(PKG)_BUILD_TARGET:=execstack
