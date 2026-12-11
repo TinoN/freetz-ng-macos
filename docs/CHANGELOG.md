@@ -78,7 +78,7 @@ Latest changes
     * lzma2 5.8.5
     * openssl 3.5.10
     * patchelf 0.14.5/0.19.3
-    * python3 3.15.2
+    * python3 3.15.3
     * U-Boot 2026.10
 
   - AVM sources:
@@ -110,7 +110,7 @@ Latest changes
 
   - Packages:
     * ACME.sh 3.1.7
-    * Apache2 2.4.71
+    * Apache2 2.4.72
     * AutoFS 5.0.5/5.2.0
     * axTLS wrapper 2.1.5
     * BIND 9.11.37/9.20.31
@@ -118,7 +118,8 @@ Latest changes
     * bridge-utils 1.7.1
     * CA-bundle 2026-11-05
     * Callmonitor: optional answering machine events and mail actions
-    * Curl 8.12.1/8.23.0
+    * Curl 8.12.1/8.24.0
+    * Dropbear 2026.95
     * kmod 34.3
     * Empty 0.6.23d
     * endlessh 1.1
@@ -153,14 +154,14 @@ Latest changes
     * ser2net 3.5.4/4.6.8
     * sispmctl 4.12
     * strace 4.9/5.0/7.3
-    * SQLite 3.40.1/3.54.1
+    * SQLite 3.40.1/3.55.0
     * Subversion 1.9.12/1.15.0
     * tcpdump 4.99.7
-    * tmux 3.8
+    * tmux 3.8a
     * Tor 0.4.8.25/0.4.9.18
     * Transmission 3.00/4.1.5
     * uMurmur 0.2.20/0.5.2
-    * Unbound 1.26.2
+    * Unbound 1.26.3
     * UnRAR 6.1.7/7.3.2
     * Vim 9.2.1302
     * vnStat 1.18/2.14
