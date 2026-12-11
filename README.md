@@ -32,6 +32,8 @@ Please read these before flashing anything.
   * `tools/recover-eva` (`make recover`) only supports older boxes with NOR flash; AVM's recovery tool for the 7530 runs only on Windows.
   * Flashing a modified firmware is at your own risk.
   * GitHub Actions is disabled here, since upstream build workflows would run in any copy and fail; disable it in your own standalone copy (not a GitHub fork) too.
+  * This port is synced with upstream Freetz-NG about once a month, and sooner for security fixes.
+    For the latest upstream changes, use Freetz-NG directly.
 
 ## How to use
 
